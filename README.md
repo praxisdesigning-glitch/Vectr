@@ -153,24 +153,36 @@ Spacing, alignment and width flow from Desktop down to Tablet and Phone unless y
 - If your host deploys from this folder (Netlify drop, a Git repo, rsync and so on), publish to the folder, then deploy as usual.
 - Studio does not upload to the internet by itself.
 
-### Updating your GitHub Pages site
+### Publishing to GitHub Pages (one tap)
 
-Your site is at `https://praxisdesigning-glitch.github.io/Vectr/` and the editor at `…/Vectr/editor.html`. (A `github.com/…/blob/…` link only shows the code; always open the `github.io` address.)
+Your site is at `https://praxisdesigning-glitch.github.io/Vectr/` and the editor at `…/Vectr/editor.html`. A `github.com/…/blob/…` link only shows the code, so always open the `github.io` address.
 
-1. On a computer, unzip `vectr-site.zip`.
-2. In the repo on github.com: **Add file → Upload files**, then drag in `index.html`, `editor.html`, `content.json`, `README.md` and the **`fonts` folder** (and `assets` if you have media). Commit.
-3. Wait 1–2 minutes for GitHub Pages to rebuild, then reload.
+**Connect once, on each device you edit from:**
+1. Open Studio → **Publish** → **Connect GitHub & publish**.
+2. Create a token at github.com → Settings → Developer settings → **Fine-grained tokens** → Generate new token:
+   - Repository access: **Only select repositories** → `Vectr`.
+   - Permissions → Repository permissions → **Contents: Read and write**.
+   - Choose an expiry date.
+3. Paste the token. Owner, repository and branch are filled in for you on github.io.
 
-After editing in Studio, use **File → Export content.json** and upload that one file the same way to update the live site. Edits saved in Studio stay in that browser until you do this.
+**Then:** edit, tap **Publish → Publish to GitHub**. Studio saves `content.json` (and any new images) to the repository. GitHub Pages updates the live site within 1–2 minutes.
+
+**Any device sees your latest version.** When Studio opens with GitHub connected, it loads what is published on GitHub. If this device has an older unpublished draft, it asks which one to keep.
+
+**One-time manual upload still needed:** the `fonts` folder (from `vectr-site.zip`, on a computer). Studio publishes content and media, not the site's code or fonts.
+
+**Simple and advanced editor.** Phones open the simple editor: Pages · Edit · Layout · Design · Publish, with big controls. Anchor IDs, per-element styles and extra layout controls are hidden until you turn on **Publish → Show advanced options** (computers start in advanced mode).
 
 ## 4. Security and access
 
 This is a static site with no server, so there is no login.
 
 - `index.html` contains no editing controls. Studio-only behaviour activates only inside the Studio frame, and Studio checks the origin of every message between the two.
-- Studio can only change files when you connect a folder yourself. Anyone else who opens `editor.html` changes only their own browser's draft.
-- Even so, **do not deploy `editor.html` publicly.** Either keep it local and deploy only `index.html`, `content.json`, `fonts/` and `assets/`, or protect it with your host's password feature (Netlify or Vercel password protection, Cloudflare Access, HTTP basic auth).
-- No API keys or credentials are stored anywhere in the code.
+- Studio can only change your live site with a GitHub token you paste in yourself, or a project folder you connect on your own computer. Anyone else who opens `editor.html` changes only their own browser's draft.
+- Hosting `editor.html` on GitHub Pages is therefore safe for your site's content. It does show visitors who find it how the editor works. If you'd rather hide it, rename the file to something hard to guess, or move to a host with password protection (Netlify, Vercel, Cloudflare Access).
+- No API keys or credentials are stored anywhere in the code or in content.json.
+
+**GitHub token.** The token is stored only in the browser of the device where you paste it (localStorage). It is never written into content.json or any site file. Limit it to the Vectr repository with Contents permission and an expiry date. Disconnect on shared devices, and revoke it on GitHub if a device is lost. Because the editor can only publish with a token, someone who finds `editor.html` on your site can't change it.
 
 ## 5. Themes
 
@@ -191,7 +203,7 @@ This is a static site with no server, so there is no login.
 
 ## 7. What was tested
 
-Automated browser tests in headless Chrome, at viewports from 360 px to 1600 px. All 150 checks passed.
+Automated browser tests in headless Chrome, at viewports from 360 px to 1600 px. All 163 checks passed (77 website, 73 Studio, 13 GitHub publishing against a simulated GitHub API).
 
 - **Website (77 checks)**
   - Lite mode: entered automatically for Firefox Android, fewer particles, no live blur, no backdrop blur.

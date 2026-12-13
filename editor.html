@@ -263,6 +263,26 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
   .row{min-height:48px}
   .tb .grp[aria-label="Device preview"] .ib{min-width:38px;height:34px}
 }
+
+/* ===== v5: publish panel + simple mode ===== */
+.pcard{margin:12px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);display:grid;gap:10px}
+.pcard h4{margin:0;font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.pcard p{margin:0;font-size:13px;line-height:1.5;color:var(--text)}
+.btn.big{height:48px;font-size:12px}
+.simple .adv{display:none!important}
+.simple .row{min-height:54px}.simple .row .nm{font-size:15px}
+.simple .row:not(.sel) .acts{display:none}
+.simple .row.sel .acts{position:static;transform:none;opacity:1;pointer-events:auto;box-shadow:none;background:none}
+.simple .row.sel .acts .ib{min-width:40px;height:40px}
+.simple .row.sel{flex-wrap:wrap;padding-block:6px}
+.simple .row.sel .acts{width:100%;justify-content:flex-end;border-top:1px solid var(--line);padding-top:4px}
+.simple .f input,.simple .f select,.simple .f textarea{font-size:16px;min-height:44px}
+.simple .f>label>span:first-child{font-size:12px}
+.simple .btn{min-height:40px}.simple .btn.sm{min-height:36px;font-size:11px}
+.simple .sect summary{min-height:48px}
+.simple .modes{grid-template-columns:repeat(2,1fr)}.simple .modes button{height:42px}
+.simple .ctx h3{font-size:18px}
+@media (max-width:900px){.simple #file-btn,.simple .tb .sep{display:none}.simple[data-mnav=edit] #rtabs,.simple[data-mnav=layout] #rtabs,.simple[data-mnav=publish] #rtabs,.simple[data-mnav=style] #rtabs{display:none}}
 </style>
 </head>
 <body>
@@ -274,6 +294,9 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
         <button data-cmd="save" role="menuitem">Save draft<small>Ctrl S</small></button>
         <button data-cmd="preview" role="menuitem">Preview draft in new tab</button>
         <button data-cmd="publish" role="menuitem">Publish…</button>
+        <button data-cmd="gh-connect" role="menuitem">Connect GitHub…</button>
+        <button data-cmd="gh-load" role="menuitem">Open latest from GitHub</button>
+        <button data-cmd="simple" role="menuitem">Simple / advanced editor</button>
         <hr>
         <button data-cmd="export-json" role="menuitem">Export content.json</button>
         <button data-cmd="export-zip" role="menuitem">Download backup / site package (.zip)</button>
@@ -333,6 +356,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
       <button role="tab" data-rtab="theme" aria-selected="false">Theme</button>
       <button role="tab" data-rtab="type" aria-selected="false">Type</button>
       <button role="tab" data-rtab="layout" aria-selected="false">Global</button>
+      <button role="tab" data-rtab="publish" aria-selected="false">Publish</button>
     </div>
     <div class="pbody" id="rbody"></div>
   </aside>
@@ -345,8 +369,8 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
     <button data-mnav="pages" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Pages</button>
     <button data-mnav="edit" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</button>
     <button data-mnav="layout" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16"/><rect x="13" y="4" width="8" height="7"/><rect x="13" y="13" width="8" height="7"/></svg>Layout</button>
-    <button data-mnav="style" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Style</button>
     <button data-mnav="design" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Design</button>
+    <button data-mnav="publish" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Publish</button>
   </nav>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -369,7 +393,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const frame=$('#frame'), app=$('#app');
 const DEVICES={desktop:{w:1440,label:'Desktop'},tablet:{w:834,label:'Tablet'},mobile:{w:390,label:'Mobile'}};
 const S={config:null,base:null,page:'home',sel:{kind:'section',id:'hero',el:'section'},ltab:'structure',rtab:'inspect',device:'desktop',ptheme:'system',tool:'select',
-  ready:false,dirty:false,savedAt:null,saving:false,saveErr:null,published:null,folder:null,zoom:'fit',siteGroup:'general',mediaSel:null,imode:'content',mnav:'pages'};
+  ready:false,dirty:false,savedAt:null,saving:false,saveErr:null,published:null,folder:null,zoom:'fit',siteGroup:'general',mediaSel:null,imode:'content',mnav:'pages',simple:false,ghSha:null};
 const H={stack:[],idx:-1,lastKey:null,lastTime:0};
 let MEDIA={}; // path -> blob URL (files that live in this browser)
 
@@ -453,7 +477,7 @@ function scheduleSave(){clearTimeout(saveT);saveT=setTimeout(saveDraft,900)}
 async function saveDraft(manual){
   clearTimeout(saveT); if(!S.config)return;
   S.saving=true;updateStatus();
-  try{const at=new Date().toISOString();await kvSet('draft',{config:S.config,savedAt:at,base:hash(S.config)});S.savedAt=at;S.dirty=false;S.saveErr=null;if(manual)toast('Draft saved in this browser.')}
+  try{const at=new Date().toISOString();await kvSet('draft',{config:S.config,savedAt:at,base:hash(S.config),ghSha:S.ghSha});S.savedAt=at;S.dirty=false;S.saveErr=null;if(manual)toast('Draft saved in this browser.')}
   catch(err){S.saveErr=err.message||String(err);toast('Could not save the draft: '+S.saveErr+'. Export a backup from File → Export.','err')}
   S.saving=false;updateStatus();
 }
@@ -463,7 +487,7 @@ function updateStatus(){
   s1.textContent=S.saveErr?'Draft not saved':S.saving?'Saving draft…':S.dirty?'Unsaved changes':('Draft saved'+(S.savedAt?' · '+fmtTime(S.savedAt):''));
   const cur=hash(S.config), p=S.published;
   let t,pending=true;
-  if(p&&p.hash===cur){t=p.kind==='live'?'Matches live content.json':(p.kind==='folder'?'Published':'Exported')+' · '+fmtTime(p.at);pending=false}
+  if(p&&p.hash===cur){t=p.kind==='live'?'Matches live content.json':p.kind==='github'?'Published to GitHub'+(p.at?' · '+fmtTime(p.at):''):(p.kind==='folder'?'Published':'Exported')+' · '+fmtTime(p.at);pending=false}
   else if(p)t='Unpublished changes';else t='Not yet published';
   s2.textContent=t;s2.classList.toggle('pending',pending);
   document.title=(S.dirty?'• ':'')+'VECTR STUDIO';
@@ -701,7 +725,7 @@ function leftSite(box){
 function renderRight(){
   $$('#rtabs [data-rtab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.rtab===S.rtab)));
   const box=$('#rbody');const st=box.scrollTop;const ae=document.activeElement;box.innerHTML='';
-  ({inspect:rightInspect,theme:rightTheme,type:rightType,layout:rightLayout})[S.rtab](box);
+  ({inspect:rightInspect,theme:rightTheme,type:rightType,layout:rightLayout,publish:rightPublish})[S.rtab](box);
   box.scrollTop=st;updSheet();
 }
 function rightInspect(box){
@@ -721,13 +745,13 @@ function inspectSection(box,sec){
       h('button',{type:'button',class:'btn sm',onclick:()=>{syncSelectionToFrame(true)}},'Scroll to'),
       h('button',{type:'button',class:'btn sm',onclick:()=>toggleSection(id)},sec.visible===false?'Show section':'Hide section'))));
   const MODES=[['content','Content','<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'],['layout','Layout','<svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16"/><rect x="13" y="4" width="8" height="7"/><rect x="13" y="13" width="8" height="7"/></svg>'],['style','Style','<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>']];
-  box.lastChild.append(h('div',{class:'modes',role:'group','aria-label':'What to edit'},MODES.map(([k,l,svg])=>{const b=h('button',{type:'button','aria-pressed':String(S.imode===k),onclick:()=>{S.imode=k;if(innerWidth<=900){S.mnav=k==='content'?'edit':k}renderRight();updSheet()}});b.append(ic(svg));b.append(h('span',null,l));return b})));
+  box.lastChild.append(h('div',{class:'modes',role:'group','aria-label':'What to edit'},MODES.map(([k,l,svg])=>{const b=h('button',{type:'button',class:k==='style'?'adv':null,'aria-pressed':String(S.imode===k),onclick:()=>{S.imode=k;if(innerWidth<=900){S.mnav=k==='content'?'edit':k;app.dataset.mnav=S.mnav}renderRight();updSheet()}});b.append(ic(svg));b.append(h('span',null,l));return b})));
   if(S.imode==='layout'){box.append(layoutEditor(sec));return}
   if(S.imode==='style'){box.append(styleEditor(sec,T));return}
   const contentFields=T.fields.map(f=>fieldFor(f,getC,setC,id));
   box.append(sect('Content',true,
-    F.text('Section name (Studio and links)',()=>sec.label,v=>commit(c=>{secById(c,id).label=v},'label:'+id,{noPushLeft:true})),
-    F.text('Anchor ID',()=>sec.id,()=>{},{hint:'Used in links: #'+sec.id,onchange:e=>renameSection(id,e.target.value)}),
+    advEl(F.text('Section name (Studio and links)',()=>sec.label,v=>commit(c=>{secById(c,id).label=v},'label:'+id,{noPushLeft:true}))),
+    advEl(F.text('Anchor ID',()=>sec.id,()=>{},{hint:'Used in links: #'+sec.id,onchange:e=>renameSection(id,e.target.value)})),
     T.note?h('div',{class:'note info'},T.note):null,...contentFields));
 }
 function renameSection(oldId,raw){const nid=slugify(raw);if(!nid||nid===oldId)return renderRight();if(secById(S.config,nid)){toast('Another section already uses #'+nid+'.','warn');return renderRight()}
@@ -1035,7 +1059,7 @@ function rightLayout(box){
 const dlg=$('#dlg');
 function showDlg(title,body,actions,foot){dlg.innerHTML='';dlg.append(h('div',{class:'dh'},h('h2',null,title),ib('x','Close',closeDlg)),h('div',{class:'db'},body,foot||null),h('div',{class:'df'},actions||[]));if(!dlg.open)dlg.showModal()}
 function closeDlg(){if(dlg.open)dlg.close()}
-function confirmDlg(title,msg,label,fn,danger){showDlg(title,h('p',{style:'margin:0;line-height:1.5'},msg),[h('button',{class:'btn',onclick:closeDlg},'Cancel'),h('button',{class:'btn '+(danger?'danger':'primary'),onclick:()=>{closeDlg();fn()}},label)]);setTimeout(()=>dlg.querySelector('.df .btn:last-child')?.focus(),30)}
+function confirmDlg(title,msg,label,fn,danger,onCancel){let done=false;showDlg(title,h('p',{style:'margin:0;line-height:1.5'},msg),[h('button',{class:'btn',onclick:closeDlg},'Cancel'),h('button',{class:'btn '+(danger?'danger':'primary'),onclick:()=>{done=true;closeDlg();fn()}},label)]);if(onCancel)dlg.addEventListener('close',()=>{if(!done)onCancel()},{once:true});setTimeout(()=>dlg.querySelector('.df .btn:last-child')?.focus(),30)}
 
 /* ---------- validation ---------- */
 function validate(c){
@@ -1072,7 +1096,7 @@ async function openPublish(){
     list,
     errs.length?h('div',{class:'note',style:'border-left-color:var(--danger)'},'Fix the errors above before publishing.'):null,
     h('div',{class:'note info'},fsOK?(folderName?'Connected project folder: “'+folderName+'”. Publishing writes content.json and new media files into it. If that folder is what your web host serves (or syncs to it), the site updates.':'Connect the project folder (the one containing index.html) to publish straight into it.'):'This browser cannot write to folders. Download the site package and upload its files to your host, replacing content.json.'));
-  const acts=[h('button',{class:'btn',onclick:closeDlg},'Cancel'),h('button',{class:'btn',onclick:()=>{closeDlg();exportZip()}},'Download package (.zip)')];
+  const acts=[h('button',{class:'btn',onclick:closeDlg},'Cancel'),h('button',{class:'btn',onclick:()=>{closeDlg();exportZip()}},'Download package (.zip)'),h('button',{class:'btn'+(fsOK?'':' primary'),onclick:()=>{closeDlg();publishGitHub()}},GH.on?'Publish to GitHub':'Connect GitHub…')];
   if(fsOK)acts.push(h('button',{class:'btn primary',disabled:errs.length?true:null,onclick:async e=>{e.currentTarget.disabled=true;e.currentTarget.textContent='Publishing…';await publishToFolder()}},folderName?'Publish to “'+folderName+'”':'Choose folder & publish'));
   showDlg('Publish changes',body,acts);
 }
@@ -1115,9 +1139,9 @@ function importJSON(){const inp=$('#file-json');inp.value='';inp.onchange=async(
 async function discardDraft(){confirmDlg('Discard the draft?','All unpublished changes in this browser are removed and Studio reloads the live content.json. Media you uploaded stays in the library storage.','Discard draft',async()=>{await kvDel('draft');location.reload()},true)}
 function openPreview(){saveDraft().then(()=>window.open('index.html?preview=draft','_blank','noopener'))}
 function aboutDlg(){showDlg('Saving, publishing & security',h('div',{style:'display:grid;gap:12px;line-height:1.5;font-size:13px'},
-  h('p',{style:'margin:0'},h('b',null,'Drafts. '),'Every change autosaves to this browser’s storage (IndexedDB) on this device only. Drafts do not sync between devices or browsers. Use File → Download backup to keep a copy.'),
+  h('p',{style:'margin:0'},h('b',null,'Drafts. '),'Every change autosaves on this device only. To see your work on another device, publish to GitHub: Studio opens the latest GitHub version on any device where GitHub is connected.'),
   h('p',{style:'margin:0'},h('b',null,'Publishing. '),'The public website only ever reads content.json. Publish writes a new content.json (and any new media) into your connected project folder, or downloads a package to upload to your host. Nothing goes live without that step.'),
-  h('p',{style:'margin:0'},h('b',null,'Security. '),'This is a static site with no server, so Studio has no login. Studio can only change files on a computer where you connect the folder yourself; anyone else who opens editor.html changes only their own browser. Even so, do not deploy editor.html publicly: keep it local, or protect it with your host’s password protection (e.g. Netlify/Vercel password, Cloudflare Access, or HTTP basic auth).'),
+  h('p',{style:'margin:0'},h('b',null,'Security. '),'This is a static site with no server, so Studio has no login. Studio can only change files on a computer where you connect the folder yourself; anyone else who opens editor.html changes only their own browser. Publishing to GitHub needs a token that only lives in the browser where you paste it, so a stranger who opens editor.html cannot change your site.'),
   h('p',{style:'margin:0'},h('b',null,'Folder publishing '),'needs Chrome or Edge on desktop (File System Access API). Other browsers use the package download.')),[h('button',{class:'btn primary',onclick:closeDlg},'Close')])}
 
 
@@ -1155,21 +1179,21 @@ function layoutEditor(sec){
   const parts=[];
   parts.push(seg('show','Visible on '+(dv==='mobile'?'phone':dv),[['','Show'],[false,'Hide']],{auto:'Shown'}));
   if(T.split){parts.push(seg('direction','Arrangement',[['','Auto'],['row','Side by side',AICON.row],['column','Stacked',AICON.column]]));
-    parts.push(seg('reverse','Order',[['','Auto'],[false,'Normal'],[true,'First block last']]))}
+    parts.push(advEl(seg('reverse','Order',[['','Auto'],[false,'Normal'],[true,'First block last']])))}
   if(T.grid)parts.push(seg('columns','Columns',[['','Auto'],[1,'1'],[2,'2'],[3,'3'],[4,'4']]));
-  if(box)parts.push(seg('valign','Block alignment',[['','Auto'],['start','Top',AICON.top],['center','Middle',AICON.middle],['end','Bottom',AICON.bottom],['stretch','Fill',AICON.stretch]]));
+  if(box)parts.push(advEl(seg('valign','Block alignment',[['','Auto'],['start','Top',AICON.top],['center','Middle',AICON.middle],['end','Bottom',AICON.bottom],['stretch','Fill',AICON.stretch]])));
   parts.push(seg('align','Text alignment',[['','Auto'],['start','Left',AICON.left],['center','Centre',AICON.center],['end','Right',AICON.right]]));
-  parts.push(seg('width','Content width',[['','Auto'],['contained','Contained'],['wide','Wide'],['full','Edge to edge']]));
-  parts.push(seg('height','Height',[['','Auto'],['auto','Fit content'],['screen','Full screen']]));
+  parts.push(advEl(seg('width','Content width',[['','Auto'],['contained','Contained'],['wide','Wide'],['full','Edge to edge']])));
+  parts.push(advEl(seg('height','Height',[['','Auto'],['auto','Fit content'],['screen','Full screen']])));
   g.append(sect('Arrangement',true,...parts));
-  g.append(sect('Spacing',true,slide('padTop','Space above',{min:0,max:400,def:secDef}),slide('padBottom','Space below',{min:0,max:400,def:secDef}),slide('padX','Side margins',{min:0,max:200,def:gut}),box?slide('gap','Gap between blocks',{min:0,max:200,step:2,def:''}):null));
+  g.append(sect('Spacing',true,slide('padTop','Space above',{min:0,max:400,def:secDef}),slide('padBottom','Space below',{min:0,max:400,def:secDef}),advEl(slide('padX','Side margins',{min:0,max:200,def:gut})),box?advEl(slide('gap','Gap between blocks',{min:0,max:200,step:2,def:''})):null));
   if(count(dv))g.append(h('div',{style:'padding:12px'},h('button',{type:'button',class:'btn wide',onclick:()=>{commit(c=>{const s=secById(c,id);if(s.layout)delete s.layout[dv]},null,{right:true});toast(DEVICES[dv].label+' layout reset for this section.')}},'Reset '+(dv==='mobile'?'phone':dv)+' layout for this section')));
   return g;
 }
 
 /* ---------- v4: phone layout — preview stays on screen above the editing sheet ---------- */
-const MNAV={pages:['left',null],edit:['right','content'],layout:['right','layout'],style:['right','style'],design:['right','theme']};
-function setMNav(k){const m=MNAV[k];if(!m)return;S.mnav=k;if(m[0]==='right'){if(m[1]==='theme'){if(!['theme','type','layout'].includes(S.rtab))S.rtab='theme'}else{S.rtab='inspect';S.imode=m[1]}renderRight()}else renderLeft();
+const MNAV={pages:['left',null],edit:['right','content'],layout:['right','layout'],style:['right','style'],design:['right','theme'],publish:['right','publish']};
+function setMNav(k){const m=MNAV[k];if(!m)return;S.mnav=k;app.dataset.mnav=k;if(m[0]==='right'){if(m[1]==='theme'){if(!['theme','type','layout'].includes(S.rtab))S.rtab='theme'}else if(m[1]==='publish'){S.rtab='publish'}else{S.rtab='inspect';S.imode=m[1]}renderRight()}else renderLeft();
   setMView(m[0]);$$('.mnav [data-mnav]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mnav===k)))}
 function updSheet(){const c=$('#sheetcrumb');if(!c||!S.config)return;const pg=pageById(S.config,S.page);let t='';
   if(S.sel.kind==='section'){const s=secById(S.config,S.sel.id);t=s?(s.label||TYPES[s.type]?.label||s.id):''}else if(S.sel.kind==='project'){const p=projById(S.config,S.sel.id);t='Project · '+(p?.title||'')}else if(S.sel.kind==='page')t='Page settings';
@@ -1186,6 +1210,104 @@ function stepSection(d){const list=pageSecs(S.config,S.page).filter(s=>s.type!==
   $('#sh-max').onclick=()=>{if(app.dataset.mview==='canvas'){setMNav(S.mnavPrev||'edit')}else{S.mnavPrev=S.mnav||'edit';setMView('canvas');$$('.mnav [data-mnav]').forEach(b=>b.setAttribute('aria-pressed','false'))}$('#sh-max').setAttribute('aria-pressed',String(app.dataset.mview==='canvas'))};
 })();
 
+const advEl=el=>{if(el&&el.classList)el.classList.add('adv');return el};
+
+/* ---------- v5: GitHub publishing (token stays in this browser only) ---------- */
+const b64Text=t=>{const b=new TextEncoder().encode(t);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
+const unb64Text=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const b64Blob=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(blob)});
+const GH={cfg:null,guess:null,
+  load(){try{this.cfg=JSON.parse(localStorage.getItem('vectr.gh')||'null')}catch(e){this.cfg=null}
+    const m=location.hostname.match(/^([\w-]+)\.github\.io$/i);if(m){const seg=location.pathname.split('/').filter(Boolean)[0];this.guess={owner:m[1],repo:seg&&!/\.html?$/i.test(seg)?seg:m[1]+'.github.io',branch:'main'}}},
+  get on(){return !!(this.cfg&&this.cfg.token&&this.cfg.owner&&this.cfg.repo)},
+  get label(){return this.cfg?this.cfg.owner+'/'+this.cfg.repo:''},
+  save(c){this.cfg=c;try{localStorage.setItem('vectr.gh',JSON.stringify(c))}catch(e){}},
+  clear(){this.cfg=null;try{localStorage.removeItem('vectr.gh')}catch(e){}},
+  explain(st,m){if(st===401)return 'GitHub did not accept the token. It may be mistyped or expired.';if(st===403)return 'The token is not allowed to change this repository. Give it “Contents: Read and write” for this repository.'+(m?' ('+m+')':'');
+    if(st===404)return 'Repository or file not found. Check the owner and repository name, and that the token has access to this repository.';if(st===409)return 'GitHub reported a conflict. Wait a moment and try again.';if(st===422)return 'GitHub refused the change: '+(m||'invalid request')+'.';return 'GitHub error '+st+(m?': '+m:'')},
+  async api(path,opt={},cfg){const c=cfg||this.cfg;let r;try{r=await fetch('https://api.github.com/repos/'+encodeURIComponent(c.owner)+'/'+encodeURIComponent(c.repo)+path,{...opt,cache:'no-store',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+c.token,'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}})}
+    catch(e){throw new Error('Could not reach GitHub. Check the internet connection.')}
+    if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const e=new Error(this.explain(r.status,m));e.status=r.status;throw e}return r.status===204?null:r.json()},
+  enc:p=>p.split('/').map(encodeURIComponent).join('/'),
+  async get(path){try{return await this.api('/contents/'+this.enc(path)+'?ref='+encodeURIComponent(this.cfg.branch||'main'))}catch(e){if(e.status===404)return null;throw e}},
+  async put(path,b64,msg,sha){return this.api('/contents/'+this.enc(path),{method:'PUT',body:JSON.stringify({message:msg,content:b64,branch:this.cfg.branch||'main',...(sha?{sha}:{})})})},
+  async readContent(){const j=await this.get('content.json');if(!j)return null;let txt;if(j.content)txt=unb64Text(j.content);else{const raw=await this.api('/git/blobs/'+j.sha);txt=unb64Text(raw.content)}return {cfg:JSON.parse(txt),sha:j.sha}}
+};
+GH.load();
+function openConnectGitHub(after){
+  const g=GH.cfg||GH.guess||{owner:'',repo:'',branch:'main'};
+  const owner=h('input',{value:g.owner||'',autocomplete:'off',autocapitalize:'off',spellcheck:'false'}),repo=h('input',{value:g.repo||'',autocomplete:'off',autocapitalize:'off',spellcheck:'false'}),branch=h('input',{value:g.branch||'main',autocomplete:'off',autocapitalize:'off'}),tok=h('input',{type:'password',value:GH.cfg?.token||'',autocomplete:'off',placeholder:'github_pat_…',spellcheck:'false'});
+  const msg=h('p',{class:'hint',role:'status',style:'margin:0;min-height:1.4em'});
+  const fld=(l,i)=>h('label',{class:'f'},h('span',null,l),i);
+  const body=h('div',{style:'display:grid;gap:12px;line-height:1.5'},
+    h('p',{style:'margin:0'},'Connect once and the ',h('b',null,'Publish'),' button saves your changes straight to your GitHub repository. GitHub Pages then updates your live site within 1–2 minutes.'),
+    h('ol',{style:'margin:0;padding-left:18px;display:grid;gap:4px'},
+      h('li',null,'Open ',h('a',{href:'https://github.com/settings/personal-access-tokens/new',target:'_blank',rel:'noopener'},'github.com → Settings → Developer settings → Fine-grained tokens → Generate new token'),'.'),
+      h('li',null,'Repository access: ',h('b',null,'Only select repositories'),' → choose ',h('b',null,(g.repo||'your site repository')),'.'),
+      h('li',null,'Permissions → Repository permissions → ',h('b',null,'Contents: Read and write'),'.'),
+      h('li',null,'Generate the token, copy it and paste it below.')),
+    h('div',{class:'grid2'},fld('Owner (your GitHub name)',owner),fld('Repository',repo)),h('div',{class:'grid2'},fld('Branch',branch),fld('Access token',tok)),
+    h('div',{class:'note info'},'The token is kept only in this browser on this device. It is never written into your website files. Anyone who uses this browser profile could publish, so disconnect on shared devices. You can revoke the token on GitHub at any time.'),msg);
+  const go=h('button',{class:'btn primary',onclick:async()=>{const c={owner:owner.value.trim(),repo:repo.value.trim(),branch:branch.value.trim()||'main',token:tok.value.trim()};
+    if(!c.owner||!c.repo||!c.token){msg.textContent='Fill in owner, repository and token.';return}
+    go.disabled=true;go.textContent='Checking…';msg.textContent='';
+    try{const info=await GH.api('',{},c);if(info.permissions&&info.permissions.push===false)throw new Error('This token can read the repository but not change it. Give it “Contents: Read and write”.');
+      GH.save(c);closeDlg();toast('Connected to GitHub: '+c.owner+'/'+c.repo+'.');renderRight();updateStatus();if(after)after()}
+    catch(e){msg.textContent=e.message;go.disabled=false;go.textContent='Connect'}}},'Connect');
+  showDlg('Connect GitHub',body,[h('button',{class:'btn',onclick:closeDlg},'Cancel'),go]);
+}
+async function publishGitHub(){
+  if(!GH.on){openConnectGitHub(publishGitHub);return}
+  await saveDraft();const v=validate(S.config),errs=v.filter(x=>x[0]==='err');
+  if(errs.length){showDlg('Fix these first',h('ul',{class:'vlist'},errs.map(([k,m])=>h('li',{class:k},h('span',{class:'k'},'ERROR'),h('span',null,m)))),[h('button',{class:'btn primary',onclick:closeDlg},'OK')]);return}
+  const log=h('ul',{class:'vlist'}),line=(t,k='ok')=>{log.append(h('li',{class:k},h('span',{class:'k'},k==='ok'?'OK':k==='err'?'ERROR':'…'),h('span',null,t)))};
+  showDlg('Publishing to GitHub',h('div',{style:'display:grid;gap:10px'},h('p',{style:'margin:0'},'Saving to '+GH.label+' ('+(GH.cfg.branch||'main')+')…'),log),[h('button',{class:'btn',onclick:closeDlg},'Close')]);
+  try{
+    const remote=await GH.get('content.json');
+    if(remote&&S.ghSha&&remote.sha!==S.ghSha){const goOn=await new Promise(res=>confirmDlg('GitHub has a newer version','Someone (or another device) published since you opened Studio. Publishing now replaces that version with yours.','Publish mine anyway',()=>res(true),true,()=>res(false)));if(!goOn){toast('Publishing cancelled. Nothing changed.');return}
+      showDlg('Publishing to GitHub',h('div',{style:'display:grid;gap:10px'},log),[h('button',{class:'btn',onclick:closeDlg},'Close')])}
+    const cfg=publishConfig(),files=await collectFiles(cfg);let up=0;
+    for(const f of files){const ex=await GH.get(f.name);if(ex){continue}if(f.blob.size>45*1024*1024){line('Skipped '+f.name+' — larger than 45 MB. Upload it to the repository yourself.','err');continue}
+      line('Uploading '+f.name+' ('+Math.ceil(f.blob.size/1024)+' KB)','wait');await GH.put(f.name,await b64Blob(f.blob),'Add media '+f.name.split('/').pop()+' from VECTR Studio');up++;log.lastChild.className='ok';log.lastChild.firstChild.textContent='OK'}
+    const text=JSON.stringify(cfg,null,2);const cur=remote||await GH.get('content.json');
+    const res=await GH.put('content.json',b64Text(text),'Publish from VECTR Studio — revision '+cfg.meta.revision,cur?cur.sha:undefined);
+    S.ghSha=res&&res.content?res.content.sha:null;S.config.meta=cfg.meta;
+    S.published={hash:hash(S.config),at:cfg.meta.publishedAt,kind:'github',target:GH.label};try{await kvSet('published',S.published)}catch(e){}await saveDraft();
+    line('content.json saved'+(up?' with '+up+' new media file(s)':'')+'.');line('Your live site updates within 1–2 minutes.');updateStatus();renderRight();toast('Published to GitHub. The live site updates within 1–2 minutes.');
+  }catch(e){line(e.message+' Nothing was marked as published. Your draft is safe on this device.','err');toast('Publish failed: '+e.message,'err')}
+}
+async function loadFromGitHub(){
+  if(!GH.on)return openConnectGitHub(loadFromGitHub);
+  try{const r=await GH.readContent();if(!r)throw new Error('There is no content.json in '+GH.label+' yet.');
+    confirmDlg('Open the version on GitHub?','This replaces the draft on this device with what is published on GitHub. You can undo this.','Open GitHub version',()=>{commit(c=>{Object.keys(c).forEach(k=>delete c[k]);Object.assign(c,migrate(r.cfg))},null,{left:true,right:true});S.base=migrate(r.cfg);S.ghSha=r.sha;S.published={hash:hash(S.config),at:r.cfg.meta?.publishedAt||null,kind:'github',target:GH.label};updateStatus();toast('Loaded the published version from GitHub.')})}
+  catch(e){toast(e.message,'err')}
+}
+
+/* ---------- v5: Publish & save panel (one place for every save action) ---------- */
+function rightPublish(box){
+  const p=S.published,cur=hash(S.config),live=p&&p.hash===cur;
+  box.append(h('div',{class:'ctx'},h('span',{class:'sub'},'Save & publish'),h('h3',null,live?'Everything is published':'You have changes to publish')));
+  const card=(title,...kids)=>h('div',{class:'pcard'},h('h4',null,title),...kids);
+  box.append(card('1 · Saved on this device',
+    h('p',null,S.saveErr?'Not saved: '+S.saveErr:S.dirty?'Saving…':'Your edits save automatically on this device'+(S.savedAt?' (last at '+fmtTime(S.savedAt)+')':'')+'. Other phones and computers will not see them until you publish.'),
+    h('button',{class:'btn wide',onclick:openPreview},'Preview the draft in a new tab')));
+  box.append(card('2 · Live website',
+    GH.on?h('p',null,'Connected to ',h('b',null,GH.label),'. ',live?'The live site matches this draft'+(p.at?' (published '+fmtTime(p.at)+')':'')+'.':'Publish to make your changes live. Your site updates within 1–2 minutes.')
+      :h('p',null,'Connect your GitHub repository once. After that, ',h('b',null,'Publish'),' updates your live site directly, and any device can open your latest version.'),
+    h('button',{class:'btn primary wide big',onclick:publishGitHub},GH.on?'Publish to GitHub':'Connect GitHub & publish'),
+    GH.on?h('div',{class:'grid2'},h('button',{class:'btn',onclick:loadFromGitHub},'Open latest from GitHub'),h('button',{class:'btn ghost',onclick:()=>confirmDlg('Disconnect GitHub?','The token is removed from this browser. Your site and repository are not changed.','Disconnect',()=>{GH.clear();renderRight();toast('Disconnected from GitHub.')})},'Disconnect')):null,
+    'showDirectoryPicker' in window&&!GH.on?h('button',{class:'btn wide ghost',onclick:openPublish},'Other ways to publish…'):null));
+  box.append(card('3 · Backup',
+    h('p',null,'Keep a copy you can restore later or upload by hand.'),
+    h('div',{class:'grid2'},h('button',{class:'btn',onclick:exportZip},'Download backup (.zip)'),h('button',{class:'btn',onclick:exportJSON},'Download content.json')),
+    h('button',{class:'btn wide ghost',onclick:importJSON},'Restore from a content.json file…')));
+  box.append(card('Editor',
+    F.toggle('Show advanced options (anchors, per-element styles, extra layout controls)',()=>!S.simple,v=>{setSimple(!v)}),
+    h('button',{class:'btn wide ghost',onclick:()=>$('#ui-theme').click()},'Editor colours: System / Dark / Light'),
+    h('button',{class:'btn wide ghost',onclick:aboutDlg},'About saving, publishing & security')));
+}
+function setSimple(v){S.simple=!!v;try{localStorage.setItem('vectr.studio.simple',v?'1':'0')}catch(e){}app.classList.toggle('simple',S.simple);if(S.simple&&S.imode==='style')S.imode='content';renderLeft();renderRight()}
+
 /* ---------- canvas sizing ---------- */
 function layoutFrame(){
   const stage=$('#stage'),wrapEl=$('#fwrap'),d=DEVICES[S.device];const W=d.w;const avail=stage.clientWidth-(innerWidth<=900?24:48);const availH=stage.clientHeight-(innerWidth<=900?24:48);
@@ -1199,7 +1321,7 @@ $('#zoominfo').addEventListener('click',()=>{S.zoom=S.zoom==='fit'?'100':'fit';l
 /* ---------- toolbar wiring ---------- */
 function setPTheme(m){S.ptheme=m;$$('[data-ptheme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ptheme===m)));post({type:'theme',mode:m});if(S.rtab==='theme')renderRight()}
 function setMView(v){app.dataset.mview=v;requestAnimationFrame(layoutFrame);updSheet()}
-const CMDS={save:()=>saveDraft(true),preview:openPreview,publish:openPublish,'export-json':exportJSON,'export-zip':exportZip,'import-json':importJSON,connect:connectFolder,discard:discardDraft,intro:()=>post({type:'intro'}),about:aboutDlg,'ui-theme':()=>$('#ui-theme').click()};
+const CMDS={save:()=>saveDraft(true),preview:openPreview,publish:()=>{if(innerWidth<=900)setMNav('publish');else if(GH.on||GH.guess)publishGitHub();else openPublish()},'export-json':exportJSON,'export-zip':exportZip,'import-json':importJSON,connect:connectFolder,discard:discardDraft,intro:()=>post({type:'intro'}),'gh-connect':()=>openConnectGitHub(),'gh-load':loadFromGitHub,simple:()=>{setSimple(!S.simple);toast(S.simple?'Simple editor: advanced options hidden.':'Advanced options shown.')},about:aboutDlg,'ui-theme':()=>$('#ui-theme').click()};
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-cmd]');if(c){$('#file-dd').classList.remove('open');$('#file-btn').setAttribute('aria-expanded','false');CMDS[c.dataset.cmd]?.();return}
   const t=e.target.closest('[data-tool]');if(t){S.tool=t.dataset.tool;$$('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));post({type:'tool',tool:S.tool});return}
@@ -1241,22 +1363,28 @@ async function boot(){
   if(location.protocol==='file:'){document.body.append(h('div',{class:'fatal'},h('div',null,h('h1',{style:'margin:0;font:800 28px/1.1 "PP Neue Machina Inktrap",var(--ui)'},'VECTR STUDIO'),h('p',null,'Studio must run from a local web server so it can read content.json and talk to the website preview.'),h('p',null,'In the project folder run ',h('code',null,'python3 -m http.server 8080'),' and open ',h('code',null,'http://localhost:8080/editor.html'),'.'))));return}
   try{
     const base=await fetch('content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('content.json returned HTTP '+r.status);return r.json()});
-    S.base=migrate(base);
-    let draft=null;try{draft=await kvGet('draft')}catch(e){toast('Browser storage is unavailable, so drafts cannot be saved. Export regularly.','err')}
-    S.config=draft&&draft.config?migrate(draft.config):clone(S.base);S.savedAt=draft?.savedAt||null;
+    try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+    let remote=null;if(GH.on){try{remote=await GH.readContent()}catch(e){setTimeout(()=>toast('Could not read your site from GitHub: '+e.message,'warn'),600)}}
+    S.base=migrate(remote?remote.cfg:base);S.ghSha=remote?remote.sha:null;
+    let draft=null;try{draft=await kvGet('draft')}catch(e){toast('Browser storage is unavailable, so drafts cannot be saved here. Publish to GitHub to keep your changes.','err')}
+    const newer=!!(remote&&draft&&draft.config&&draft.ghSha!==remote.sha&&hash(migrate(draft.config))!==hash(S.base));
+    S.config=draft&&draft.config?migrate(draft.config):clone(S.base);S.savedAt=draft?.savedAt||null;if(remote)S.ghSha=newer?(draft.ghSha||'unknown'):remote.sha;
     try{S.published=await kvGet('published')||null;S.folder=await kvGet('folder')||null}catch(e){}
+    if(remote)S.published={hash:hash(S.base),at:remote.cfg.meta?.publishedAt||null,kind:'github',target:GH.label};
     if(!S.published)S.published={hash:hash(S.base),at:null,kind:'live',target:'content.json'};
     try{const all=await mAll();Object.entries(all).forEach(([k,v])=>{if(v&&v.blob)MEDIA[k]=URL.createObjectURL(v.blob)})}catch(e){}
+    let simple=null;try{simple=localStorage.getItem('vectr.studio.simple')}catch(e){}S.simple=simple==null?innerWidth<=900:simple==='1';app.classList.toggle('simple',S.simple);
+    if(newer)setTimeout(()=>confirmDlg('A newer version is on GitHub','It was published from another device or browser after the draft on this device was saved. Open the GitHub version, or keep working on this device’s draft.','Open GitHub version',()=>{commit(c=>{Object.keys(c).forEach(k=>delete c[k]);Object.assign(c,clone(S.base))},null,{left:true,right:true});S.ghSha=remote.sha;updateStatus();toast('Opened the version published on GitHub.')}),900);
     if(innerWidth<=900){setDevice('mobile');setMNav('pages')}
     snapshotInit();renderLeft();renderRight();updateStatus();layoutFrame();
     frame.src='index.html?studio=1';
     setTimeout(()=>{if(!frameReady){$('#floading').textContent='PREVIEW DID NOT CONNECT — CHECK THAT index.html IS IN THIS FOLDER'}},8000);
-    if(draft&&hash(draft.config)!==hash(S.base))toast('Restored your unpublished draft from '+new Date(draft.savedAt).toLocaleString()+'.');
+    if(draft&&!newer&&hash(draft.config)!==hash(S.base))toast('Restored your unpublished draft from '+new Date(draft.savedAt).toLocaleString()+'.');
   }catch(err){
     document.body.append(h('div',{class:'fatal'},h('div',null,h('h1',{style:'margin:0;font:800 28px/1.1 "PP Neue Machina Inktrap",var(--ui)'},'VECTR STUDIO'),h('p',null,'Studio could not load content.json: '+(err.message||err)),h('p',null,'Make sure editor.html, index.html and content.json are in the same folder and served by a web server.'))));
   }
 }
-window.__studio={get state(){return S},commit,undo,redo,saveDraft,publishToFolder,exportZip,makeZip,validate,select,importFiles,hash,setDevice,setPTheme};
+window.__studio={get state(){return S},GH,publishGitHub,commit,undo,redo,saveDraft,publishToFolder,exportZip,makeZip,validate,select,importFiles,hash,setDevice,setPTheme};
 boot();
 })();
 </script>
