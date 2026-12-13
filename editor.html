@@ -84,8 +84,10 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stro
 .row.sel::before{content:"";position:absolute;left:-1px;top:6px;bottom:6px;width:2px;background:var(--accent)}
 .row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .tp{font:400 10px/1 var(--mono);color:var(--text-3);text-transform:uppercase}
-.row .acts{display:flex;gap:0;opacity:.0;transition:opacity .15s}
-.row:hover .acts,.row:focus-within .acts,.row.sel .acts{opacity:1}
+.row .acts{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:flex;gap:0;opacity:0;pointer-events:none;background:var(--hover);border-radius:var(--r);box-shadow:-12px 0 12px var(--hover);transition:opacity .15s}
+.row.sel .acts{background:var(--field);box-shadow:-12px 0 12px var(--field)}
+.row:hover .acts,.row:focus-within .acts,.row.sel .acts{opacity:1;pointer-events:auto}
+@media (hover:none){.row .acts{position:static;transform:none;opacity:1;pointer-events:auto;box-shadow:none;background:none}}
 .row .ib{min-width:26px;height:26px;padding:0 4px}
 .row.hidden .nm{color:var(--text-3);text-decoration:line-through}
 .row.drag-over{box-shadow:inset 0 2px 0 var(--accent)}
@@ -306,7 +308,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const frame=$('#frame'), app=$('#app');
 const DEVICES={desktop:{w:1440,label:'Desktop'},tablet:{w:834,label:'Tablet'},mobile:{w:390,label:'Mobile'}};
-const S={config:null,base:null,sel:{kind:'section',id:'hero',el:'section'},ltab:'structure',rtab:'inspect',device:'desktop',ptheme:'system',tool:'select',
+const S={config:null,base:null,page:'home',sel:{kind:'section',id:'hero',el:'section'},ltab:'structure',rtab:'inspect',device:'desktop',ptheme:'system',tool:'select',
   ready:false,dirty:false,savedAt:null,saving:false,saveErr:null,published:null,folder:null,zoom:'fit',siteGroup:'general',mediaSel:null};
 const H={stack:[],idx:-1,lastKey:null,lastTime:0};
 let MEDIA={}; // path -> blob URL (files that live in this browser)
@@ -326,6 +328,10 @@ function hash(cfg){const c=clone(cfg);delete c.meta;const s=JSON.stringify(c);le
 function toast(msg,kind){const t=h('div',{class:'toast '+(kind||''),role:kind==='err'?'alert':'status'},msg);$('#toasts').append(t);setTimeout(()=>t.remove(),kind==='err'?9000:4200)}
 function download(blob,name){const a=h('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 const secById=(c,id)=>c.sections.find(s=>s.id===id);
+const pageSecs=(c,pid)=>c.sections.filter(s=>(s.page||'home')===pid&&s.type!=='decree');
+const decreeSec=c=>c.sections.find(s=>s.type==='decree');
+const pageById=(c,id)=>(c.pages||[]).find(p=>p.id===id);
+const pageHref=id=>id==='home'?'#/':'#/'+id;
 const projById=(c,id)=>(c.projects||[]).find(p=>p.id===id);
 const mediaById=(c,id)=>(c.media||[]).find(m=>m.id===id);
 function getPath(o,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],o)}
@@ -342,19 +348,28 @@ async function mAll(){const d=await db();return new Promise((res,rej)=>{const ou
 /* ---------- section schemas (content fields + styleable elements) ---------- */
 const COMMON_HEAD=[['index','Index number','text'],['kicker','Kicker','text'],['title','Title','text'],['lead','Supporting line','textarea']];
 const TYPES={
-  hero:{label:'Hero',desc:'Wordmark, headline, positioning and actions.',unique:true,fields:[['kicker','Kicker','text'],['title','Headline','text'],['lead','Positioning','textarea'],['statement','Statement','text'],['primary','Primary action','link'],['secondary','Secondary action','link'],['showWordmark','Show VECTR® wordmark','toggle']],els:['section','kicker','wordmark','title','lead','statement']},
-  introduction:{label:'Introduction',desc:'Philosophy and three principles.',fields:[['index','Index number','text'],['kicker','Kicker','text'],['title','Editorial title','text'],['emphasis','Emphasis line','text'],['body','Body','textarea'],['principles','Principles','list',[['title','Title','text'],['text','Text','text']]]],els:['section','kicker','title','emphasis','body','principles']},
-  work:{label:'Selected work',desc:'Featured published projects.',fields:[...COMMON_HEAD,['limit','Number of projects','number',{min:1,max:24}],['emptyText','Empty-state text','text'],['cta','Archive action','link']],els:['section','kicker','title','lead','cards']},
-  archive:{label:'Archive',desc:'Searchable, filterable list of all published projects.',fields:[...COMMON_HEAD,['defaultView','Default view','select',[['grid','Grid'],['list','List']]],['emptyText','Empty-state text','text']],els:['section','kicker','title','lead']},
-  capabilities:{label:'Capabilities',desc:'Disciplines VECTR works in.',fields:[...COMMON_HEAD,['items','Capabilities','list',[['title','Title','text'],['text','Description','text']]],['statement','Closing statement','text']],els:['section','kicker','title','lead','items','statement']},
-  about:{label:'About',desc:'Founder and practice.',fields:[['index','Index number','text'],['kicker','Kicker','text'],['title','Title','text'],['body','Body','textarea'],['quote','Quote','text'],['portrait','Portrait','media'],['portraitAlt','Portrait alt text','text']],els:['section','kicker','title','body','quote','portrait']},
-  contact:{label:'Contact',desc:'Email, form, social links and footer line.',fields:[...COMMON_HEAD,['emailLabel','Send button label','text'],['formTitle','Form title','text'],['formNote','Form note','text'],['footnote','Footer line','text'],['credits','Credits line','text']],els:['section','kicker','title','lead','links','footnote'],note:'Email, phone, location and social links are edited in Site → Contact and Site → Social.'},
-  decree:{label:'Final decree',desc:'Closing declaration. Always the last element.',unique:true,locked:true,fields:[['lines','Lines','strings'],['highlight','Highlighted word','text']],els:['section','text']},
+  hero:{label:'Hero',desc:'Wordmark, nanostructure core, headline, positioning and actions.',unique:true,fields:[['kicker','Kicker','text'],['title','Headline','text'],['lead','Positioning','textarea'],['statement','Statement','text'],['primary','Primary action','link'],['secondary','Secondary action','link'],['rail','Bottom rail labels (3)','strings'],['showWordmark','Show VECTR® wordmark','toggle']],els:['section','kicker','wordmark','title','lead','statement']},
+  pagehead:{label:'Page head',desc:'Large page title with index number and breadcrumb.',insert:true,fields:[['index','Page number','text'],['kicker','Breadcrumb label','text'],['title','Page title','text'],['lead','Introduction','textarea']],els:['section','kicker','title','lead'],make:()=>({index:'0'+((S.config.pages||[]).length),kicker:'PAGE',title:'NEW PAGE',lead:'A short introduction to this page.'})},
+  marquee:{label:'Kinetic band',desc:'Scrolling band of words, e.g. disciplines.',insert:true,fields:[['label','Label','text'],['items','Words','strings'],['speed','Loop duration (seconds)','number',{min:10,max:120}]],els:['section','items'],make:()=>({label:'',items:['THINK','DIRECT','EXECUTE'],speed:30})},
+  manifesto:{label:'Manifesto',desc:'Large declarations that light up word by word as you scroll.',insert:true,fields:[['kicker','Kicker','text'],['items','Declarations','list',[['label','Label','text'],['text','Declaration','textarea']]]],els:['section','kicker','text'],make:()=>({kicker:'THE DECLARATIONS',items:[{label:'DECLARATION 01',text:'I do not repeat. I evolve.'}]})},
+  process:{label:'Process',desc:'Sticky step titles with detailed panels.',insert:true,fields:[...[['index','Index number','text'],['kicker','Kicker','text'],['title','Title','text'],['lead','Supporting line','textarea']],['steps','Steps','list',[['title','Step name','text'],['text','Headline','text'],['points','Points (one per line)','textarea']]]],els:['section','kicker','title','lead','steps'],make:()=>({index:'',kicker:'METHOD',title:'THE SEQUENCE',lead:'',steps:[{title:'THINK',text:'Understand the problem.',points:'First point\nSecond point'},{title:'DIRECT',text:'Set the direction.',points:''},{title:'EXECUTE',text:'Finish the work.',points:''}]})},
+  cta:{label:'Call to action',desc:'Full-width stage panel with a button.',insert:true,fields:[['kicker','Kicker','text'],['title','Headline','text'],['emphasis','Highlighted line','text'],['text','Supporting text','textarea'],['button','Button','link']],els:['section','kicker','title','emphasis','text'],make:()=>({kicker:'NEXT',title:'The time for preparation is over.',emphasis:'Begin execution.',text:'',button:{label:'Enter the audience chamber',target:'#/contact'}})},
+  worklist:{label:'3D work index',desc:'Curved 3D list of project titles with depth blur and hover previews.',insert:true,fields:[['index','Index number','text'],['kicker','Kicker','text'],['title','Title','text'],['lead','Supporting line','textarea'],['sealed','Sealed records shown when empty','number',{min:3,max:12}]],els:['section','kicker','title','lead','items'],make:()=>({index:'',kicker:'INDEX',title:'THE RECORD',lead:'',sealed:6})},
+  specs:{label:'Specification table',desc:'Key / value table in technical type.',insert:true,fields:[['index','Index number','text'],['kicker','Kicker','text'],['title','Title','text'],['rows','Rows','list',[['k','Key','text'],['v','Value','text']]]],els:['section','kicker','title','rows'],make:()=>({index:'',kicker:'SPECIFICATION',title:'KEY / VALUE',rows:[{k:'Practice',v:'Independent creative practice'}]})},
+  readout:{label:'Readout',desc:'Large numbers with labels. Use only true figures.',insert:true,fields:[['index','Index number','text'],['kicker','Kicker','text'],['title','Title','text'],['items','Figures','list',[['value','Value','text'],['label','Label','text'],['text','Description','text']]]],els:['section','kicker','title','items'],make:()=>({index:'',kicker:'READOUT',title:'BY THE STRUCTURE',items:[{value:'03',label:'Directives',text:'Think. Direct. Execute.'}]})},
+  creed:{label:'Code / list',desc:'Numbered large-type list of principles.',insert:true,fields:[['index','Index number','text'],['kicker','Kicker','text'],['title','Title','text'],['lead','Supporting line','textarea'],['items','Lines','list',[['title','Line','text'],['text','Detail (optional)','text']]]],els:['section','kicker','title','lead','items'],make:()=>({index:'',kicker:'THE CODE',title:'HOW VECTR OPERATES',lead:'',items:[{title:'Engineered, not decorative.',text:''}]})},
+  introduction:{label:'Introduction',desc:'Philosophy and three principles.',insert:true,fields:[['index','Index number','text'],['kicker','Kicker','text'],['title','Editorial title','text'],['emphasis','Emphasis line','text'],['body','Body','textarea'],['principles','Principles','list',[['title','Title','text'],['text','Text','text']]]],els:['section','kicker','title','emphasis','body','principles']},
+  work:{label:'Selected work',desc:'Featured published projects (sealed plates until work is published).',insert:true,fields:[...COMMON_HEAD,['transition','Transition statement','text'],['limit','Number of projects','number',{min:1,max:24}],['emptyText','Empty-state text','text'],['vaultSlots','Sealed plates shown when empty','number',{min:3,max:9}],['cta','Archive action','link']],els:['section','kicker','title','lead','transition','cards']},
+  archive:{label:'Archive',desc:'Searchable, filterable list of all published projects.',insert:true,fields:[...COMMON_HEAD,['defaultView','Default view','select',[['grid','Grid'],['list','List']]],['emptyText','Empty-state text','text']],els:['section','kicker','title','lead']},
+  capabilities:{label:'Capabilities',desc:'Disciplines as interactive tiles (summary) or detailed rows (full).',insert:true,fields:[...COMMON_HEAD,['variant','Layout','select',[['summary','Tiles (summary)'],['full','Detailed rows']]],['link','Link','link'],['items','Capabilities','list',[['title','Title','text'],['text','Description','text'],['outputs','Typical outputs (comma separated)','text']]],['statement','Closing statement','text']],els:['section','kicker','title','lead','items','statement']},
+  about:{label:'About',desc:'Founder and practice.',insert:true,fields:[['index','Index number','text'],['kicker','Kicker','text'],['title','Title','text'],['body','Body','textarea'],['quote','Quote','text'],['portrait','Portrait','media'],['portraitAlt','Portrait alt text','text']],els:['section','kicker','title','body','quote','portrait']},
+  contact:{label:'Contact',desc:'Email link, compose form and social links.',insert:true,fields:[...COMMON_HEAD,['emailLabel','Send button label','text'],['formTitle','Form title','text'],['formNote','Form note','text']],els:['section','kicker','title','lead','links'],note:'Email, phone, location and social links are edited in Site → Contact and Site → Social. The footer line lives in Site → Footer.'},
+  decree:{label:'Final decree',desc:'Closing declaration. Always the last element of every page.',unique:true,locked:true,fields:[['lines','Lines','strings'],['highlight','Highlighted word','text']],els:['section','text']},
   text:{label:'Text block',desc:'Kicker, title and paragraph.',insert:true,fields:[...COMMON_HEAD,['body','Body','textarea']],els:['section','kicker','title','lead','body'],make:()=>({index:'',kicker:'NEW SECTION',title:'NEW SECTION TITLE',lead:'',body:'Write the section text here.'})},
   statement:{label:'Statement',desc:'One large editorial line.',insert:true,fields:[['quote','Statement','textarea'],['cite','Attribution / label','text']],els:['section','quote','cite'],make:()=>({quote:'Every structure can evolve. Every limitation can be rewritten.',cite:''})},
   media:{label:'Media',desc:'Full-width image or video.',insert:true,fields:[['media','Image or video','media'],['alt','Alt text','text'],['caption','Caption','text'],['ratio','Aspect ratio','select',[['16/9','16:9'],['21/9','21:9'],['4/3','4:3'],['1/1','1:1'],['4/5','4:5']]],['fullBleed','Full bleed (edge to edge)','toggle'],['ambient','Video: autoplay muted loop','toggle']],els:['section','media','caption'],make:()=>({media:null,alt:'',caption:'',ratio:'16/9',fullBleed:false,ambient:false})}
 };
-const EL_LABEL={section:'Section (container)',kicker:'Kicker',wordmark:'Wordmark',title:'Title',lead:'Supporting line',statement:'Statement',emphasis:'Emphasis',body:'Body',principles:'Principles',cards:'Project cards',items:'Items',quote:'Quote',portrait:'Portrait',links:'Contact links',footnote:'Footer line',text:'Decree text',media:'Media',caption:'Caption',cite:'Attribution'};
+const EL_LABEL={rows:'Rows',transition:'Transition statement',steps:'Steps',section:'Section (container)',kicker:'Kicker',wordmark:'Wordmark',title:'Title',lead:'Supporting line',statement:'Statement',emphasis:'Emphasis',body:'Body',principles:'Principles',cards:'Project cards',items:'Items',quote:'Quote',portrait:'Portrait',links:'Contact links',footnote:'Footer line',text:'Decree text',media:'Media',caption:'Caption',cite:'Attribution'};
 const MEDIA_ELS=['portrait','media','cards','wordmark'];
 
 /* ---------- history & commits ---------- */
@@ -370,7 +385,7 @@ function changed(o={}){S.dirty=true;scheduleSave();if(!o.noPush)pushConfig();if(
 function undo(){if(H.idx<=0)return;H.idx--;S.config=JSON.parse(H.stack[H.idx]);H.lastKey=null;fixSelection();changed({left:true,right:true});toast('Undone')}
 function redo(){if(H.idx>=H.stack.length-1)return;H.idx++;S.config=JSON.parse(H.stack[H.idx]);H.lastKey=null;fixSelection();changed({left:true,right:true});toast('Redone')}
 function updateHistory(){$('#undo').disabled=H.idx<=0;$('#redo').disabled=H.idx>=H.stack.length-1}
-function fixSelection(){const s=S.sel;if(s.kind==='section'&&!secById(S.config,s.id))S.sel={kind:'section',id:S.config.sections[0]?.id,el:'section'};if(s.kind==='project'&&!projById(S.config,s.id))S.sel={kind:'none'};if(s.kind==='media'&&!mediaById(S.config,s.id))S.sel={kind:'none'}}
+function fixSelection(){const s=S.sel;if(!pageById(S.config,S.page))S.page='home';if(s.kind==='section'&&!secById(S.config,s.id))S.sel={kind:'section',id:pageSecs(S.config,S.page)[0]?.id,el:'section'};if(s.kind==='page'&&!pageById(S.config,s.id))S.sel={kind:'page',id:S.page};if(s.kind==='project'&&!projById(S.config,s.id))S.sel={kind:'none'};if(s.kind==='media'&&!mediaById(S.config,s.id))S.sel={kind:'none'}}
 
 /* ---------- save (draft, local) ---------- */
 let saveT=0;
@@ -411,6 +426,7 @@ function applyEdit(key,value){
   const [scope,path]=key.split('|'); if(!path)return;
   commit(c=>{
     if(scope==='@brand')c.brand[path]=value;
+    else if(scope==='@footer'){c.footer=c.footer||{};c.footer[path]=value}
     else if(scope.startsWith('@nav:')){const n=(c.navigation||[]).find(x=>x.id===scope.slice(5));if(n)n[path]=value}
     else if(scope.startsWith('@p:')){const p=projById(c,scope.slice(3));if(p){p[path]=value;if(path==='title'&&p.slugAuto!==false)p.slug=uniqueSlug(c,slugify(value),p.id)}}
     else{const s=secById(c,scope);if(s)setPath(s.content,path,value)}
@@ -426,14 +442,17 @@ addEventListener('message',e=>{
   }
   else if(d.type==='edit'&&typeof d.key==='string'&&typeof d.value==='string'){applyEdit(d.key,d.value.slice(0,4000))}
   else if(d.type==='editEnd'){pushConfig();renderRight();renderLeft()}
+  else if(d.type==='route'&&typeof d.hash==='string'){const m=d.hash.match(/^#\/([\w-]*)\/?$/);if(m){const pid=m[1]||'home';if(pageById(S.config,pid)&&pid!==S.page){S.page=pid;renderLeft()}}}
 });
 
 /* ---------- selection ---------- */
 function select(sel,o={}){
+  if(sel.kind==='section'){const sc=secById(S.config,sel.id);if(sc&&sc.page&&sc.page!=='*'&&sc.page!==S.page){S.page=sc.page;post({type:'route',hash:pageHref(S.page)})}}
+  if(sel.kind==='page'&&sel.id!==S.page){S.page=sel.id;post({type:'route',hash:pageHref(S.page)})}
   S.sel=sel;
-  if(sel.kind==='section'||sel.kind==='project'||sel.kind==='media'||sel.kind==='site')S.rtab='inspect';
+  if(['section','project','media','site','page'].includes(sel.kind))S.rtab='inspect';
   if(sel.kind==='project'){const p=projById(S.config,sel.id);if(p){routedSlug=p.slug;post({type:'route',hash:'#/work/'+p.slug})}}
-  else{routedSlug=null;if(S.prevKind==='project')post({type:'closeProject'})}
+  else{routedSlug=null;if(S.prevKind==='project')post({type:'route',hash:pageHref(S.page)})}
   S.prevKind=sel.kind;
   if(!o.fromFrame)syncSelectionToFrame(sel.kind==='section');
   renderLeft();renderRight();
@@ -484,7 +503,7 @@ function tokenHex(v){if(!v||!/^var:/.test(v))return null;const t=S.config.theme[
 function resolvedPreviewTheme(){return S.ptheme==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):S.ptheme}
 function murl(p){return MEDIA[p]||p}
 function pathToId(p){return p?((S.config.media||[]).find(m=>m.src===p)||{}).id||null:null}
-function linkTargets(){return [...S.config.sections.map(s=>['#'+s.id,'Section · '+(s.label||s.id)]),['#top','Top of page'],['__custom','Custom URL…']]}
+function linkTargets(){return [...(S.config.pages||[]).map(p=>[pageHref(p.id),'Page · '+p.label]),...S.config.sections.filter(s=>s.page!=='*').map(s=>['#'+s.id,'Section · '+(pageById(S.config,s.page)?.label||'')+' / '+(s.label||s.id)]),['#top','Top of page'],['__custom','Custom URL…']]}
 function sect(title,open,...kids){return h('details',{class:'sect',open:open||null},h('summary',null,title),h('div',{class:'in'},kids))}
 
 /* ---------- left panel ---------- */
@@ -495,55 +514,84 @@ function renderLeft(){
 }
 let dragId=null;
 function leftStructure(box){
-  box.append(h('div',{class:'phead'},h('h2',null,'Sections'),h('button',{type:'button',class:'btn sm',onclick:openInsert},icon('plus'),'Add section')));
+  const pages=S.config.pages||[];
+  const psel=h('select',{'aria-label':'Page',onchange:e=>{select({kind:'page',id:e.target.value},{reveal:false})}},pages.map(p=>h('option',{value:p.id},p.label+'  ·  '+pageHref(p.id))));psel.value=S.page;
+  box.append(h('div',{class:'phead'},h('h2',null,'Pages · '+pages.length),h('button',{type:'button',class:'btn sm',onclick:openAddPage},icon('plus'),'Page')));
+  box.append(h('div',{style:'display:grid;grid-template-columns:1fr auto;gap:6px;padding:0 12px 6px'},h('div',{class:'f'},psel),h('button',{type:'button',class:'btn sm'+(S.sel.kind==='page'?' primary':''),onclick:()=>select({kind:'page',id:S.page})},'Settings')));
+  box.append(h('div',{class:'phead'},h('h2',null,'Sections on this page'),h('button',{type:'button',class:'btn sm',onclick:openInsert},icon('plus'),'Add section')));
   const ul=h('ul',{class:'rows',role:'listbox','aria-label':'Page sections'});
-  const secs=S.config.sections;
+  const secs=pageSecs(S.config,S.page);
+  if(!secs.length)ul.append(h('li',{class:'empty'},'This page has no sections yet.'));
   secs.forEach((s,i)=>{
-    const T=TYPES[s.type]||{label:s.type};const locked=T.locked;const sel=S.sel.kind==='section'&&S.sel.id===s.id;
-    const li=h('li',{class:'row'+(sel?' sel':'')+(s.visible===false?' hidden':''),role:'option','aria-selected':String(sel),tabindex:'0',draggable:locked?null:'true',
+    const T=TYPES[s.type]||{label:s.type};const sel=S.sel.kind==='section'&&S.sel.id===s.id;
+    const li=h('li',{class:'row'+(sel?' sel':'')+(s.visible===false?' hidden':''),role:'option','aria-selected':String(sel),tabindex:'0',draggable:'true',
       onclick:()=>select({kind:'section',id:s.id,el:'section'}),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select({kind:'section',id:s.id,el:'section'})}}},
-      locked?h('span',{class:'grip',title:'Locked as the final element'},icon('lock')):h('span',{class:'grip','aria-hidden':'true'},icon('grip')),
-      h('span',{class:'nm'},s.label||T.label),h('span',{class:'tp'},T.label),
-      h('span',{class:'acts'},
-        locked?null:ib('up','Move up',()=>moveSection(i,i-1),{disabled:i===0}),
-        locked?null:ib('down','Move down',()=>moveSection(i,i+1),{disabled:i>=secs.length-1||secs[i+1]?.type==='decree'}),
-        ib(s.visible===false?'eyeoff':'eye',s.visible===false?'Show section':'Hide section',()=>toggleSection(s.id)),
-        T.unique?null:ib('copy','Duplicate',()=>duplicateSection(s.id)),
-        locked?null:ib('trash','Delete section',()=>deleteSection(s.id))));
-    if(!locked){
-      li.addEventListener('dragstart',e=>{dragId=s.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',s.id)});
-      li.addEventListener('dragover',e=>{if(dragId&&dragId!==s.id){e.preventDefault();li.classList.add('drag-over')}});
-      li.addEventListener('dragleave',()=>li.classList.remove('drag-over'));
-      li.addEventListener('drop',e=>{e.preventDefault();li.classList.remove('drag-over');const from=secs.findIndex(x=>x.id===dragId);if(from>=0)moveSection(from,i);dragId=null});
-    }
+      h('span',{class:'grip','aria-hidden':'true'},icon('grip')),h('span',{class:'nm'},s.label||T.label),h('span',{class:'tp'},T.label),
+      h('span',{class:'acts'},ib('up','Move up',()=>moveSection(i,i-1),{disabled:i===0}),ib('down','Move down',()=>moveSection(i,i+1),{disabled:i>=secs.length-1}),
+        ib(s.visible===false?'eyeoff':'eye',s.visible===false?'Show section':'Hide section',()=>toggleSection(s.id)),T.unique?null:ib('copy','Duplicate',()=>duplicateSection(s.id)),ib('trash','Delete section',()=>deleteSection(s.id))));
+    li.addEventListener('dragstart',e=>{dragId=s.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',s.id)});
+    li.addEventListener('dragover',e=>{if(dragId&&dragId!==s.id){e.preventDefault();li.classList.add('drag-over')}});
+    li.addEventListener('dragleave',()=>li.classList.remove('drag-over'));
+    li.addEventListener('drop',e=>{e.preventDefault();li.classList.remove('drag-over');const from=secs.findIndex(x=>x.id===dragId);if(from>=0)moveSection(from,i);dragId=null});
     ul.append(li);
   });
-  box.append(ul,h('div',{style:'padding:0 12px 16px'},h('div',{class:'note info'},'Click a section to edit it. In the canvas, click any element to select it and double-click text to edit it in place. Drag rows or use the arrows to reorder. The Final decree is locked as the last element.')));
+  const d=decreeSec(S.config);
+  ul.append(h('li',{class:'row'+(S.sel.kind==='site'&&S.sel.id==='footer'?' sel':''),tabindex:'0',onclick:()=>select({kind:'site',id:'footer'})},h('span',{class:'grip'},icon('lock')),h('span',{class:'nm'},'Site index & footer'),h('span',{class:'tp'},'All pages')));
+  if(d){const sel=S.sel.kind==='section'&&S.sel.id===d.id;ul.append(h('li',{class:'row'+(sel?' sel':'')+(d.visible===false?' hidden':''),tabindex:'0',onclick:()=>select({kind:'section',id:d.id,el:'section'})},h('span',{class:'grip',title:'Locked as the final element'},icon('lock')),h('span',{class:'nm'},d.label||'Final decree'),h('span',{class:'tp'},'All pages'),h('span',{class:'acts'},ib(d.visible===false?'eyeoff':'eye',d.visible===false?'Show section':'Hide section',()=>toggleSection(d.id)))))}
+  box.append(ul,h('div',{style:'padding:0 12px 16px'},h('div',{class:'note info'},'Choose a page above, then click a section to edit it. In the canvas, click an element to select it and double-click text to edit it in place. The site index and Final decree close every page.')));
 }
 function moveSection(from,to){
-  const secs=S.config.sections;if(to<0||to>=secs.length||from===to)return;if(secs[from].type==='decree')return;
-  commit(c=>{const [x]=c.sections.splice(from,1);c.sections.splice(to,0,x);const d=c.sections.findIndex(s=>s.type==='decree');if(d>=0&&d!==c.sections.length-1)c.sections.push(c.sections.splice(d,1)[0])},null,{left:true});
+  const list=pageSecs(S.config,S.page);if(to<0||to>=list.length||from===to)return;
+  commit(c=>{const mine=pageSecs(c,S.page);const [x]=mine.splice(from,1);mine.splice(to,0,x);const others=c.sections.filter(s=>!mine.includes(s));c.sections=[...others.filter(s=>s.type!=='decree'),...mine,...others.filter(s=>s.type==='decree')]},null,{left:true});
 }
 function toggleSection(id){const s=secById(S.config,id);if(s.type==='decree'&&s.visible!==false){confirmDlg('Hide the Final decree?','The Final decree is designed to be the last word of the website. Hiding it removes the closing moment for visitors.','Hide it',()=>commit(c=>{secById(c,id).visible=false},null,{left:true,right:true}));return}
   commit(c=>{const x=secById(c,id);x.visible=x.visible===false},null,{left:true,right:true})}
-function duplicateSection(id){const s=secById(S.config,id);const n=clone(s);n.id=uniqueSecId(s.type);n.label=(s.label||TYPES[s.type].label)+' copy';
+function duplicateSection(id){const s=secById(S.config,id);const n=clone(s);n.id=uniqueSecId(s.type);n.page=s.page;n.label=(s.label||TYPES[s.type].label)+' copy';
   commit(c=>{const i=c.sections.findIndex(x=>x.id===id);c.sections.splice(i+1,0,n)},null,{left:true});select({kind:'section',id:n.id,el:'section'});toast('Section duplicated.')}
 function deleteSection(id){const s=secById(S.config,id);const core=['hero','work','archive','contact','about','capabilities','introduction'].includes(s.type);
   confirmDlg('Delete “'+(s.label||s.id)+'”?',(core?'This is a core section of the website. ':'')+'Its content and styles will be removed. You can undo this with Ctrl Z.','Delete section',()=>{
     commit(c=>{c.sections=c.sections.filter(x=>x.id!==id);(c.navigation||[]).forEach(n=>{if(n.target==='#'+id)n.target='#top'})},null,{left:true});
-    S.sel={kind:'section',id:S.config.sections[0]?.id,el:'section'};renderRight();toast('Section deleted. Undo is available.')},true)}
+    S.sel={kind:'section',id:pageSecs(S.config,S.page)[0]?.id,el:'section'};renderRight();toast('Section deleted. Undo is available.')},true)}
 function uniqueSecId(type){let i=1,id=type;while(secById(S.config,id))id=type+'-'+(++i);return id}
 function openInsert(){
-  const types=Object.entries(TYPES).filter(([k,t])=>t.insert||(!t.unique&&!secById(S.config,k)));
-  showDlg('Add a section',h('div',{class:'types'},types.map(([k,t])=>h('button',{type:'button',onclick:()=>{closeDlg();insertSection(k)}},h('b',null,t.label),h('span',null,t.desc)))),[h('button',{class:'btn',onclick:closeDlg},'Cancel')],h('p',{class:'hint',style:'margin:0;color:var(--text-3)'},'New sections are added after the selected section, always before the Final decree.'));
+  const types=Object.entries(TYPES).filter(([k,t])=>t.insert);
+  showDlg('Add a section to “'+(pageById(S.config,S.page)?.label||S.page)+'”',h('div',{class:'types'},types.map(([k,t])=>h('button',{type:'button',onclick:()=>{closeDlg();insertSection(k)}},h('b',null,t.label),h('span',null,t.desc)))),[h('button',{class:'btn',onclick:closeDlg},'Cancel')],h('p',{class:'hint',style:'margin:0;color:var(--text-3)'},'New sections are added after the selected section on this page.'));
 }
-function insertSection(type){
-  const T=TYPES[type];const id=uniqueSecId(type);const content=T.make?T.make():clone((secById(S.base,type)||{}).content||{});
+function insertSection(type,pid){
+  pid=pid||S.page;const T=TYPES[type];const id=uniqueSecId(type);
+  const tmpl=S.base.sections.find(s=>s.type===type&&s.page!=='*');const content=T.make?T.make():clone(tmpl?.content||{});
   const els={};T.els.forEach(e=>els[e]={desktop:{},tablet:{},mobile:{}});
-  const sec={id,type,visible:true,label:T.label,content,style:els};
-  commit(c=>{let at=S.sel.kind==='section'?c.sections.findIndex(s=>s.id===S.sel.id)+1:c.sections.length;const d=c.sections.findIndex(s=>s.type==='decree');if(d>=0&&at>d)at=d;c.sections.splice(at,0,sec)},null,{left:true});
-  select({kind:'section',id,el:'section'});toast(T.label+' added.');
+  const sec={id,page:pid,type,visible:true,label:T.label,content,style:els};
+  commit(c=>{const mine=pageSecs(c,pid);let at=S.sel.kind==='section'?mine.findIndex(s=>s.id===S.sel.id)+1:mine.length;if(at<=0)at=mine.length;mine.splice(at,0,sec);const others=c.sections.filter(s=>(s.page||'home')!==pid||s.type==='decree');c.sections=[...others.filter(s=>s.type!=='decree'),...mine,...others.filter(s=>s.type==='decree')]},null,{left:true});
+  select({kind:'section',id,el:'section'});toast(T.label+' added.');return id;
 }
+function openAddPage(){
+  const name=h('input',{type:'text',placeholder:'e.g. Journal','aria-label':'Page name'});const nav=h('input',{type:'checkbox',checked:true});
+  showDlg('Add a page',h('div',{style:'display:grid;gap:12px'},h('div',{class:'f'},h('span',{class:'lb'},'Page name'),name),h('label',{class:'sw',style:'justify-content:flex-start'},nav,h('span',null,'Show in the navigation')),h('p',{class:'hint',style:'margin:0;color:var(--text-3)'},'The page starts with a page head, a text block and a call to action. The site index and Final decree are added automatically.')),
+   [h('button',{class:'btn',onclick:closeDlg},'Cancel'),h('button',{class:'btn primary',onclick:()=>{const label=name.value.trim();if(!label){toast('Name the page.','warn');return}let id=slugify(label),k=1;while(pageById(S.config,id)||id==='work'&&false)id=slugify(label)+'-'+(++k);
+     commit(c=>{c.pages.push({id,label,title:label+' — '+c.brand.name+c.brand.mark,description:'',inNav:nav.checked});if(nav.checked)c.navigation.push({id:rid('n'),label,target:'#/'+id})},null);
+     closeDlg();S.page=id;post({type:'route',hash:pageHref(id)});
+     const n=String(S.config.pages.length).padStart(2,'0');const ph=insertSection('pagehead',id);commit(c=>{const s=secById(c,ph);s.content={index:n,kicker:label.toUpperCase(),title:label.toUpperCase(),lead:'A short introduction to this page.'}},null);insertSection('text',id);insertSection('cta',id);
+     select({kind:'page',id});toast('Page “'+label+'” added.')}},'Add page')]);setTimeout(()=>name.focus(),30)}
+function inspectPage(box,pg){
+  const id=pg.id;const set=(k,v,o)=>commit(c=>{pageById(c,id)[k]=v},'pg:'+id+k,o);
+  box.append(h('div',{class:'ctx'},h('span',{class:'sub'},'Page · '+pageHref(id)),h('h3',null,pg.label),
+    h('div',{class:'grid2'},h('button',{type:'button',class:'btn sm',onclick:()=>post({type:'route',hash:pageHref(id)})},'Show in canvas'),id==='home'?h('span'):h('button',{type:'button',class:'btn sm danger',onclick:()=>deletePage(id)},'Delete page'))));
+  box.append(sect('Page',true,F.text('Name (navigation and Studio)',()=>pageById(S.config,id)?.label,v=>set('label',v,{noPush:false})),
+    F.text('Browser title',()=>pageById(S.config,id)?.title,v=>set('title',v),{hint:'Shown in the browser tab and search results.'}),
+    F.area('Meta description',()=>pageById(S.config,id)?.description,v=>set('description',v),{rows:3,hint:'Leave empty to use the site description.'}),
+    id==='home'?h('p',{class:'hint',style:'margin:0;font:400 10px/1.5 var(--mono);color:var(--text-3)'},'THE HOME PAGE LIVES AT #/ AND CANNOT BE RENAMED OR DELETED.'):F.text('Address',()=>id,()=>{},{hint:'Page address: #/'+id,onchange:e=>renamePage(id,e.target.value)}),
+    F.select('Background scene (particle formation)',[['core','Core · sphere'],['ring','Ring · torus'],['lattice','Lattice · plane'],['helix','Helix · double strand'],['portal','Portal · concentric']],()=>pageById(S.config,id)?.scene||'core',v=>set('scene',v)),
+    F.toggle('Show in the navigation',()=>(S.config.navigation||[]).some(n=>n.target===pageHref(id)),v=>{commit(c=>{const has=c.navigation.findIndex(n=>n.target===pageHref(id));if(v&&has<0)c.navigation.push({id:rid('n'),label:pageById(c,id).label,target:pageHref(id)});if(!v&&has>=0)c.navigation.splice(has,1)},null)})),
+    sect('Sections',true,h('p',{class:'hint',style:'margin:0;color:var(--text-2);font-size:12px'},pageSecs(S.config,id).length+' sections. Manage them in the Structure list.'),h('button',{type:'button',class:'btn sm',onclick:openInsert},icon('plus'),'Add section')));
+}
+function renamePage(oldId,raw){const nid=slugify(raw);if(!nid||nid===oldId)return renderRight();if(pageById(S.config,nid)){toast('Another page already uses #/'+nid+'.','warn');return renderRight()}
+  commit(c=>{pageById(c,oldId).id=nid;c.sections.forEach(s=>{if(s.page===oldId)s.page=nid});const fix=t=>t==='#/'+oldId?'#/'+nid:t;c.navigation.forEach(n=>n.target=fix(n.target));c.sections.forEach(s=>Object.values(s.content||{}).forEach(v=>{if(v&&typeof v==='object'&&v.target)v.target=fix(v.target)}))},null,{left:true});
+  S.page=nid;S.sel={kind:'page',id:nid};post({type:'route',hash:pageHref(nid)});renderRight();toast('Page address changed and links updated.')}
+function deletePage(id){const pg=pageById(S.config,id);const n=pageSecs(S.config,id).length;
+  confirmDlg('Delete the page “'+pg.label+'”?','Its '+n+' section(s) are removed and navigation links to it are deleted. You can undo this with Ctrl Z.','Delete page',()=>{
+    commit(c=>{c.pages=c.pages.filter(p=>p.id!==id);c.sections=c.sections.filter(s=>s.page!==id);c.navigation=c.navigation.filter(x=>x.target!=='#/'+id)},null,{left:true});
+    S.page='home';S.sel={kind:'page',id:'home'};post({type:'route',hash:'#/'});renderRight();toast('Page deleted. Undo is available.')},true)}
 
 function leftProjects(box){
   const ps=S.config.projects||[];
@@ -582,7 +630,7 @@ function mediaTile(m,onclick,sel){const im=h('span',{class:'im'});if(m.type==='i
   if(m.type==='video')im.append(h('span',{class:'badge',style:'background:var(--panel)'},'VIDEO'));
   return h('button',{type:'button',class:'mtile'+(sel?' sel':''),onclick,title:m.name||m.src},im,h('span',{class:'cap'},m.name||m.src.split('/').pop()))}
 
-const SITE_GROUPS=[['general','General & SEO'],['brand','Brand'],['navigation','Navigation'],['contact','Contact'],['social','Social links'],['categories','Categories']];
+const SITE_GROUPS=[['general','General & SEO'],['brand','Brand'],['navigation','Navigation'],['contact','Contact'],['social','Social links'],['footer','Site index & footer'],['categories','Categories']];
 function leftSite(box){
   box.append(h('div',{class:'phead'},h('h2',null,'Site settings')));
   box.append(h('ul',{class:'rows'},SITE_GROUPS.map(([k,l])=>{const sel=S.sel.kind==='site'&&S.sel.id===k;return h('li',{class:'row'+(sel?' sel':''),tabindex:'0',onclick:()=>select({kind:'site',id:k}),onkeydown:e=>{if(e.key==='Enter')select({kind:'site',id:k})}},h('span',{class:'nm'},l))})));
@@ -601,6 +649,7 @@ function rightInspect(box){
   if(s.kind==='project'){const p=projById(S.config,s.id);if(p)return inspectProject(box,p)}
   if(s.kind==='media'){const m=mediaById(S.config,s.id);if(m)return inspectMedia(box,m)}
   if(s.kind==='site')return inspectSite(box,s.id);
+  if(s.kind==='page'){const pg=pageById(S.config,s.id);if(pg)return inspectPage(box,pg)}
   box.append(h('div',{class:'empty'},'Select a section, project or media item to edit it.'));
 }
 function inspectSection(box,sec){
@@ -744,7 +793,7 @@ function inspectProject(box,p){
     ()=>({role:'',name:''}),{add:v=>commit(c=>{const x=projById(c,id);(x.credits=x.credits||[]).push(v)},null,{right:true}),remove:i=>commit(c=>{projById(c,id).credits.splice(i,1)},null,{right:true}),move:(a,b)=>commit(c=>{const arr=projById(c,id).credits;arr.splice(b,0,arr.splice(a,1)[0])},null,{right:true}),title:x=>x.role||'',addLabel:'Add credit'})));
 }
 function duplicateProject(id){const p=clone(projById(S.config,id));p.id=rid('p');p.title=(p.title||'Untitled')+' copy';p.slug=uniqueSlug(S.config,slugify(p.title),p.id);p.status='draft';commit(c=>{const i=c.projects.findIndex(x=>x.id===id);c.projects.splice(i+1,0,p)},null,{left:true});select({kind:'project',id:p.id});toast('Project duplicated as a draft.')}
-function deleteProject(id){const p=projById(S.config,id);confirmDlg('Delete “'+(p.title||'Untitled')+'”?','The project and its text are removed. Its media stays in the library. You can undo this with Ctrl Z.','Delete project',()=>{commit(c=>{c.projects=c.projects.filter(x=>x.id!==id)},null,{left:true});S.sel={kind:'none'};post({type:'closeProject'});renderRight();toast('Project deleted. Undo is available.')},true)}
+function deleteProject(id){const p=projById(S.config,id);confirmDlg('Delete “'+(p.title||'Untitled')+'”?','The project and its text are removed. Its media stays in the library. You can undo this with Ctrl Z.','Delete project',()=>{commit(c=>{c.projects=c.projects.filter(x=>x.id!==id)},null,{left:true});S.sel={kind:'none'};post({type:'route',hash:pageHref(S.page)});renderRight();toast('Project deleted. Undo is available.')},true)}
 
 /* ---------- media ---------- */
 function mediaUsage(id){const out=[];const c=S.config;(c.projects||[]).forEach(p=>{if(p.cover?.media===id)out.push('Cover · '+p.title);(p.gallery||[]).forEach(g=>{if(g.media===id)out.push('Gallery · '+p.title)})});c.sections.forEach(s=>{Object.entries(s.content||{}).forEach(([k,v])=>{if(v===id)out.push('Section · '+(s.label||s.id))})});const mm=mediaById(c,id);if(mm&&c.site.ogImage===mm.src)out.push('Social sharing image');if(mm&&c.site.favicon===mm.src)out.push('Favicon');return out}
@@ -836,6 +885,12 @@ function inspectSite(box,group){
   if(group==='social'){const so=()=>S.config.social;box.append(sect('Social links',true,F.list('Profiles',so,(x,i)=>h('div',{style:'display:grid;gap:8px'},F.text('Label',()=>so()[i]?.label,v=>commit(cc=>{cc.social[i].label=v},'sl'+i)),F.text('URL',()=>so()[i]?.url,v=>commit(cc=>{cc.social[i].url=v},'su'+i),{type:'url',ph:'https://'})),
     ()=>({id:rid('so'),label:'New profile',url:''}),{add:v=>commit(cc=>{cc.social.push(v)},null,{right:true}),remove:i=>commit(cc=>{cc.social.splice(i,1)},null,{right:true}),move:(a,b)=>commit(cc=>{const arr=cc.social;arr.splice(b,0,arr.splice(a,1)[0])},null,{right:true}),title:x=>x.label,addLabel:'Add profile'}),
     h('p',{class:'hint',style:'margin:0;font:400 10px/1.5 var(--mono);color:var(--text-3)'},'PROFILES WITHOUT A URL ARE HIDDEN ON THE WEBSITE.')))}
+  if(group==='footer'){c.footer=c.footer||{};box.append(sect('Site index (before the Final decree on every page)',true,
+    F.toggle('Show the site index',()=>S.config.footer.showIndex!==false,v=>commit(cc=>{cc.footer.showIndex=v},null)),
+    F.text('Sign-off line',()=>S.config.footer.signoff,v=>commit(cc=>{cc.footer.signoff=v},'ft:s')),
+    F.text('Copyright line',()=>S.config.footer.note,v=>commit(cc=>{cc.footer.note=v},'ft:n')),
+    F.text('Credits line',()=>S.config.footer.credits,v=>commit(cc=>{cc.footer.credits=v},'ft:c')),
+    h('div',{class:'note info'},'The Final decree always follows the site index, so it stays the last word of every page.')))}
   if(group==='categories'){const ca=()=>S.config.categories;box.append(sect('Project categories',true,F.list('Categories',ca,(x,i)=>F.text('Label',()=>ca()[i]?.label,v=>commit(cc=>{cc.categories[i].label=v},'cl'+i)),()=>({id:rid('c'),label:'New category'}),
     {add:v=>commit(cc=>{cc.categories.push(v)},null,{right:true}),remove:i=>{const ct=ca()[i];const n=(S.config.projects||[]).filter(p=>(p.categories||[]).includes(ct.id)).length;const go=()=>commit(cc=>{cc.categories.splice(i,1);(cc.projects||[]).forEach(p=>{p.categories=(p.categories||[]).filter(q=>q!==ct.id)})},null,{right:true});n?confirmDlg('Remove “'+ct.label+'”?',n+' project(s) use it. It will be removed from them.','Remove',go,true):go()},
      move:(a,b)=>commit(cc=>{const arr=cc.categories;arr.splice(b,0,arr.splice(a,1)[0])},null,{right:true}),title:x=>x.label,addLabel:'Add category'}),
@@ -888,6 +943,22 @@ function rightLayout(box){
   box.append(sect('Grid',true,F.num('Max content width (px)',()=>L.maxWidth,v=>commit(cc=>{cc.layout.maxWidth=v},'lay:mw'),{min:720,max:2400}),F.range('Corner radius (px)',()=>L.radius,v=>commit(cc=>{cc.layout.radius=v},'lay:r'),{min:0,max:24}),
     h('span',{class:'hint',style:'font:400 10px/1 var(--mono);color:var(--text-3)'},'PAGE MARGIN (PX)'),h('div',{class:'grid4',style:'grid-template-columns:repeat(3,1fr)'},['desktop','tablet','mobile'].map(d=>F.num(DEVICES[d].label,()=>L.gutter[d],v=>sd('gutter',d,v),{min:0,max:200}))),
     h('span',{class:'hint',style:'font:400 10px/1 var(--mono);color:var(--text-3)'},'SECTION SPACING (PX, TOP AND BOTTOM)'),h('div',{class:'grid4',style:'grid-template-columns:repeat(3,1fr)'},['desktop','tablet','mobile'].map(d=>F.num(DEVICES[d].label,()=>L.sectionSpacing[d],v=>sd('sectionSpacing',d,v),{min:0,max:400})))));
+  const xg=k=>(S.config.experience||{})[k],xs=(k,v,key)=>commit(cc=>{cc.experience=cc.experience||{};cc.experience[k]=v},key||null);
+  const strList=(k,label,add)=>F.list(label,()=>xg(k)||[],(it,i)=>F.text('Line',()=>(xg(k)||[])[i],v=>commit(cc=>{cc.experience[k][i]=v},'x:'+k+i)),()=>add,{add:v=>commit(cc=>{(cc.experience[k]=cc.experience[k]||[]).push(v)},null,{right:true}),remove:i=>commit(cc=>{cc.experience[k].splice(i,1)},null,{right:true}),move:(a,b)=>commit(cc=>{const arr=cc.experience[k];arr.splice(b,0,arr.splice(a,1)[0])},null,{right:true}),title:x=>String(x).slice(0,22),addLabel:'Add line'});
+  box.append(sect('Experience layers',true,
+    F.toggle('Boot gate (Enter screen with clock and boot log)',()=>xg('bootGate')!==false,v=>xs('bootGate',v)),
+    F.toggle('Particle field behind every page',()=>xg('field')!==false,v=>xs('field',v)),
+    F.range('Particle density',()=>xg('density')??1200,v=>xs('density',v,'x:den'),{min:300,max:2400,step:100,hint:'Phones automatically use about half.'}),
+    F.toggle('3D depth when headlines scroll away',()=>xg('depthScroll')!==false,v=>xs('depthScroll',v)),
+    F.toggle('Decoding text effect',()=>xg('scramble')!==false,v=>xs('scramble',v)),
+    F.toggle('Cursor ring (mouse only)',()=>xg('cursor')!==false,v=>xs('cursor',v)),
+    F.toggle('HUD frame (section, clock, credit)',()=>xg('hud')!==false,v=>xs('hud',v)),
+    F.toggle('Opt-in ambient sound (synthesised, never autoplays)',()=>xg('sound')!==false,v=>xs('sound',v)),
+    F.text('Clock label',()=>xg('clockLabel'),v=>xs('clockLabel',v,'x:cl')),
+    h('button',{type:'button',class:'btn sm',onclick:()=>post({type:'gate'})},'Replay boot gate in canvas'),
+    h('div',{class:'note info'},'Scenes are chosen per page in Structure → page Settings. Visitors with “reduce motion” get a still field, no depth effects and no decoding.')),
+   sect('Drifting fragments',false,strList('fragments','Fragment lines','NEW FRAGMENT')),
+   sect('Boot log',false,strList('bootLines','Boot lines (start with [ OK ] for a green tick)','[ OK ] NEW LINE')));
   box.append(sect('Atmosphere & motion',true,F.toggle('Film grain texture',()=>L.grain!==false,v=>commit(cc=>{cc.layout.grain=v},null)),F.toggle('Hero node mesh',()=>c.motion.heroMesh!==false,v=>commit(cc=>{cc.motion.heroMesh=v},null)),
     F.toggle('Scroll reveals',()=>c.motion.reveals!==false,v=>commit(cc=>{cc.motion.reveals=v},null)),h('div',{class:'note info'},'Visitors who turn on “reduce motion” in their device settings always get a still version, whatever is set here.')));
 }
@@ -904,6 +975,9 @@ function validate(c){
   if(!Array.isArray(c.sections)||!c.sections.length)E('The page has no sections.');
   const ids=new Set();c.sections.forEach(s=>{if(ids.has(s.id))E('Two sections share the anchor #'+s.id+'.');ids.add(s.id)});
   const dec=c.sections.findIndex(s=>s.type==='decree');if(dec<0)W('The Final decree section is missing.');else if(c.sections[dec].visible===false)W('The Final decree is hidden.');
+  const pids=new Set();(c.pages||[]).forEach(p=>{if(pids.has(p.id))E('Two pages share the address #/'+p.id+'.');pids.add(p.id);if(!c.sections.some(s=>s.page===p.id))W('The page “'+p.label+'” has no sections.')});
+  c.sections.forEach(s=>{if(s.page!=='*'&&!pids.has(s.page))E('Section “'+(s.label||s.id)+'” belongs to a page that no longer exists.')});
+  (c.navigation||[]).forEach(n=>{const m=String(n.target||'').match(/^#\/([\w-]*)$/);if(m&&!pids.has(m[1]||'home'))W('Navigation link “'+n.label+'” points to a missing page.')});
   const slugs=new Set();(c.projects||[]).forEach(p=>{if(slugs.has(p.slug))E('Two projects share the address #/work/'+p.slug+'.');slugs.add(p.slug)});
   const pub=(c.projects||[]).filter(p=>p.status==='published');
   if(!pub.length)W('No projects are published. Selected work and the Archive will show their empty states.');
@@ -1019,6 +1093,11 @@ document.addEventListener('keydown',e=>{
 function migrate(c){
   c=clone(c);c.schema=c.schema||'vectr.site/2';c.meta=c.meta||{revision:1};c.site=c.site||{};c.brand=c.brand||{};c.media=c.media||[];c.projects=c.projects||[];c.categories=c.categories||[];c.navigation=c.navigation||[];c.social=c.social||[];c.contact=c.contact||{};
   c.layout=c.layout||{maxWidth:1440,gutter:{desktop:64,tablet:40,mobile:20},sectionSpacing:{desktop:144,tablet:104,mobile:72},radius:2};c.motion=c.motion||{reveals:true,heroMesh:true};c.intro=c.intro||{enabled:true,oncePerSession:true,lines:['',''],duration:5200};
+  if(!Array.isArray(c.pages)||!c.pages.length)c.pages=[{id:'home',label:'Home',title:c.site.title||'',description:'',inNav:false}];
+  c.footer=c.footer||{showIndex:true,note:'',credits:'',signoff:''};
+  c.experience=Object.assign({bootGate:true,field:true,density:1200,cursor:true,hud:true,sound:true,depthScroll:true,scramble:true,fragments:[],bootLines:[],clockLabel:'LOCAL TIME'},c.experience||{});
+  (c.pages||[]).forEach(p=>{if(!p.scene)p.scene=({home:'core',work:'ring',capabilities:'lattice',about:'helix',contact:'portal'})[p.id]||'core'});
+  c.sections.forEach(s=>{if(!s.page)s.page=s.type==='decree'?'*':'home'});
   c.sections.forEach(s=>{s.content=s.content||{};s.style=s.style||{};const T=TYPES[s.type];if(T)T.els.forEach(e=>{s.style[e]=s.style[e]||{desktop:{},tablet:{},mobile:{}}})});
   return c;
 }
