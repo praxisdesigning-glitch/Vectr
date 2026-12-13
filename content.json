@@ -1,3757 +1,848 @@
 {
-  "$schema": "praxis-content/3",
-  "source": "praxis-glass",
+  "schema": "vectr.site/2",
   "meta": {
-    "title": "Vishal Singh Kahar — Art Director & Photographer · PRAXIS",
-    "short": "PRAXIS",
-    "description": "Vishal Singh Kahar is an independent art director and photographer: brand identity, packaging and imagery for consumer brands. Based in India, working worldwide.",
-    "lang": "en",
-    "favicon": "",
-    "version": 1,
-    "updated": "2026-12-12T04:20:18.417Z"
+    "revision": 1,
+    "updatedAt": "2026-12-13T00:00:00Z",
+    "publishedAt": null,
+    "notes": "Single source of truth for index.html and editor.html (VECTR Studio)."
   },
   "site": {
-    "person": "Vishal Singh Kahar",
-    "roles": [
-      "Art Director",
-      "Photographer",
-      "Brand Consultant",
-      "Graphic Designer"
-    ],
-    "practiceLine": "Art direction · Photography · Brand · Graphic design",
-    "years": "6+",
-    "brands": "40+",
-    "bio": "With over 6 years of experience in the dynamic world of graphic design and photography, I have honed my craft, creating visually striking and impactful designs. My passion lies in blending creativity with precision, ensuring that every project not only meets but exceeds client expectations. As a designer, I focus on producing work that not only looks great but communicates the brand's message effectively across all platforms.",
-    "experience": "Over 6 years in graphic design and photography, working across branding, marketing, photoshoots, video production, packaging and graphic design.",
-    "mission": "Our mission is to craft visually compelling designs and capture timeless moments through our innovative graphic design and photography services. We strive to bring our clients' visions to life by delivering high-quality, creative solutions that resonate with their audience and leave a lasting impact.",
-    "vision": "Our vision is to be recognized as a leading force in the graphic design and photography industry, known for our creativity, professionalism, and dedication to excellence. We aspire to continually push the boundaries of visual storytelling, setting new standards for quality and innovation while building lasting relationships with our clients.",
-    "capabilities": [
-      {
-        "name": "Branding",
-        "text": "Developing a strong, recognizable brand identity."
-      },
-      {
-        "name": "Marketing",
-        "text": "Creating an excellent engagement with your target audience through our designs."
-      },
-      {
-        "name": "Photoshoots",
-        "text": "Connecting your brand with amazing photoshoots and video shoots."
-      },
-      {
-        "name": "Video production",
-        "text": "Need a video that's not just good, but great? We're your team. We specialize in creating captivating videos that leave a lasting impression. Whether you need a product demo, a corporate video, or a social media ad, we've got the skills and experience to bring your vision to life."
-      },
-      {
-        "name": "Package designing",
-        "text": "In today's competitive market, packaging is more than just a functional necessity; it's a powerful marketing tool. Our comprehensive package design services encompass everything from concept development to final production, ensuring that your packaging is not only visually appealing but also structurally sound and cost-effective."
-      },
-      {
-        "name": "Graphic designing",
-        "text": "In today's competitive market, graphic design is more than just a visual element; it's a strategic marketing asset. Our comprehensive graphic design services cover everything from creative concept development to final execution, ensuring your visuals are not only captivating but also aligned with your brand's goals and message."
-      }
-    ],
-    "tools": [
-      "Adobe Illustrator",
-      "Adobe Photoshop",
-      "Adobe"
-    ],
-    "clients": [
-      "Vikas Foods",
-      "Kasutam",
-      "Lazeez Hakeem",
-      "Gupta Enterprises",
-      "Bhukkads",
-      "Pack & Track",
-      "Greensol",
-      "Swastik",
-      "Ecoholics",
-      "Ravi Rao Photography"
-    ],
-    "clientsMore": "And 30+ more brands, still counting.",
-    "labIntro": "Experimental work, AI-assisted visuals, compositing and personal visual explorations. Each piece is shown as a test strip: hover or tap to bring up the exposure.",
-    "email": "praxis.designing@gmail.com",
-    "phone": "+919243824709",
-    "phoneDisplay": "+91 9243824709",
-    "socials": []
+    "title": "VECTR® — Independent Creative Practice",
+    "description": "VECTR® is an independent creative practice founded by Vishal Singh Kahar, working across creative direction, brand systems, graphic design, photography, motion and digital experiences.",
+    "lang": "en",
+    "url": "",
+    "ogImage": "",
+    "favicon": "",
+    "noindex": false
   },
-  "settings": {
-    "breakpoints": {
-      "tablet": 1000,
-      "mobile": 680
-    },
-    "theme": {
-      "mode": "dark"
-    },
-    "motion": {
-      "enabled": true,
-      "respectReduced": true,
-      "duration": 900,
-      "easing": "expo"
-    },
-    "loader": {
-      "enabled": true,
-      "duration": 5000,
-      "word": "PRAXIS",
-      "tz": "Asia/Kolkata",
-      "tzLabel": "IST",
-      "lines": [
-        "Brand identity",
-        "Packaging",
-        "Photography",
-        "Film & motion",
-        "Campaigns",
-        "Art direction"
-      ]
-    },
-    "fx": {
-      "interactive": true
-    },
-    "cursor": {
-      "enabled": false,
-      "coords": false,
-      "safelight": false
-    },
-    "progress": false,
-    "grain": 0
+  "brand": {
+    "name": "VECTR",
+    "mark": "®",
+    "descriptor": "INDEPENDENT CREATIVE PRACTICE",
+    "founder": "Vishal Singh Kahar",
+    "founderRole": "Founder & Creative Director",
+    "founderCredit": "FOUNDED BY VISHAL SINGH KAHAR",
+    "coreLine": "THINK. DIRECT. EXECUTE.",
+    "philosophy": "Direction is deliberate. Execution is absolute."
   },
-  "tokens": {
-    "fonts": {
-      "display": "\"Power Grotesk\",\"Bricolage Grotesque\",ui-sans-serif,system-ui,sans-serif",
-      "body": "Inter",
-      "mono": "JetBrains Mono",
-      "dot": "Doto"
+  "theme": {
+    "default": "system",
+    "dark": {
+      "stage": "#07090a",
+      "on-stage": "#dde3df",
+      "base": "#0c100f",
+      "surface": "#121816",
+      "raised": "#1a221f",
+      "overlay": "#1f2825",
+      "ink": "#dde3df",
+      "ink-2": "#aab4ae",
+      "ink-3": "#8e9993",
+      "line": "#26302c",
+      "line-strong": "#64726b",
+      "emerald-deep": "#0b2e22",
+      "emerald": "#12573f",
+      "emerald-lit": "#2f9e70",
+      "accent": "#6bd6a4",
+      "on-emerald": "#e8eee9",
+      "antique": "#b39a64",
+      "stage-accent": "#6bd6a4",
+      "focus": "#7fe3b4",
+      "danger": "#f08a72",
+      "success": "#8fd6b0"
     },
-    "vars": {
-      "maxw": "1600px",
-      "gutter": "clamp(16px, 3vw, 48px)",
-      "col-gap": "clamp(12px,1.6vw,24px)",
-      "section-pad": "clamp(72px, 8vw, 124px)",
-      "ease": "cubic-bezier(.2,.7,.1,1)",
-      "radius-btn": "999px",
-      "card-gap": "32px",
-      "noise": "0",
-      "r-card": "34px",
-      "r-in": "22px"
+    "light": {
+      "stage": "#0f2a20",
+      "on-stage": "#efeadf",
+      "base": "#f3f0e8",
+      "surface": "#ebe7dc",
+      "raised": "#e3ded1",
+      "overlay": "#fbf9f4",
+      "ink": "#10251c",
+      "ink-2": "#34493f",
+      "ink-3": "#536359",
+      "line": "#d8d2c4",
+      "line-strong": "#76817a",
+      "emerald-deep": "#0f3a2b",
+      "emerald": "#14563e",
+      "emerald-lit": "#1e6e4e",
+      "accent": "#0f6a47",
+      "on-emerald": "#f3f0e8",
+      "antique": "#6f5830",
+      "stage-accent": "#8fdcb8",
+      "focus": "#0d6b47",
+      "danger": "#a8361f",
+      "success": "#1e6e4e"
     },
-    "themes": {
-      "light": {
-        "bg": "#050509",
-        "surface": "#121220",
-        "text": "#F2F1F8",
-        "muted": "#9C9AB5",
-        "border": "rgba(242,241,248,.12)",
-        "deep": "#000000",
-        "accent": "#FF6A3D",
-        "accent-2": "#E04E22",
-        "accentInk": "#FFFFFF",
-        "accentStrong": "#FF6A3D",
-        "silentBg": "#F1F0F7",
-        "silentSurface": "#E6E4F0",
-        "silentText": "#15141C",
-        "silentMuted": "#6E6B80",
-        "silentBorder": "rgba(21,20,28,.1)",
-        "glass": "rgba(255,255,255,.6)",
-        "gradient": "linear-gradient(180deg,#F1F0F7,#E8E6F1)",
-        "shadow": "0 30px 60px -34px rgba(10,8,30,.35)",
-        "selection": "#15141C",
-        "selectionText": "#F1F0F7",
-        "hover": "rgba(21,20,28,.04)",
-        "focus": "#6A5CF0",
-        "lime": "#DDF46A"
-      },
-      "dark": {
-        "bg": "#050509",
-        "surface": "#121220",
-        "text": "#F2F1F8",
-        "muted": "#9A98B3",
-        "border": "rgba(242,241,248,.12)",
-        "deep": "#000000",
-        "accent": "#FF7A4F",
-        "accent-2": "#FF6A3D",
-        "accentInk": "#FFFFFF",
-        "accentStrong": "#FF7A4F",
-        "silentBg": "#08080F",
-        "silentSurface": "#13121F",
-        "silentText": "#F2F1F8",
-        "silentMuted": "#9A98B3",
-        "silentBorder": "rgba(242,241,248,.1)",
-        "glass": "rgba(26,25,46,.62)",
-        "gradient": "linear-gradient(180deg,#06060C,#0E0D26)",
-        "shadow": "0 30px 60px -30px rgba(0,0,0,.8)",
-        "selection": "#F2F1F8",
-        "selectionText": "#08080F",
-        "hover": "rgba(242,241,248,.05)",
-        "focus": "#9D94FF",
-        "lime": "#DDF46A"
-      }
-    }
+    "status": "Provisional palette: design interpretation, not yet sampled from approved references."
   },
   "typography": {
-    "display": {
-      "desktop": {
-        "font-family": "var(--font-display)",
-        "font-size": "88px",
-        "font-weight": "500",
-        "line-height": "1",
-        "letter-spacing": "-.035em",
-        "word-spacing": ".06em",
-        "text-wrap": "balance"
+    "fonts": [
+      {
+        "family": "PP Neue Machina Inktrap",
+        "src": "fonts/PPNeueMachina-InktrapUltrabold.woff2",
+        "weight": "800",
+        "style": "normal",
+        "licence": "personal-use"
       },
-      "tablet": {
-        "font-size": "64px"
+      {
+        "family": "PP Neue Machina Plain",
+        "src": "fonts/PPNeueMachina-PlainUltrabold.woff2",
+        "weight": "800",
+        "style": "normal",
+        "licence": "personal-use"
       },
-      "mobile": {
-        "font-size": "38px",
-        "letter-spacing": "-.03em"
+      {
+        "family": "PP Neue Machina Plain",
+        "src": "fonts/PPNeueMachina-PlainRegular.woff2",
+        "weight": "400",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Valve Plain",
+        "src": "fonts/PPValve-PlainMedium.woff2",
+        "weight": "500",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Valve Plain",
+        "src": "fonts/PPValve-PlainExtrabold.woff2",
+        "weight": "800",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Valve Stencil",
+        "src": "fonts/PPValve-StencilExtrabold.woff2",
+        "weight": "800",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "Space Mono",
+        "src": "fonts/SpaceMono-Regular.woff2",
+        "weight": "400",
+        "style": "normal",
+        "licence": "ofl"
+      },
+      {
+        "family": "Space Mono",
+        "src": "fonts/SpaceMono-Bold.woff2",
+        "weight": "700",
+        "style": "normal",
+        "licence": "ofl"
+      },
+      {
+        "family": "PP Editorial Old",
+        "src": "fonts/PPEditorialOld-Regular.woff2",
+        "weight": "400",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Editorial Old",
+        "src": "fonts/PPEditorialOld-Italic.woff2",
+        "weight": "400",
+        "style": "italic",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Editorial Old",
+        "src": "fonts/PPEditorialOld-Ultrabold.woff2",
+        "weight": "800",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "Cormorant Garamond",
+        "src": "fonts/CormorantGaramond-Regular.woff2",
+        "weight": "400",
+        "style": "normal",
+        "licence": "ofl"
+      },
+      {
+        "family": "Cormorant Garamond",
+        "src": "fonts/CormorantGaramond-Medium.woff2",
+        "weight": "500",
+        "style": "normal",
+        "licence": "ofl"
+      },
+      {
+        "family": "Cormorant Garamond",
+        "src": "fonts/CormorantGaramond-Italic.woff2",
+        "weight": "400",
+        "style": "italic",
+        "licence": "ofl"
+      }
+    ],
+    "families": {
+      "inktrap": {
+        "label": "Neue Machina Inktrap",
+        "stack": "'PP Neue Machina Inktrap','PP Neue Machina Plain','Arial Black',system-ui,sans-serif"
+      },
+      "machina": {
+        "label": "Neue Machina Plain",
+        "stack": "'PP Neue Machina Plain','Arial Black',system-ui,sans-serif"
+      },
+      "valve": {
+        "label": "PP Valve",
+        "stack": "'PP Valve Plain',system-ui,-apple-system,'Segoe UI',sans-serif"
+      },
+      "stencil": {
+        "label": "PP Valve Stencil",
+        "stack": "'PP Valve Stencil','PP Valve Plain',system-ui,sans-serif"
+      },
+      "mono": {
+        "label": "Space Mono",
+        "stack": "'Space Mono',ui-monospace,Menlo,monospace"
+      },
+      "editorial": {
+        "label": "PP Editorial Old",
+        "stack": "'PP Editorial Old','Cormorant Garamond',Georgia,serif"
+      },
+      "serif": {
+        "label": "Cormorant Garamond",
+        "stack": "'Cormorant Garamond',Georgia,'Times New Roman',serif"
       }
     },
-    "h2": {
-      "desktop": {
-        "font-family": "var(--font-display)",
-        "font-size": "54px",
-        "font-weight": "500",
-        "line-height": "1.04",
-        "letter-spacing": "-.03em",
-        "word-spacing": ".05em",
-        "text-wrap": "balance"
+    "roles": {
+      "display-xl": {
+        "family": "inktrap",
+        "weight": 800,
+        "size": {
+          "desktop": 176,
+          "tablet": 120,
+          "mobile": 64
+        },
+        "lineHeight": 0.86,
+        "letterSpacing": -0.03,
+        "transform": "uppercase"
       },
-      "tablet": {
-        "font-size": "42px"
+      "display-l": {
+        "family": "machina",
+        "weight": 800,
+        "size": {
+          "desktop": 88,
+          "tablet": 64,
+          "mobile": 40
+        },
+        "lineHeight": 0.94,
+        "letterSpacing": -0.02,
+        "transform": "uppercase"
       },
-      "mobile": {
-        "font-size": "30px"
+      "display-m": {
+        "family": "machina",
+        "weight": 400,
+        "size": {
+          "desktop": 44,
+          "tablet": 36,
+          "mobile": 28
+        },
+        "lineHeight": 1.05,
+        "letterSpacing": -0.01,
+        "transform": "none"
+      },
+      "display-s": {
+        "family": "machina",
+        "weight": 800,
+        "size": {
+          "desktop": 22,
+          "tablet": 20,
+          "mobile": 18
+        },
+        "lineHeight": 1.15,
+        "letterSpacing": 0,
+        "transform": "uppercase"
+      },
+      "lead": {
+        "family": "valve",
+        "weight": 500,
+        "size": {
+          "desktop": 21,
+          "tablet": 19,
+          "mobile": 18
+        },
+        "lineHeight": 1.5,
+        "letterSpacing": 0,
+        "transform": "none"
+      },
+      "body": {
+        "family": "valve",
+        "weight": 500,
+        "size": {
+          "desktop": 17,
+          "tablet": 17,
+          "mobile": 16
+        },
+        "lineHeight": 1.62,
+        "letterSpacing": 0,
+        "transform": "none"
+      },
+      "label": {
+        "family": "valve",
+        "weight": 800,
+        "size": {
+          "desktop": 13,
+          "tablet": 13,
+          "mobile": 12
+        },
+        "lineHeight": 1.2,
+        "letterSpacing": 0.08,
+        "transform": "uppercase"
+      },
+      "meta": {
+        "family": "mono",
+        "weight": 400,
+        "size": {
+          "desktop": 12,
+          "tablet": 12,
+          "mobile": 11
+        },
+        "lineHeight": 1.5,
+        "letterSpacing": 0.05,
+        "transform": "uppercase"
+      },
+      "editorial": {
+        "family": "editorial",
+        "weight": 400,
+        "size": {
+          "desktop": 56,
+          "tablet": 44,
+          "mobile": 32
+        },
+        "lineHeight": 1.06,
+        "letterSpacing": -0.01,
+        "transform": "none"
+      },
+      "longform": {
+        "family": "serif",
+        "weight": 400,
+        "size": {
+          "desktop": 24,
+          "tablet": 22,
+          "mobile": 20
+        },
+        "lineHeight": 1.5,
+        "letterSpacing": 0,
+        "transform": "none"
       }
-    },
-    "h3": {
-      "desktop": {
-        "font-family": "var(--font-display)",
-        "font-size": "21px",
-        "font-weight": "500",
-        "line-height": "1.2",
-        "letter-spacing": "-.01em",
-        "word-spacing": ".04em"
-      },
-      "tablet": {},
-      "mobile": {
-        "font-size": "18px"
-      }
-    },
-    "client": {
-      "desktop": {
-        "font-family": "var(--font-display)",
-        "font-size": "26px",
-        "font-weight": "500",
-        "line-height": "1.2",
-        "letter-spacing": "-.02em"
-      },
-      "tablet": {},
-      "mobile": {}
-    },
-    "contact": {
-      "desktop": {
-        "font-family": "var(--font-display)",
-        "font-size": "52px",
-        "font-weight": "500",
-        "line-height": "1.05",
-        "letter-spacing": "-.025em",
-        "overflow-wrap": "anywhere"
-      },
-      "tablet": {
-        "font-size": "40px"
-      },
-      "mobile": {
-        "font-size": "23px"
-      }
-    },
-    "lead": {
-      "desktop": {
-        "font-family": "var(--font-body)",
-        "font-size": "21px",
-        "font-weight": "400",
-        "line-height": "1.5",
-        "letter-spacing": "-.012em",
-        "max-width": "42ch",
-        "text-wrap": "pretty"
-      },
-      "tablet": {
-        "font-size": "19px"
-      },
-      "mobile": {
-        "font-size": "17px"
-      }
-    },
-    "body": {
-      "desktop": {
-        "font-family": "var(--font-body)",
-        "font-size": "17px",
-        "font-weight": "400",
-        "line-height": "1.65",
-        "max-width": "58ch"
-      },
-      "tablet": {},
-      "mobile": {
-        "font-size": "16px"
-      }
-    },
-    "small": {
-      "desktop": {
-        "font-family": "var(--font-body)",
-        "font-size": "14.5px",
-        "font-weight": "400",
-        "line-height": "1.5"
-      },
-      "tablet": {},
-      "mobile": {}
-    },
-    "label": {
-      "desktop": {
-        "font-family": "var(--font-mono)",
-        "font-size": "12.5px",
-        "font-weight": "500",
-        "line-height": "1.4",
-        "letter-spacing": ".02em",
-        "color": "var(--e-muted)"
-      },
-      "tablet": {},
-      "mobile": {}
-    },
-    "chip": {
-      "desktop": {
-        "font-family": "var(--font-body)",
-        "font-size": "13.5px",
-        "font-weight": "500",
-        "line-height": "1.2"
-      },
-      "tablet": {},
-      "mobile": {}
-    },
-    "dot": {
-      "desktop": {
-        "font-family": "var(--font-dot)",
-        "font-size": "64px",
-        "font-weight": "800",
-        "line-height": ".9",
-        "letter-spacing": "-.01em"
-      },
-      "tablet": {},
-      "mobile": {}
     }
   },
-  "fonts": [
+  "layout": {
+    "maxWidth": 1440,
+    "gutter": {
+      "desktop": 64,
+      "tablet": 40,
+      "mobile": 20
+    },
+    "sectionSpacing": {
+      "desktop": 144,
+      "tablet": 104,
+      "mobile": 72
+    },
+    "radius": 2,
+    "grain": true,
+    "mesh": true
+  },
+  "motion": {
+    "reveals": true,
+    "pageTransitions": true,
+    "heroMesh": true
+  },
+  "intro": {
+    "enabled": true,
+    "oncePerSession": true,
+    "lines": [
+      "YOU HAVE KNOWN THE WORLD AS IT WAS.",
+      "NOW BEHOLD WHAT IT BECOMES."
+    ],
+    "duration": 5200
+  },
+  "navigation": [
     {
-      "id": "font-power-200",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-UltraLight.woff2",
-      "weight": "200"
+      "id": "n-work",
+      "label": "Work",
+      "target": "#work"
     },
     {
-      "id": "font-power-200i",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-UltraLightItalic.woff2",
-      "weight": "200",
-      "style": "italic"
+      "id": "n-archive",
+      "label": "Archive",
+      "target": "#archive"
     },
     {
-      "id": "font-power-300",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-Light.woff2",
-      "weight": "300"
+      "id": "n-caps",
+      "label": "Capabilities",
+      "target": "#capabilities"
     },
     {
-      "id": "font-power-300i",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-LightItalic.woff2",
-      "weight": "300",
-      "style": "italic"
+      "id": "n-about",
+      "label": "About",
+      "target": "#about"
     },
     {
-      "id": "font-power-400",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-Regular.woff2",
-      "weight": "400"
-    },
-    {
-      "id": "font-power-400i",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-Italic.woff2",
-      "weight": "400",
-      "style": "italic"
-    },
-    {
-      "id": "font-power-500",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-Medium.woff2",
-      "weight": "500"
-    },
-    {
-      "id": "font-power-500i",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-MediumItalic.woff2",
-      "weight": "500",
-      "style": "italic"
-    },
-    {
-      "id": "font-power-700",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-UltraBold.woff2",
-      "weight": "700"
-    },
-    {
-      "id": "font-power-700i",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-UltraBoldItalic.woff2",
-      "weight": "700",
-      "style": "italic"
-    },
-    {
-      "id": "font-power-800",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-Heavy.woff2",
-      "weight": "800"
-    },
-    {
-      "id": "font-power-800i",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-HeavyItalic.woff2",
-      "weight": "800",
-      "style": "italic"
-    },
-    {
-      "id": "font-power-900",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-Black.woff2",
-      "weight": "900"
-    },
-    {
-      "id": "font-power-900i",
-      "family": "Power Grotesk",
-      "source": "file",
-      "src": "fonts/PowerGrotesk-BlackItalic.woff2",
-      "weight": "900",
-      "style": "italic"
-    },
-    {
-      "id": "font-bricolage",
-      "family": "Bricolage Grotesque",
-      "source": "google",
-      "axes": "opsz,wdth,wght@12..96,75..100,200..800",
-      "note": "Free fallback while Power Grotesk is not uploaded."
-    },
-    {
-      "id": "font-inter",
-      "family": "Inter",
-      "source": "google",
-      "weights": "400;500;600"
-    },
-    {
-      "id": "font-mono",
-      "family": "JetBrains Mono",
-      "source": "google",
-      "weights": "400;500"
-    },
-    {
-      "id": "font-doto",
-      "family": "Doto",
-      "source": "google",
-      "weights": "600;800;900"
+      "id": "n-contact",
+      "label": "Contact",
+      "target": "#contact"
     }
   ],
-  "styles": {},
-  "components": {},
+  "contact": {
+    "email": "",
+    "phone": "",
+    "location": "",
+    "availability": "",
+    "formEnabled": true
+  },
+  "social": [
+    {
+      "id": "so-instagram",
+      "label": "Instagram",
+      "url": ""
+    },
+    {
+      "id": "so-behance",
+      "label": "Behance",
+      "url": ""
+    },
+    {
+      "id": "so-linkedin",
+      "label": "LinkedIn",
+      "url": ""
+    }
+  ],
   "categories": [
     {
-      "id": "brand",
-      "label": "Brand Identity & Logo Design",
-      "short": "Brand",
-      "no": "D1",
-      "layout": "spread",
-      "intro": "Developing a strong, recognizable brand identity."
+      "id": "identity",
+      "label": "Brand identity"
     },
     {
       "id": "graphic",
-      "label": "Graphic & Editorial Design",
-      "short": "Graphic",
-      "no": "D2",
-      "layout": "strip",
-      "intro": "In today's competitive market, graphic design is more than just a visual element; it's a strategic marketing asset. Our comprehensive graphic design services cover everything from creative concept development to final execution, ensuring your visuals are not only captivating but also aligned with your brand's goals and message."
+      "label": "Graphic design"
     },
     {
-      "id": "packaging",
-      "label": "Packaging & Product Design",
-      "short": "Packaging",
-      "no": "D3",
-      "layout": "spread",
-      "intro": "In today's competitive market, packaging is more than just a functional necessity; it's a powerful marketing tool. Our comprehensive package design services encompass everything from concept development to final production, ensuring that your packaging is not only visually appealing but also structurally sound and cost-effective."
+      "id": "direction",
+      "label": "Art direction"
     },
     {
-      "id": "digital",
-      "label": "Digital Design & Campaigns",
-      "short": "Digital",
-      "no": "D4",
-      "layout": "sheet",
-      "intro": "Creating an excellent engagement with your target audience through our designs."
+      "id": "photography",
+      "label": "Photography"
     },
     {
       "id": "motion",
-      "label": "Motion Graphics & Video",
-      "short": "Motion",
-      "no": "D5",
-      "layout": "strip",
-      "intro": "Need a video that's not just good, but great? We're your team. We specialize in creating captivating videos that leave a lasting impression. Whether you need a product demo, a corporate video, or a social media ad, we've got the skills and experience to bring your vision to life."
+      "label": "Motion & video"
     },
     {
-      "id": "photo",
-      "label": "Photography & Cinematography",
-      "short": "Photography",
-      "no": "D6",
-      "layout": "sheet",
-      "intro": "Connecting your brand with amazing photoshoots and video shoots."
+      "id": "digital",
+      "label": "Digital experiences"
     },
     {
-      "id": "lab",
-      "label": "Experimental & AI-assisted Visuals",
-      "short": "Experimental",
-      "no": "D7",
-      "layout": "lab",
-      "intro": "Experimental work, AI-assisted visuals, compositing and personal visual explorations."
+      "id": "marketing",
+      "label": "Social & product marketing"
     }
   ],
-  "projects": [
+  "sections": [
     {
-      "id": "see-on-screen",
-      "title": "See on Screen",
-      "code": "01",
-      "category": "photo",
-      "tags": [
-        "digital"
-      ],
-      "featured": true,
-      "summary": "Colour grading · Mobile presentation",
-      "piece": "The Fog · Cold grading style",
-      "year": "",
-      "intro": "Why grading? By blending rich tones, balanced contrasts and cohesive palettes, I craft visuals that evoke emotion and enhance storytelling.",
-      "direction": "",
-      "exploration": "",
-      "development": "",
-      "deliverables": "",
-      "cover": "",
-      "env": "silent",
-      "gallery": [
-        {
-          "src": "work/1000229444.jpg",
-          "caption": "Hero frame",
-          "ratio": "16/9",
-          "span": "full",
-          "fit": "contain"
+      "id": "hero",
+      "type": "hero",
+      "visible": true,
+      "label": "Hero",
+      "content": {
+        "kicker": "INDEPENDENT CREATIVE PRACTICE",
+        "title": "THINK. DIRECT. EXECUTE.",
+        "lead": "An independent creative practice for creative direction, brand systems, graphic design, photography, motion and digital experiences.",
+        "statement": "Direction is deliberate. Execution is absolute.",
+        "primary": {
+          "label": "View selected work",
+          "target": "#work"
         },
-        {
-          "src": "ph://900x1600/see-on-screen-1/See on Screen · Screen",
-          "caption": "Screen",
-          "ratio": "9/16",
-          "span": "quarter"
+        "secondary": {
+          "label": "Contact",
+          "target": "#contact"
         },
-        {
-          "src": "ph://900x1600/see-on-screen-2/See on Screen · Screen",
-          "caption": "Screen",
-          "ratio": "9/16",
-          "span": "quarter"
-        },
-        {
-          "src": "ph://900x1600/see-on-screen-3/See on Screen · Screen",
-          "caption": "Screen",
-          "ratio": "9/16",
-          "span": "quarter"
-        }
-      ],
-      "credits": [],
-      "tools": [],
-      "meta": [],
-      "video": "",
-      "link": "",
-      "hidden": false
-    },
-    {
-      "id": "package",
-      "title": "Package",
-      "code": "02",
-      "category": "packaging",
-      "tags": [
-        "lab"
-      ],
-      "featured": true,
-      "summary": "Packaging · AI-assisted rendering",
-      "piece": "SPARK · Hydro Berry can",
-      "year": "",
-      "intro": "This package design service blends AI innovation with custom artistry to elevate your brand. Harnessing ultra-realistic designs and unique artistic touches, we enhance your brand's visual impact, pushing creative boundaries for outstanding results that drive growth.",
-      "direction": "",
-      "exploration": "",
-      "development": "",
-      "deliverables": "",
-      "cover": "",
-      "env": "silent",
-      "gallery": [
-        {
-          "src": "ph://1600x900/package-0/Package · Can render",
-          "caption": "Can render",
-          "ratio": "16/9",
-          "span": "full"
-        },
-        {
-          "src": "ph://1600x1600/package-1/Package · Detail",
-          "caption": "Detail",
-          "ratio": "1/1",
-          "span": "third"
-        },
-        {
-          "src": "ph://1600x1600/package-2/Package · Detail",
-          "caption": "Detail",
-          "ratio": "1/1",
-          "span": "third"
-        }
-      ],
-      "credits": [],
-      "tools": [],
-      "meta": [],
-      "video": "",
-      "link": "",
-      "hidden": false
-    },
-    {
-      "id": "home-screen",
-      "title": "Home Screen",
-      "code": "03",
-      "category": "graphic",
-      "tags": [
-        "digital"
-      ],
-      "featured": false,
-      "summary": "Custom wallpaper · Illustration",
-      "piece": "Custom phone wallpaper",
-      "year": "",
-      "intro": "This custom wallpaper is a seamless fusion of personalized design and artistic innovation, crafted exclusively to reflect our clients' unique interests. With every detail carefully designed, this piece transcends traditional art, blending precision with a narrative-driven aesthetic that engages the audience on a personal level. It's a powerful example of how thoughtful design can transform inspiration into a captivating story, bringing visual concepts to life in a way that resonates deeply with each viewer.",
-      "direction": "",
-      "exploration": "",
-      "development": "",
-      "deliverables": "",
-      "cover": "",
-      "env": "silent",
-      "gallery": [
-        {
-          "src": "ph://900x1600/home-screen-0/Home Screen · Wallpaper",
-          "caption": "Wallpaper",
-          "ratio": "9/16",
-          "span": "full"
-        },
-        {
-          "src": "ph://1600x900/home-screen-1/Home Screen · In context",
-          "caption": "In context",
-          "ratio": "16/9",
-          "span": "half"
-        }
-      ],
-      "credits": [],
-      "tools": [],
-      "meta": [],
-      "video": "",
-      "link": "",
-      "hidden": false
-    },
-    {
-      "id": "the-random-you-need",
-      "title": "The Random You Need",
-      "code": "04",
-      "category": "packaging",
-      "tags": [],
-      "featured": false,
-      "summary": "Product · Scene design",
-      "piece": "Coffee cup in a moss scene",
-      "year": "",
-      "intro": "",
-      "direction": "",
-      "exploration": "",
-      "development": "",
-      "deliverables": "",
-      "cover": "",
-      "env": "silent",
-      "gallery": [
-        {
-          "src": "ph://1280x1600/the-random-you-need-0/The Random You Need · Product",
-          "caption": "Product",
-          "ratio": "4/5",
-          "span": "full"
-        },
-        {
-          "src": "ph://1280x1600/the-random-you-need-1/The Random You Need · Scene",
-          "caption": "Scene",
-          "ratio": "4/5",
-          "span": "quarter"
-        }
-      ],
-      "credits": [],
-      "tools": [],
-      "meta": [],
-      "video": "",
-      "link": "",
-      "hidden": false
-    },
-    {
-      "id": "machine-with-ai",
-      "title": "Machine with A.I.",
-      "code": "05",
-      "category": "lab",
-      "tags": [
-        "graphic"
-      ],
-      "featured": true,
-      "summary": "Poster · Human to A.I.",
-      "piece": "To space and back safely · Billboard",
-      "year": "",
-      "intro": "This poster is a seamless fusion of AI innovation and custom art style, showcasing the power of collaboration between technology and creativity. Using AI, we've crafted an ultra-realistic design that pushes the boundaries of traditional art, blending precise details with a unique artistic touch. It's a perfect example of how AI enhances the creative process, delivering stunning visual results.",
-      "direction": "",
-      "exploration": "",
-      "development": "",
-      "deliverables": "",
-      "cover": "",
-      "env": "silent",
-      "gallery": [
-        {
-          "src": "ph://1600x686/machine-with-ai-0/Machine with A.I. · Billboard in situ",
-          "caption": "Billboard in situ",
-          "ratio": "21/9",
-          "span": "full"
-        },
-        {
-          "src": "ph://1280x1600/machine-with-ai-1/Machine with A.I. · Poster",
-          "caption": "Poster",
-          "ratio": "4/5",
-          "span": "quarter"
-        }
-      ],
-      "credits": [],
-      "tools": [],
-      "meta": [],
-      "video": "",
-      "link": "",
-      "hidden": false
-    },
-    {
-      "id": "exotic-trendz",
-      "title": "Exotic Trendz",
-      "code": "06",
-      "category": "graphic",
-      "tags": [],
-      "featured": true,
-      "summary": "Apparel graphics · T-shirt design",
-      "piece": "Freedom · Graphic hoodie",
-      "year": "",
-      "intro": "Introducing the graphic T-shirt design for Exotic Trendz, a brand inspired by the vibrant energy of abstract art and the bold spirit of Gen Z. Each T-shirt embodies the brand's edgy and creative identity, seamlessly blending with the artistic, expressive vibe that defines Exotic Trendz. Every detail of the design reflects the essence of self-expression and individuality, creating a strong visual connection between the T-shirt and the trendsetting audience it caters to.",
-      "direction": "",
-      "exploration": "",
-      "development": "",
-      "deliverables": "",
-      "cover": "",
-      "env": "silent",
-      "gallery": [
-        {
-          "src": "ph://1280x1600/exotic-trendz-0/Exotic Trendz · Garment",
-          "caption": "Garment",
-          "ratio": "4/5",
-          "span": "full"
-        },
-        {
-          "src": "ph://1280x1600/exotic-trendz-1/Exotic Trendz · Graphic",
-          "caption": "Graphic",
-          "ratio": "4/5",
-          "span": "quarter"
-        }
-      ],
-      "credits": [],
-      "tools": [],
-      "meta": [],
-      "video": "",
-      "link": "",
-      "hidden": false
-    },
-    {
-      "id": "logo-on-printables",
-      "title": "Logo on Printables",
-      "code": "07",
-      "category": "brand",
-      "tags": [],
-      "featured": false,
-      "summary": "Logo application · Apparel",
-      "piece": "Ravi Rao logo on T-shirt",
-      "year": "",
-      "intro": "",
-      "direction": "",
-      "exploration": "",
-      "development": "",
-      "deliverables": "",
-      "cover": "",
-      "env": "silent",
-      "gallery": [
-        {
-          "src": "ph://1280x1600/logo-on-printables-0/Logo on Printables · Garment",
-          "caption": "Garment",
-          "ratio": "4/5",
-          "span": "full"
-        },
-        {
-          "src": "ph://1600x1600/logo-on-printables-1/Logo on Printables · Logo",
-          "caption": "Logo",
-          "ratio": "1/1",
-          "span": "third"
-        }
-      ],
-      "credits": [],
-      "tools": [],
-      "meta": [],
-      "video": "",
-      "link": "",
-      "hidden": false
-    },
-    {
-      "id": "the-social-gear",
-      "title": "The Social Gear",
-      "code": "08",
-      "category": "digital",
-      "tags": [
-        "lab"
-      ],
-      "featured": true,
-      "summary": "Social media · Campaign posts",
-      "piece": "Social posts on device",
-      "year": "",
-      "intro": "This poster merges innovation with a custom art style, bringing a new level of creativity to life. Crafted with ultra-realistic details and a unique artistic touch, it redefines traditional design, showcasing how tech enhances creativity for stunning visual results.",
-      "direction": "",
-      "exploration": "",
-      "development": "",
-      "deliverables": "",
-      "cover": "",
-      "env": "silent",
-      "gallery": [
-        {
-          "src": "ph://1600x900/the-social-gear-0/The Social Gear · Device composite",
-          "caption": "Device composite",
-          "ratio": "16/9",
-          "span": "full"
-        },
-        {
-          "src": "ph://1600x1600/the-social-gear-1/The Social Gear · Post",
-          "caption": "Post",
-          "ratio": "1/1",
-          "span": "third"
-        },
-        {
-          "src": "ph://1600x1600/the-social-gear-2/The Social Gear · Post",
-          "caption": "Post",
-          "ratio": "1/1",
-          "span": "third"
-        },
-        {
-          "src": "ph://1600x1600/the-social-gear-3/The Social Gear · Post",
-          "caption": "Post",
-          "ratio": "1/1",
-          "span": "third"
-        },
-        {
-          "src": "ph://1600x1600/the-social-gear-4/The Social Gear · Post",
-          "caption": "Post",
-          "ratio": "1/1",
-          "span": "third"
-        }
-      ],
-      "credits": [],
-      "tools": [],
-      "meta": [],
-      "video": "",
-      "link": "",
-      "hidden": false
-    },
-    {
-      "id": "the-collection",
-      "title": "The Collection",
-      "code": "09",
-      "category": "lab",
-      "tags": [
-        "digital"
-      ],
-      "featured": true,
-      "summary": "Composite imagery · Automotive",
-      "piece": "Series of composited scenes",
-      "year": "",
-      "intro": "",
-      "direction": "",
-      "exploration": "",
-      "development": "",
-      "deliverables": "",
-      "cover": "",
-      "env": "silent",
-      "gallery": [
-        {
-          "src": "ph://1600x1200/the-collection-0/The Collection · Lead image",
-          "caption": "Lead image",
-          "ratio": "4/3",
-          "span": "full"
-        },
-        {
-          "src": "ph://1600x1200/the-collection-1/The Collection · Frame",
-          "caption": "Frame",
-          "ratio": "4/3",
-          "span": "third"
-        },
-        {
-          "src": "ph://1600x1200/the-collection-2/The Collection · Frame",
-          "caption": "Frame",
-          "ratio": "4/3",
-          "span": "third"
-        },
-        {
-          "src": "ph://900x1600/the-collection-3/The Collection · Frame",
-          "caption": "Frame",
-          "ratio": "9/16",
-          "span": "quarter"
-        },
-        {
-          "src": "ph://900x1600/the-collection-4/The Collection · Frame",
-          "caption": "Frame",
-          "ratio": "9/16",
-          "span": "quarter"
-        },
-        {
-          "src": "ph://900x1600/the-collection-5/The Collection · Frame",
-          "caption": "Frame",
-          "ratio": "9/16",
-          "span": "quarter"
-        }
-      ],
-      "credits": [],
-      "tools": [],
-      "meta": [],
-      "video": "",
-      "link": "",
-      "hidden": false
-    },
-    {
-      "id": "the-clicks",
-      "title": "The Clicks",
-      "code": "10",
-      "category": "photo",
-      "tags": [],
-      "featured": false,
-      "summary": "Photography · Street, nature, night",
-      "piece": "Metro · Sunsets · Flora · Fire",
-      "year": "",
-      "intro": "",
-      "direction": "",
-      "exploration": "",
-      "development": "",
-      "deliverables": "",
-      "cover": "",
-      "env": "silent",
-      "gallery": [
-        {
-          "src": "ph://1600x900/the-clicks-0/The Clicks · Metro",
-          "caption": "Metro",
-          "ratio": "16/9",
-          "span": "full"
-        },
-        {
-          "src": "ph://1280x1600/the-clicks-1/The Clicks · Photo",
-          "caption": "Photo",
-          "ratio": "4/5",
-          "span": "quarter"
-        },
-        {
-          "src": "ph://1280x1600/the-clicks-2/The Clicks · Photo",
-          "caption": "Photo",
-          "ratio": "4/5",
-          "span": "quarter"
-        },
-        {
-          "src": "ph://1280x1600/the-clicks-3/The Clicks · Photo",
-          "caption": "Photo",
-          "ratio": "4/5",
-          "span": "quarter"
-        },
-        {
-          "src": "ph://1280x1600/the-clicks-4/The Clicks · Photo",
-          "caption": "Photo",
-          "ratio": "4/5",
-          "span": "quarter"
-        },
-        {
-          "src": "ph://1600x1600/the-clicks-5/The Clicks · Photo",
-          "caption": "Photo",
-          "ratio": "1/1",
-          "span": "third"
-        },
-        {
-          "src": "ph://1600x1600/the-clicks-6/The Clicks · Photo",
-          "caption": "Photo",
-          "ratio": "1/1",
-          "span": "third"
-        },
-        {
-          "src": "ph://1600x1600/the-clicks-7/The Clicks · Photo",
-          "caption": "Photo",
-          "ratio": "1/1",
-          "span": "third"
-        },
-        {
-          "src": "ph://1600x1600/the-clicks-8/The Clicks · Photo",
-          "caption": "Photo",
-          "ratio": "1/1",
-          "span": "third"
-        }
-      ],
-      "credits": [],
-      "tools": [],
-      "meta": [],
-      "video": "",
-      "link": "",
-      "hidden": false
-    }
-  ],
-  "customCSS": "/* Global custom CSS — scoped to .praxis-root, applied after every editor style. */\n",
-  "tree": {
-    "id": "root",
-    "type": "page",
-    "name": "Page",
-    "props": {},
-    "style": {
-      "desktop": {},
-      "tablet": {},
-      "mobile": {}
-    },
-    "children": [
-      {
-        "id": "nav",
-        "type": "nav",
-        "name": "Navigation",
-        "props": {
-          "env": "silent",
-          "burgerAt": "dock",
-          "menuLabel": "Menu"
-        },
-        "style": {
+        "showWordmark": true
+      },
+      "style": {
+        "section": {
           "desktop": {},
           "tablet": {},
           "mobile": {}
         },
-        "children": [
-          {
-            "id": "nav-logo",
-            "type": "logo",
-            "name": "Logo",
-            "props": {
-              "mode": "text",
-              "text": "PRAXIS",
-              "href": "#top",
-              "mark": true
-            },
-            "style": {
-              "desktop": {},
-              "tablet": {},
-              "mobile": {}
-            },
-            "children": []
-          },
-          {
-            "id": "nav-menu",
-            "type": "container",
-            "name": "Menu",
-            "props": {
-              "role": "menu"
-            },
-            "style": {
-              "desktop": {
-                "display": "flex",
-                "gap": "26px",
-                "align-items": "center"
-              },
-              "tablet": {},
-              "mobile": {}
-            },
-            "children": [
-              {
-                "id": "nav-l1",
-                "type": "link",
-                "name": "Menu link · Work",
-                "props": {
-                  "label": "Work",
-                  "href": "#work"
-                },
-                "style": {
-                  "desktop": {},
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": []
-              },
-              {
-                "id": "nav-l2",
-                "type": "link",
-                "name": "Menu link · About",
-                "props": {
-                  "label": "About",
-                  "href": "#about"
-                },
-                "style": {
-                  "desktop": {},
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": []
-              },
-              {
-                "id": "nav-l3",
-                "type": "link",
-                "name": "Menu link · Contact",
-                "props": {
-                  "label": "Contact",
-                  "href": "#contact"
-                },
-                "style": {
-                  "desktop": {},
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": []
-              },
-              {
-                "id": "nav-theme",
-                "type": "themetoggle",
-                "name": "Theme switch",
-                "props": {
-                  "label_system": "Auto",
-                  "label_dark": "Dark",
-                  "label_light": "Light"
-                },
-                "style": {
-                  "desktop": {},
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": []
-              },
-              {
-                "id": "nav-cta",
-                "type": "button",
-                "name": "Menu button · Start a project",
-                "props": {
-                  "label": "Start a project",
-                  "href": "#contact",
-                  "variant": "solid",
-                  "icon": "arrow-ne"
-                },
-                "style": {
-                  "desktop": {
-                    "min-height": "42px",
-                    "padding": "0 18px",
-                    "font-size": "14px"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": []
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "top",
-        "type": "section",
-        "name": "Intro",
-        "props": {
-          "env": "silent",
-          "anchor": "top",
-          "decor": {
-            "rulers": true
-          }
-        },
-        "style": {
-          "desktop": {
-            "padding-bottom": "clamp(56px,7vw,100px)",
-            "background-image": "var(--hero-grad)"
-          },
+        "kicker": {
+          "desktop": {},
           "tablet": {},
           "mobile": {}
         },
-        "children": [
-          {
-            "id": "hero-wrap",
-            "type": "container",
-            "name": "Intro",
-            "props": {},
-            "style": {
-              "desktop": {
-                "display": "flex",
-                "flex-direction": "column",
-                "align-items": "center",
-                "text-align": "center",
-                "min-height": "calc(100svh - 24px)",
-                "justify-content": "space-between",
-                "gap": "48px",
-                "padding-left": "var(--gutter)",
-                "padding-right": "var(--gutter)"
-              },
-              "tablet": {},
-              "mobile": {
-                "gap": "36px"
-              }
-            },
-            "children": [
-              {
-                "id": "hero-text",
-                "type": "container",
-                "name": "Intro text",
-                "props": {},
-                "style": {
-                  "desktop": {
-                    "display": "grid",
-                    "justify-items": "center",
-                    "gap": "24px",
-                    "padding-top": "clamp(120px,17vh,190px)",
-                    "max-width": "1000px"
-                  },
-                  "tablet": {},
-                  "mobile": {
-                    "padding-top": "110px",
-                    "gap": "18px"
-                  }
-                },
-                "children": [
-                  {
-                    "id": "hero-kicker",
-                    "type": "text",
-                    "name": "Kicker",
-                    "props": {
-                      "text": "Vishal Singh Kahar — Art Director & Photographer",
-                      "tag": "p",
-                      "textStyle": "label"
-                    },
-                    "style": {
-                      "desktop": {
-                        "text-transform": "uppercase",
-                        "letter-spacing": ".16em",
-                        "font-size": "11.5px",
-                        "color": "var(--e-text)",
-                        "opacity": ".72"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": [],
-                    "anim": {
-                      "preset": "fade",
-                      "trigger": "load",
-                      "delay": 0,
-                      "duration": 900
-                    }
-                  },
-                  {
-                    "id": "hero-title",
-                    "type": "text",
-                    "name": "Headline",
-                    "props": {
-                      "text": "Brand identity, packaging & imagery.",
-                      "tag": "h1",
-                      "textStyle": "display"
-                    },
-                    "style": {
-                      "desktop": {
-                        "max-width": "13ch",
-                        "text-align": "center",
-                        "margin-left": "auto",
-                        "margin-right": "auto"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": [],
-                    "anim": {
-                      "preset": "focus",
-                      "trigger": "load",
-                      "delay": 120,
-                      "duration": 1100,
-                      "wordStagger": 70
-                    }
-                  },
-                  {
-                    "id": "hero-pill",
-                    "type": "text",
-                    "name": "Availability pill",
-                    "props": {
-                      "text": "↗  Booking new projects — [month]",
-                      "tag": "span",
-                      "textStyle": "chip",
-                      "surface": "chip"
-                    },
-                    "style": {
-                      "desktop": {
-                        "background-color": "rgba(255,255,255,.1)",
-                        "border-color": "rgba(255,255,255,.22)"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": [],
-                    "anim": {
-                      "preset": "fade",
-                      "trigger": "load",
-                      "delay": 700
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "hero-dash",
-                "type": "container",
-                "name": "Featured dashboard",
-                "props": {},
-                "style": {
-                  "desktop": {
-                    "width": "min(860px,100%)",
-                    "display": "grid",
-                    "justify-items": "center"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": [
-                  {
-                    "id": "hero-gauge",
-                    "type": "container",
-                    "name": "Dial",
-                    "props": {
-                      "deco": "gauge"
-                    },
-                    "style": {
-                      "desktop": {
-                        "width": "100%",
-                        "height": "62px",
-                        "margin-bottom": "-62px",
-                        "position": "relative",
-                        "z-index": "2",
-                        "color": "var(--e-text)"
-                      },
-                      "tablet": {},
-                      "mobile": {
-                        "height": "44px",
-                        "margin-bottom": "-44px"
-                      }
-                    },
-                    "children": [],
-                    "anim": {
-                      "preset": "fade",
-                      "trigger": "load",
-                      "delay": 500,
-                      "duration": 1400
-                    }
-                  },
-                  {
-                    "id": "hero-card",
-                    "type": "container",
-                    "name": "Featured card",
-                    "props": {
-                      "surface": "notch",
-                      "tint": "violet"
-                    },
-                    "style": {
-                      "desktop": {
-                        "width": "100%",
-                        "padding-left": "clamp(22px,3.2vw,40px)",
-                        "padding-right": "clamp(22px,3.2vw,40px)",
-                        "padding-bottom": "30px",
-                        "display": "grid",
-                        "gap": "22px",
-                        "text-align": "left"
-                      },
-                      "tablet": {},
-                      "mobile": {
-                        "padding-left": "18px",
-                        "padding-right": "18px",
-                        "padding-bottom": "22px",
-                        "gap": "16px"
-                      }
-                    },
-                    "children": [
-                      {
-                        "id": "hc-head",
-                        "type": "container",
-                        "name": "Card header",
-                        "props": {},
-                        "style": {
-                          "desktop": {
-                            "display": "flex",
-                            "justify-content": "space-between",
-                            "align-items": "flex-end",
-                            "gap": "10px 18px",
-                            "flex-wrap": "wrap"
-                          },
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": [
-                          {
-                            "id": "hc-t",
-                            "type": "container",
-                            "name": "Title",
-                            "props": {},
-                            "style": {
-                              "desktop": {
-                                "display": "grid",
-                                "gap": "10px"
-                              },
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": [
-                              {
-                                "id": "hc-k",
-                                "type": "text",
-                                "name": "Label",
-                                "props": {
-                                  "text": "Featured work",
-                                  "tag": "p",
-                                  "textStyle": "label"
-                                },
-                                "style": {
-                                  "desktop": {
-                                    "text-transform": "uppercase",
-                                    "letter-spacing": ".14em"
-                                  },
-                                  "tablet": {},
-                                  "mobile": {}
-                                },
-                                "children": []
-                              },
-                              {
-                                "id": "hc-title",
-                                "type": "text",
-                                "name": "Project title",
-                                "props": {
-                                  "text": "See on Screen",
-                                  "tag": "p",
-                                  "textStyle": "h3"
-                                },
-                                "style": {
-                                  "desktop": {
-                                    "font-size": "30px"
-                                  },
-                                  "tablet": {},
-                                  "mobile": {
-                                    "font-size": "23px"
-                                  }
-                                },
-                                "children": []
-                              }
-                            ]
-                          },
-                          {
-                            "id": "hc-sum",
-                            "type": "text",
-                            "name": "Project summary",
-                            "props": {
-                              "text": "Colour grading · Mobile presentation",
-                              "tag": "p",
-                              "textStyle": "small"
-                            },
-                            "style": {
-                              "desktop": {
-                                "color": "var(--e-muted)"
-                              },
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          }
-                        ]
-                      },
-                      {
-                        "id": "hc-stats",
-                        "type": "container",
-                        "name": "Stats",
-                        "props": {},
-                        "style": {
-                          "desktop": {
-                            "display": "grid",
-                            "grid-template-columns": "repeat(3,minmax(0,1fr))",
-                            "gap": "8px"
-                          },
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": [
-                          {
-                            "id": "hc-s0",
-                            "type": "container",
-                            "name": "Stat · Years",
-                            "props": {
-                              "deco": "rings"
-                            },
-                            "style": {
-                              "desktop": {
-                                "position": "relative",
-                                "display": "grid",
-                                "justify-items": "center",
-                                "gap": "10px",
-                                "padding": "18px 0"
-                              },
-                              "tablet": {},
-                              "mobile": {
-                                "padding": "10px 0",
-                                "gap": "6px"
-                              }
-                            },
-                            "children": [
-                              {
-                                "id": "hc-s0-v",
-                                "type": "text",
-                                "name": "Number",
-                                "props": {
-                                  "text": "6+",
-                                  "tag": "p",
-                                  "textStyle": "dot"
-                                },
-                                "style": {
-                                  "desktop": {
-                                    "font-size": "52px"
-                                  },
-                                  "tablet": {},
-                                  "mobile": {
-                                    "font-size": "34px"
-                                  }
-                                },
-                                "children": []
-                              },
-                              {
-                                "id": "hc-s0-l",
-                                "type": "text",
-                                "name": "Caption",
-                                "props": {
-                                  "text": "Years",
-                                  "tag": "p",
-                                  "textStyle": "small"
-                                },
-                                "style": {
-                                  "desktop": {
-                                    "color": "var(--e-muted)"
-                                  },
-                                  "tablet": {},
-                                  "mobile": {}
-                                },
-                                "children": []
-                              }
-                            ]
-                          },
-                          {
-                            "id": "hc-s1",
-                            "type": "container",
-                            "name": "Stat · Brands",
-                            "props": {
-                              "deco": "rings"
-                            },
-                            "style": {
-                              "desktop": {
-                                "position": "relative",
-                                "display": "grid",
-                                "justify-items": "center",
-                                "gap": "10px",
-                                "padding": "18px 0"
-                              },
-                              "tablet": {},
-                              "mobile": {
-                                "padding": "10px 0",
-                                "gap": "6px"
-                              }
-                            },
-                            "children": [
-                              {
-                                "id": "hc-s1-v",
-                                "type": "text",
-                                "name": "Number",
-                                "props": {
-                                  "text": "40+",
-                                  "tag": "p",
-                                  "textStyle": "dot"
-                                },
-                                "style": {
-                                  "desktop": {
-                                    "font-size": "52px"
-                                  },
-                                  "tablet": {},
-                                  "mobile": {
-                                    "font-size": "34px"
-                                  }
-                                },
-                                "children": []
-                              },
-                              {
-                                "id": "hc-s1-l",
-                                "type": "text",
-                                "name": "Caption",
-                                "props": {
-                                  "text": "Brands",
-                                  "tag": "p",
-                                  "textStyle": "small"
-                                },
-                                "style": {
-                                  "desktop": {
-                                    "color": "var(--e-muted)"
-                                  },
-                                  "tablet": {},
-                                  "mobile": {}
-                                },
-                                "children": []
-                              }
-                            ]
-                          },
-                          {
-                            "id": "hc-s2",
-                            "type": "container",
-                            "name": "Stat · Projects",
-                            "props": {
-                              "deco": "rings"
-                            },
-                            "style": {
-                              "desktop": {
-                                "position": "relative",
-                                "display": "grid",
-                                "justify-items": "center",
-                                "gap": "10px",
-                                "padding": "18px 0"
-                              },
-                              "tablet": {},
-                              "mobile": {
-                                "padding": "10px 0",
-                                "gap": "6px"
-                              }
-                            },
-                            "children": [
-                              {
-                                "id": "hc-s2-v",
-                                "type": "text",
-                                "name": "Number",
-                                "props": {
-                                  "text": "10",
-                                  "tag": "p",
-                                  "textStyle": "dot"
-                                },
-                                "style": {
-                                  "desktop": {
-                                    "font-size": "52px"
-                                  },
-                                  "tablet": {},
-                                  "mobile": {
-                                    "font-size": "34px"
-                                  }
-                                },
-                                "children": []
-                              },
-                              {
-                                "id": "hc-s2-l",
-                                "type": "text",
-                                "name": "Caption",
-                                "props": {
-                                  "text": "Projects",
-                                  "tag": "p",
-                                  "textStyle": "small"
-                                },
-                                "style": {
-                                  "desktop": {
-                                    "color": "var(--e-muted)"
-                                  },
-                                  "tablet": {},
-                                  "mobile": {}
-                                },
-                                "children": []
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "id": "hc-track",
-                        "type": "container",
-                        "name": "Progress track",
-                        "props": {
-                          "deco": "track"
-                        },
-                        "style": {
-                          "desktop": {
-                            "position": "relative",
-                            "height": "58px"
-                          },
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "hc-foot",
-                        "type": "container",
-                        "name": "Card footer",
-                        "props": {},
-                        "style": {
-                          "desktop": {
-                            "display": "flex",
-                            "justify-content": "space-between",
-                            "align-items": "center",
-                            "gap": "12px"
-                          },
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": [
-                          {
-                            "id": "hc-count",
-                            "type": "text",
-                            "name": "Counter",
-                            "props": {
-                              "text": "01 / 10  Projects",
-                              "tag": "p",
-                              "textStyle": "label"
-                            },
-                            "style": {
-                              "desktop": {},
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          },
-                          {
-                            "id": "hc-go",
-                            "type": "button",
-                            "name": "Button · Open project",
-                            "props": {
-                              "label": "View project",
-                              "href": "#/work/see-on-screen",
-                              "variant": "lime",
-                              "icon": "arrow-ne"
-                            },
-                            "style": {
-                              "desktop": {},
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          }
-                        ]
-                      }
-                    ],
-                    "anim": {
-                      "preset": "rise",
-                      "trigger": "load",
-                      "delay": 350,
-                      "duration": 1100,
-                      "intensity": 0.5
-                    }
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "work",
-        "type": "section",
-        "name": "Selected work",
-        "props": {
-          "env": "silent",
-          "anchor": "work"
-        },
-        "style": {
-          "desktop": {
-            "padding-top": "var(--section-pad)",
-            "padding-bottom": "var(--section-pad)"
-          },
+        "wordmark": {
+          "desktop": {},
           "tablet": {},
           "mobile": {}
         },
-        "children": [
-          {
-            "id": "work-head",
-            "type": "container",
-            "name": "Heading row",
-            "props": {},
-            "style": {
-              "desktop": {
-                "display": "flex",
-                "justify-content": "space-between",
-                "align-items": "flex-end",
-                "gap": "16px",
-                "flex-wrap": "wrap",
-                "margin-bottom": "clamp(28px,3vw,44px)",
-                "padding-left": "var(--gutter)",
-                "padding-right": "var(--gutter)"
-              },
-              "tablet": {},
-              "mobile": {}
-            },
-            "children": [
-              {
-                "id": "work-head-t",
-                "type": "container",
-                "name": "Heading",
-                "props": {},
-                "style": {
-                  "desktop": {
-                    "display": "grid",
-                    "gap": "14px"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": [
-                  {
-                    "id": "work-head-k",
-                    "type": "text",
-                    "name": "Label",
-                    "props": {
-                      "text": "(01) Selected work",
-                      "tag": "p",
-                      "textStyle": "label"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "work-title",
-                    "type": "text",
-                    "name": "Heading",
-                    "props": {
-                      "text": "Work, filed by project.",
-                      "tag": "h2",
-                      "textStyle": "h2"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "work-all",
-                "type": "button",
-                "name": "Button · All projects",
-                "props": {
-                  "label": "All 10 projects",
-                  "href": "#index",
-                  "variant": "glass",
-                  "icon": "arrow-down"
-                },
-                "style": {
-                  "desktop": {},
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": []
-              }
-            ]
-          },
-          {
-            "id": "work-list",
-            "type": "projects",
-            "name": "Selected projects",
-            "props": {
-              "filter": "featured",
-              "layout": "folders",
-              "showSummary": true,
-              "tints": "violet,rose,fog,sage,coral,amber"
-            },
-            "style": {
-              "desktop": {
-                "padding-left": "var(--gutter)",
-                "padding-right": "var(--gutter)"
-              },
-              "tablet": {},
-              "mobile": {}
-            },
-            "children": [],
-            "anim": {
-              "preset": "fade",
-              "trigger": "scroll",
-              "duration": 400
-            }
-          }
-        ]
-      },
-      {
-        "id": "index",
-        "type": "section",
-        "name": "All projects",
-        "props": {
-          "env": "silent",
-          "anchor": "index"
-        },
-        "style": {
-          "desktop": {
-            "padding-bottom": "var(--section-pad)"
-          },
+        "title": {
+          "desktop": {},
           "tablet": {},
           "mobile": {}
         },
-        "children": [
-          {
-            "id": "idx-panel",
-            "type": "container",
-            "name": "Project index panel",
-            "props": {
-              "tint": "ink"
-            },
-            "style": {
-              "desktop": {
-                "margin": "0 var(--gutter)",
-                "padding": "clamp(24px,3.4vw,52px)",
-                "display": "grid",
-                "gap": "28px"
-              },
-              "tablet": {},
-              "mobile": {
-                "padding": "20px"
-              }
-            },
-            "children": [
-              {
-                "id": "idx-head",
-                "type": "container",
-                "name": "Heading row",
-                "props": {},
-                "style": {
-                  "desktop": {
-                    "display": "flex",
-                    "justify-content": "space-between",
-                    "align-items": "flex-end",
-                    "gap": "16px",
-                    "flex-wrap": "wrap"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": [
-                  {
-                    "id": "idx-ht",
-                    "type": "container",
-                    "name": "Heading",
-                    "props": {},
-                    "style": {
-                      "desktop": {
-                        "display": "grid",
-                        "gap": "14px"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": [
-                      {
-                        "id": "idx-k",
-                        "type": "text",
-                        "name": "Label",
-                        "props": {
-                          "text": "(02) Archive",
-                          "tag": "p",
-                          "textStyle": "label"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "idx-title",
-                        "type": "text",
-                        "name": "Heading",
-                        "props": {
-                          "text": "All projects",
-                          "tag": "h2",
-                          "textStyle": "h2"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      }
-                    ]
-                  },
-                  {
-                    "id": "idx-note",
-                    "type": "text",
-                    "name": "Count",
-                    "props": {
-                      "text": "10 projects · 6 disciplines",
-                      "tag": "p",
-                      "textStyle": "dot"
-                    },
-                    "style": {
-                      "desktop": {
-                        "font-size": "20px",
-                        "color": "var(--e-muted)"
-                      },
-                      "tablet": {},
-                      "mobile": {
-                        "font-size": "15px"
-                      }
-                    },
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "idx-list",
-                "type": "projects",
-                "name": "Project index",
-                "props": {
-                  "filter": "all",
-                  "layout": "index",
-                  "showFilters": true
-                },
-                "style": {
-                  "desktop": {},
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": []
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "clients",
-        "type": "section",
-        "name": "Proof",
-        "props": {
-          "env": "silent",
-          "anchor": "clients",
-          "decor": {
-            "dots": true
-          }
-        },
-        "style": {
-          "desktop": {
-            "padding-top": "var(--section-pad)",
-            "padding-bottom": "var(--section-pad)"
-          },
+        "lead": {
+          "desktop": {},
           "tablet": {},
           "mobile": {}
         },
-        "children": [
-          {
-            "id": "cl-head",
-            "type": "container",
-            "name": "Heading row",
-            "props": {},
-            "style": {
-              "desktop": {
-                "display": "flex",
-                "justify-content": "space-between",
-                "align-items": "flex-end",
-                "gap": "16px",
-                "flex-wrap": "wrap",
-                "margin-bottom": "clamp(28px,3vw,44px)",
-                "padding-left": "var(--gutter)",
-                "padding-right": "var(--gutter)"
-              },
-              "tablet": {},
-              "mobile": {}
-            },
-            "children": [
-              {
-                "id": "cl-head-t",
-                "type": "container",
-                "name": "Heading",
-                "props": {},
-                "style": {
-                  "desktop": {
-                    "display": "grid",
-                    "gap": "14px"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": [
-                  {
-                    "id": "cl-head-k",
-                    "type": "text",
-                    "name": "Label",
-                    "props": {
-                      "text": "(03) Proof",
-                      "tag": "p",
-                      "textStyle": "label"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "cl-title",
-                    "type": "text",
-                    "name": "Heading",
-                    "props": {
-                      "text": "Trusted by growing brands.",
-                      "tag": "h2",
-                      "textStyle": "h2"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "cl-grid",
-            "type": "container",
-            "name": "Bento grid",
-            "props": {},
-            "style": {
-              "desktop": {
-                "display": "grid",
-                "grid-template-columns": "repeat(12,minmax(0,1fr))",
-                "column-gap": "var(--col-gap)",
-                "padding-left": "var(--gutter)",
-                "padding-right": "var(--gutter)",
-                "row-gap": "var(--col-gap)",
-                "grid-auto-flow": "dense"
-              },
-              "tablet": {
-                "grid-template-columns": "repeat(6,minmax(0,1fr))"
-              },
-              "mobile": {
-                "grid-template-columns": "repeat(2,minmax(0,1fr))",
-                "column-gap": "12px",
-                "row-gap": "12px"
-              }
-            },
-            "children": [
-              {
-                "id": "cl-t1",
-                "type": "container",
-                "name": "Tile · Brands",
-                "props": {
-                  "tint": "lime"
-                },
-                "style": {
-                  "desktop": {
-                    "padding": "clamp(22px,2.2vw,32px)",
-                    "display": "flex",
-                    "flex-direction": "column",
-                    "justify-content": "space-between",
-                    "gap": "28px",
-                    "min-height": "260px",
-                    "grid-column": "span 4"
-                  },
-                  "tablet": {
-                    "grid-column": "span 3"
-                  },
-                  "mobile": {
-                    "grid-column": "span 1",
-                    "min-height": "0"
-                  }
-                },
-                "children": [
-                  {
-                    "id": "cl-t1-k",
-                    "type": "text",
-                    "name": "Label",
-                    "props": {
-                      "text": "Brands served",
-                      "tag": "p",
-                      "textStyle": "label"
-                    },
-                    "style": {
-                      "desktop": {
-                        "color": "var(--e-muted)"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "cl-t1-v",
-                    "type": "text",
-                    "name": "Number",
-                    "props": {
-                      "text": "40+",
-                      "tag": "p",
-                      "textStyle": "dot"
-                    },
-                    "style": {
-                      "desktop": {
-                        "font-size": "clamp(56px,6vw,96px)"
-                      },
-                      "tablet": {},
-                      "mobile": {
-                        "font-size": "44px"
-                      }
-                    },
-                    "children": []
-                  }
-                ],
-                "anim": {
-                  "preset": "rise",
-                  "trigger": "scroll",
-                  "intensity": 0.4
-                }
-              },
-              {
-                "id": "cl-t2",
-                "type": "container",
-                "name": "Tile · Clients",
-                "props": {
-                  "tint": "none",
-                  "surface": "glass"
-                },
-                "style": {
-                  "desktop": {
-                    "padding": "clamp(22px,2.2vw,32px)",
-                    "display": "flex",
-                    "flex-direction": "column",
-                    "justify-content": "space-between",
-                    "gap": "28px",
-                    "min-height": "260px",
-                    "grid-column": "span 5"
-                  },
-                  "tablet": {
-                    "grid-column": "span 3"
-                  },
-                  "mobile": {
-                    "grid-column": "1 / -1",
-                    "min-height": "0"
-                  }
-                },
-                "children": [
-                  {
-                    "id": "cl-k",
-                    "type": "text",
-                    "name": "Label",
-                    "props": {
-                      "text": "Selected clients",
-                      "tag": "p",
-                      "textStyle": "label"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "cl-list",
-                    "type": "container",
-                    "name": "Client names",
-                    "props": {},
-                    "style": {
-                      "desktop": {
-                        "display": "flex",
-                        "flex-wrap": "wrap",
-                        "gap": "8px"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": [
-                      {
-                        "id": "client-0",
-                        "type": "text",
-                        "name": "Client · Vikas Foods",
-                        "props": {
-                          "text": "Vikas Foods",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "client-1",
-                        "type": "text",
-                        "name": "Client · Kasutam",
-                        "props": {
-                          "text": "Kasutam",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "client-2",
-                        "type": "text",
-                        "name": "Client · Lazeez Hakeem",
-                        "props": {
-                          "text": "Lazeez Hakeem",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "client-3",
-                        "type": "text",
-                        "name": "Client · Gupta Enterprises",
-                        "props": {
-                          "text": "Gupta Enterprises",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "client-4",
-                        "type": "text",
-                        "name": "Client · Bhukkads",
-                        "props": {
-                          "text": "Bhukkads",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "client-5",
-                        "type": "text",
-                        "name": "Client · Pack & Track",
-                        "props": {
-                          "text": "Pack & Track",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "client-6",
-                        "type": "text",
-                        "name": "Client · Greensol",
-                        "props": {
-                          "text": "Greensol",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "client-7",
-                        "type": "text",
-                        "name": "Client · Swastik",
-                        "props": {
-                          "text": "Swastik",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "client-8",
-                        "type": "text",
-                        "name": "Client · Ecoholics",
-                        "props": {
-                          "text": "Ecoholics",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "client-9",
-                        "type": "text",
-                        "name": "Client · Ravi Rao Photography",
-                        "props": {
-                          "text": "Ravi Rao Photography",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "client-more",
-                        "type": "text",
-                        "name": "Client · more",
-                        "props": {
-                          "text": "+30 more",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {
-                            "color": "var(--e-muted)"
-                          },
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      }
-                    ]
-                  }
-                ],
-                "anim": {
-                  "preset": "rise",
-                  "trigger": "scroll",
-                  "intensity": 0.4
-                }
-              },
-              {
-                "id": "cl-t3",
-                "type": "container",
-                "name": "Tile · Years",
-                "props": {
-                  "tint": "sage"
-                },
-                "style": {
-                  "desktop": {
-                    "padding": "clamp(22px,2.2vw,32px)",
-                    "display": "flex",
-                    "flex-direction": "column",
-                    "justify-content": "space-between",
-                    "gap": "28px",
-                    "min-height": "260px",
-                    "grid-column": "span 3"
-                  },
-                  "tablet": {
-                    "grid-column": "span 2"
-                  },
-                  "mobile": {
-                    "grid-column": "span 1",
-                    "min-height": "0"
-                  }
-                },
-                "children": [
-                  {
-                    "id": "cl-t3-k",
-                    "type": "text",
-                    "name": "Label",
-                    "props": {
-                      "text": "Years in practice",
-                      "tag": "p",
-                      "textStyle": "label"
-                    },
-                    "style": {
-                      "desktop": {
-                        "color": "var(--e-muted)"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "cl-t3-v",
-                    "type": "text",
-                    "name": "Number",
-                    "props": {
-                      "text": "6+",
-                      "tag": "p",
-                      "textStyle": "dot"
-                    },
-                    "style": {
-                      "desktop": {
-                        "font-size": "clamp(56px,6vw,96px)"
-                      },
-                      "tablet": {},
-                      "mobile": {
-                        "font-size": "44px"
-                      }
-                    },
-                    "children": []
-                  }
-                ],
-                "anim": {
-                  "preset": "rise",
-                  "trigger": "scroll",
-                  "intensity": 0.4
-                }
-              },
-              {
-                "id": "cl-t4",
-                "type": "container",
-                "name": "Tile · Quote",
-                "props": {
-                  "tint": "ink"
-                },
-                "style": {
-                  "desktop": {
-                    "padding": "clamp(22px,2.2vw,32px)",
-                    "display": "flex",
-                    "flex-direction": "column",
-                    "justify-content": "space-between",
-                    "gap": "28px",
-                    "min-height": "260px",
-                    "grid-column": "span 6"
-                  },
-                  "tablet": {
-                    "grid-column": "span 4"
-                  },
-                  "mobile": {
-                    "grid-column": "1 / -1",
-                    "min-height": "0"
-                  }
-                },
-                "children": [
-                  {
-                    "id": "cl-t4-k",
-                    "type": "text",
-                    "name": "Label",
-                    "props": {
-                      "text": "In their words",
-                      "tag": "p",
-                      "textStyle": "label"
-                    },
-                    "style": {
-                      "desktop": {
-                        "color": "var(--e-muted)"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "cl-quote",
-                    "type": "text",
-                    "name": "Client quote",
-                    "props": {
-                      "text": "“[A one-sentence quote from a client about what changed after working with you.]”",
-                      "tag": "blockquote",
-                      "textStyle": "lead"
-                    },
-                    "style": {
-                      "desktop": {
-                        "margin": "0",
-                        "max-width": "30ch"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "cl-quote-by",
-                    "type": "text",
-                    "name": "Label",
-                    "props": {
-                      "text": "[Name, Role — Brand]",
-                      "tag": "p",
-                      "textStyle": "label"
-                    },
-                    "style": {
-                      "desktop": {
-                        "color": "var(--e-muted)"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  }
-                ],
-                "anim": {
-                  "preset": "rise",
-                  "trigger": "scroll",
-                  "intensity": 0.4
-                }
-              },
-              {
-                "id": "cl-t5",
-                "type": "container",
-                "name": "Tile · Time",
-                "props": {
-                  "tint": "fog"
-                },
-                "style": {
-                  "desktop": {
-                    "padding": "clamp(22px,2.2vw,32px)",
-                    "display": "flex",
-                    "flex-direction": "column",
-                    "justify-content": "space-between",
-                    "gap": "28px",
-                    "min-height": "260px",
-                    "grid-column": "span 3"
-                  },
-                  "tablet": {
-                    "grid-column": "span 2"
-                  },
-                  "mobile": {
-                    "grid-column": "span 1",
-                    "min-height": "0"
-                  }
-                },
-                "children": [
-                  {
-                    "id": "cl-t5-k",
-                    "type": "text",
-                    "name": "Label",
-                    "props": {
-                      "text": "Now in India",
-                      "tag": "p",
-                      "textStyle": "label"
-                    },
-                    "style": {
-                      "desktop": {
-                        "color": "var(--e-muted)"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "cl-time",
-                    "type": "readout",
-                    "name": "Local time",
-                    "props": {
-                      "mode": "tz",
-                      "tz": "Asia/Kolkata",
-                      "tzLabel": ""
-                    },
-                    "style": {
-                      "desktop": {
-                        "font-family": "var(--font-dot)",
-                        "font-size": "clamp(40px,4vw,64px)",
-                        "font-weight": "800"
-                      },
-                      "tablet": {},
-                      "mobile": {
-                        "font-size": "34px"
-                      }
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "cl-t5-t",
-                    "type": "text",
-                    "name": "Caption",
-                    "props": {
-                      "text": "Working worldwide",
-                      "tag": "p",
-                      "textStyle": "small"
-                    },
-                    "style": {
-                      "desktop": {
-                        "color": "var(--e-muted)"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  }
-                ],
-                "anim": {
-                  "preset": "rise",
-                  "trigger": "scroll",
-                  "intensity": 0.4
-                }
-              },
-              {
-                "id": "cl-t6",
-                "type": "container",
-                "name": "Tile · Projects",
-                "props": {
-                  "tint": "coral"
-                },
-                "style": {
-                  "desktop": {
-                    "padding": "clamp(22px,2.2vw,32px)",
-                    "display": "flex",
-                    "flex-direction": "column",
-                    "justify-content": "space-between",
-                    "gap": "28px",
-                    "min-height": "260px",
-                    "grid-column": "span 3"
-                  },
-                  "tablet": {
-                    "grid-column": "span 2"
-                  },
-                  "mobile": {
-                    "grid-column": "span 1",
-                    "min-height": "0"
-                  }
-                },
-                "children": [
-                  {
-                    "id": "cl-t6-k",
-                    "type": "text",
-                    "name": "Label",
-                    "props": {
-                      "text": "Selected projects",
-                      "tag": "p",
-                      "textStyle": "label"
-                    },
-                    "style": {
-                      "desktop": {
-                        "color": "var(--e-muted)"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "cl-t6-v",
-                    "type": "text",
-                    "name": "Number",
-                    "props": {
-                      "text": "10",
-                      "tag": "p",
-                      "textStyle": "dot"
-                    },
-                    "style": {
-                      "desktop": {
-                        "font-size": "clamp(56px,6vw,96px)"
-                      },
-                      "tablet": {},
-                      "mobile": {
-                        "font-size": "44px"
-                      }
-                    },
-                    "children": []
-                  }
-                ],
-                "anim": {
-                  "preset": "rise",
-                  "trigger": "scroll",
-                  "intensity": 0.4
-                }
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "about",
-        "type": "section",
-        "name": "About",
-        "props": {
-          "env": "silent",
-          "anchor": "about"
-        },
-        "style": {
-          "desktop": {
-            "padding-top": "var(--section-pad)",
-            "padding-bottom": "var(--section-pad)"
-          },
+        "statement": {
+          "desktop": {},
           "tablet": {},
           "mobile": {}
-        },
-        "children": [
-          {
-            "id": "ab-head",
-            "type": "container",
-            "name": "Heading row",
-            "props": {},
-            "style": {
-              "desktop": {
-                "display": "flex",
-                "justify-content": "space-between",
-                "align-items": "flex-end",
-                "gap": "16px",
-                "flex-wrap": "wrap",
-                "margin-bottom": "clamp(28px,3vw,44px)",
-                "padding-left": "var(--gutter)",
-                "padding-right": "var(--gutter)"
-              },
-              "tablet": {},
-              "mobile": {}
-            },
-            "children": [
-              {
-                "id": "ab-head-t",
-                "type": "container",
-                "name": "Heading",
-                "props": {},
-                "style": {
-                  "desktop": {
-                    "display": "grid",
-                    "gap": "14px"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": [
-                  {
-                    "id": "ab-head-k",
-                    "type": "text",
-                    "name": "Label",
-                    "props": {
-                      "text": "(04) About",
-                      "tag": "p",
-                      "textStyle": "label"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "ab-title",
-                    "type": "text",
-                    "name": "Heading",
-                    "props": {
-                      "text": "One person, concept to camera.",
-                      "tag": "h2",
-                      "textStyle": "h2"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "ab-wrap",
-            "type": "container",
-            "name": "About",
-            "props": {},
-            "style": {
-              "desktop": {
-                "display": "grid",
-                "grid-template-columns": "repeat(12,minmax(0,1fr))",
-                "column-gap": "var(--col-gap)",
-                "padding-left": "var(--gutter)",
-                "padding-right": "var(--gutter)",
-                "row-gap": "32px",
-                "align-items": "start"
-              },
-              "tablet": {},
-              "mobile": {
-                "grid-template-columns": "1fr"
-              }
-            },
-            "children": [
-              {
-                "id": "ab-fold",
-                "type": "container",
-                "name": "Portrait folder",
-                "props": {
-                  "surface": "folder",
-                  "tint": "fog",
-                  "tab": "Portrait · Vishal"
-                },
-                "style": {
-                  "desktop": {
-                    "grid-column": "1 / span 5",
-                    "padding-left": "14px",
-                    "padding-right": "14px",
-                    "padding-bottom": "14px"
-                  },
-                  "tablet": {
-                    "grid-column": "1 / span 6"
-                  },
-                  "mobile": {
-                    "grid-column": "auto"
-                  }
-                },
-                "children": [
-                  {
-                    "id": "about-print",
-                    "type": "image",
-                    "name": "Portrait",
-                    "props": {
-                      "src": "ph://1200x1500/portrait/Your portrait",
-                      "alt": "Portrait of Vishal Singh Kahar"
-                    },
-                    "style": {
-                      "desktop": {
-                        "aspect-ratio": "4/5"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": [],
-                    "anim": {
-                      "preset": "fade",
-                      "trigger": "scroll",
-                      "duration": 1200
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "ab-copy",
-                "type": "container",
-                "name": "About text",
-                "props": {},
-                "style": {
-                  "desktop": {
-                    "grid-column": "7 / span 6",
-                    "display": "grid",
-                    "gap": "26px",
-                    "align-content": "start"
-                  },
-                  "tablet": {
-                    "grid-column": "1 / -1"
-                  },
-                  "mobile": {
-                    "grid-column": "auto"
-                  }
-                },
-                "children": [
-                  {
-                    "id": "about-lede",
-                    "type": "text",
-                    "name": "Biography",
-                    "props": {
-                      "text": "I'm Vishal Singh Kahar. For over 6 years I've worked across brand identity, packaging, photography and video for more than 40 brands. I work directly with every client — the person who designs your brand is the person who shoots it.",
-                      "tag": "p",
-                      "textStyle": "lead"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "svc",
-                    "type": "container",
-                    "name": "Services",
-                    "props": {},
-                    "style": {
-                      "desktop": {
-                        "display": "grid",
-                        "gap": "10px"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": [
-                      {
-                        "id": "svc-0",
-                        "type": "container",
-                        "name": "Service · Brand identity",
-                        "props": {
-                          "surface": "glass"
-                        },
-                        "style": {
-                          "desktop": {
-                            "display": "grid",
-                            "grid-template-columns": "44px minmax(0,1fr)",
-                            "gap": "4px 14px",
-                            "padding": "18px 20px",
-                            "border-radius": "24px",
-                            "align-items": "center"
-                          },
-                          "tablet": {},
-                          "mobile": {
-                            "padding": "16px"
-                          }
-                        },
-                        "children": [
-                          {
-                            "id": "svc-0-no",
-                            "type": "text",
-                            "name": "Number",
-                            "props": {
-                              "text": "01",
-                              "tag": "span",
-                              "textStyle": "dot"
-                            },
-                            "style": {
-                              "desktop": {
-                                "font-size": "20px",
-                                "color": "var(--e-muted)",
-                                "grid-row": "span 2",
-                                "align-self": "start"
-                              },
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          },
-                          {
-                            "id": "svc-0-n",
-                            "type": "text",
-                            "name": "Service name",
-                            "props": {
-                              "text": "Brand identity",
-                              "tag": "h3",
-                              "textStyle": "h3"
-                            },
-                            "style": {
-                              "desktop": {},
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          },
-                          {
-                            "id": "svc-0-t",
-                            "type": "text",
-                            "name": "Service text",
-                            "props": {
-                              "text": "Logos, identity systems and the guidelines that keep them consistent.",
-                              "tag": "p",
-                              "textStyle": "small"
-                            },
-                            "style": {
-                              "desktop": {
-                                "color": "var(--e-muted)"
-                              },
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          }
-                        ]
-                      },
-                      {
-                        "id": "svc-1",
-                        "type": "container",
-                        "name": "Service · Packaging",
-                        "props": {
-                          "surface": "glass"
-                        },
-                        "style": {
-                          "desktop": {
-                            "display": "grid",
-                            "grid-template-columns": "44px minmax(0,1fr)",
-                            "gap": "4px 14px",
-                            "padding": "18px 20px",
-                            "border-radius": "24px",
-                            "align-items": "center"
-                          },
-                          "tablet": {},
-                          "mobile": {
-                            "padding": "16px"
-                          }
-                        },
-                        "children": [
-                          {
-                            "id": "svc-1-no",
-                            "type": "text",
-                            "name": "Number",
-                            "props": {
-                              "text": "02",
-                              "tag": "span",
-                              "textStyle": "dot"
-                            },
-                            "style": {
-                              "desktop": {
-                                "font-size": "20px",
-                                "color": "var(--e-muted)",
-                                "grid-row": "span 2",
-                                "align-self": "start"
-                              },
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          },
-                          {
-                            "id": "svc-1-n",
-                            "type": "text",
-                            "name": "Service name",
-                            "props": {
-                              "text": "Packaging",
-                              "tag": "h3",
-                              "textStyle": "h3"
-                            },
-                            "style": {
-                              "desktop": {},
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          },
-                          {
-                            "id": "svc-1-t",
-                            "type": "text",
-                            "name": "Service text",
-                            "props": {
-                              "text": "Concept to production-ready packaging — striking, structurally sound, cost-aware.",
-                              "tag": "p",
-                              "textStyle": "small"
-                            },
-                            "style": {
-                              "desktop": {
-                                "color": "var(--e-muted)"
-                              },
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          }
-                        ]
-                      },
-                      {
-                        "id": "svc-2",
-                        "type": "container",
-                        "name": "Service · Photography & film",
-                        "props": {
-                          "surface": "glass"
-                        },
-                        "style": {
-                          "desktop": {
-                            "display": "grid",
-                            "grid-template-columns": "44px minmax(0,1fr)",
-                            "gap": "4px 14px",
-                            "padding": "18px 20px",
-                            "border-radius": "24px",
-                            "align-items": "center"
-                          },
-                          "tablet": {},
-                          "mobile": {
-                            "padding": "16px"
-                          }
-                        },
-                        "children": [
-                          {
-                            "id": "svc-2-no",
-                            "type": "text",
-                            "name": "Number",
-                            "props": {
-                              "text": "03",
-                              "tag": "span",
-                              "textStyle": "dot"
-                            },
-                            "style": {
-                              "desktop": {
-                                "font-size": "20px",
-                                "color": "var(--e-muted)",
-                                "grid-row": "span 2",
-                                "align-self": "start"
-                              },
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          },
-                          {
-                            "id": "svc-2-n",
-                            "type": "text",
-                            "name": "Service name",
-                            "props": {
-                              "text": "Photography & film",
-                              "tag": "h3",
-                              "textStyle": "h3"
-                            },
-                            "style": {
-                              "desktop": {},
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          },
-                          {
-                            "id": "svc-2-t",
-                            "type": "text",
-                            "name": "Service text",
-                            "props": {
-                              "text": "Product and campaign shoots, colour grading, short-form video.",
-                              "tag": "p",
-                              "textStyle": "small"
-                            },
-                            "style": {
-                              "desktop": {
-                                "color": "var(--e-muted)"
-                              },
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          }
-                        ]
-                      },
-                      {
-                        "id": "svc-3",
-                        "type": "container",
-                        "name": "Service · Campaigns & social",
-                        "props": {
-                          "surface": "glass"
-                        },
-                        "style": {
-                          "desktop": {
-                            "display": "grid",
-                            "grid-template-columns": "44px minmax(0,1fr)",
-                            "gap": "4px 14px",
-                            "padding": "18px 20px",
-                            "border-radius": "24px",
-                            "align-items": "center"
-                          },
-                          "tablet": {},
-                          "mobile": {
-                            "padding": "16px"
-                          }
-                        },
-                        "children": [
-                          {
-                            "id": "svc-3-no",
-                            "type": "text",
-                            "name": "Number",
-                            "props": {
-                              "text": "04",
-                              "tag": "span",
-                              "textStyle": "dot"
-                            },
-                            "style": {
-                              "desktop": {
-                                "font-size": "20px",
-                                "color": "var(--e-muted)",
-                                "grid-row": "span 2",
-                                "align-self": "start"
-                              },
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          },
-                          {
-                            "id": "svc-3-n",
-                            "type": "text",
-                            "name": "Service name",
-                            "props": {
-                              "text": "Campaigns & social",
-                              "tag": "h3",
-                              "textStyle": "h3"
-                            },
-                            "style": {
-                              "desktop": {},
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          },
-                          {
-                            "id": "svc-3-t",
-                            "type": "text",
-                            "name": "Service text",
-                            "props": {
-                              "text": "Posters, billboards and social systems that stay recognisable everywhere.",
-                              "tag": "p",
-                              "textStyle": "small"
-                            },
-                            "style": {
-                              "desktop": {
-                                "color": "var(--e-muted)"
-                              },
-                              "tablet": {},
-                              "mobile": {}
-                            },
-                            "children": []
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "id": "ab-tools",
-                    "type": "container",
-                    "name": "Tools",
-                    "props": {},
-                    "style": {
-                      "desktop": {
-                        "display": "flex",
-                        "flex-wrap": "wrap",
-                        "gap": "8px",
-                        "align-items": "center"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": [
-                      {
-                        "id": "ab-tools-k",
-                        "type": "text",
-                        "name": "Label",
-                        "props": {
-                          "text": "Tools",
-                          "tag": "p",
-                          "textStyle": "label"
-                        },
-                        "style": {
-                          "desktop": {
-                            "margin-right": "6px"
-                          },
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "ab-tool-0",
-                        "type": "text",
-                        "name": "Tool · Adobe Illustrator",
-                        "props": {
-                          "text": "Adobe Illustrator",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      },
-                      {
-                        "id": "ab-tool-1",
-                        "type": "text",
-                        "name": "Tool · Adobe Photoshop",
-                        "props": {
-                          "text": "Adobe Photoshop",
-                          "tag": "span",
-                          "textStyle": "chip",
-                          "surface": "chip"
-                        },
-                        "style": {
-                          "desktop": {},
-                          "tablet": {},
-                          "mobile": {}
-                        },
-                        "children": []
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "contact",
-        "type": "section",
-        "name": "Contact",
-        "props": {
-          "env": "complex",
-          "anchor": "contact",
-          "decor": {
-            "rulers": true
-          }
-        },
-        "style": {
-          "desktop": {
-            "padding-top": "clamp(110px,13vw,190px)",
-            "padding-bottom": "28px"
-          },
-          "tablet": {},
-          "mobile": {}
-        },
-        "children": [
-          {
-            "id": "ct-wrap",
-            "type": "container",
-            "name": "Contact",
-            "props": {},
-            "style": {
-              "desktop": {
-                "display": "flex",
-                "flex-direction": "column",
-                "align-items": "center",
-                "text-align": "center",
-                "gap": "26px",
-                "padding-left": "var(--gutter)",
-                "padding-right": "var(--gutter)"
-              },
-              "tablet": {},
-              "mobile": {
-                "gap": "20px"
-              }
-            },
-            "children": [
-              {
-                "id": "ct-orb",
-                "type": "container",
-                "name": "Orb",
-                "props": {
-                  "deco": "orb"
-                },
-                "style": {
-                  "desktop": {
-                    "position": "relative",
-                    "width": "min(240px,52vw)",
-                    "aspect-ratio": "1",
-                    "margin-bottom": "18px"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": [],
-                "anim": {
-                  "preset": "scale",
-                  "trigger": "scroll",
-                  "intensity": 0.6,
-                  "duration": 1400
-                }
-              },
-              {
-                "id": "ct-k",
-                "type": "text",
-                "name": "Greeting",
-                "props": {
-                  "text": "Hello — let’s make something",
-                  "tag": "p",
-                  "textStyle": "small"
-                },
-                "style": {
-                  "desktop": {
-                    "color": "var(--e-muted)",
-                    "font-size": "17px"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": []
-              },
-              {
-                "id": "ct-title",
-                "type": "text",
-                "name": "Heading",
-                "props": {
-                  "text": "Have a project in mind?",
-                  "tag": "h2",
-                  "textStyle": "display"
-                },
-                "style": {
-                  "desktop": {
-                    "max-width": "12ch",
-                    "text-align": "center",
-                    "margin-left": "auto",
-                    "margin-right": "auto"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": [],
-                "anim": {
-                  "preset": "focus",
-                  "trigger": "scroll",
-                  "duration": 1000
-                }
-              },
-              {
-                "id": "ct-mail",
-                "type": "button",
-                "name": "Email pill",
-                "props": {
-                  "label": "Write to praxis.designing@gmail.com",
-                  "href": "mailto:praxis.designing@gmail.com",
-                  "variant": "field",
-                  "icon": "arrow-ne"
-                },
-                "style": {
-                  "desktop": {
-                    "margin-top": "10px"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": []
-              },
-              {
-                "id": "ct-links",
-                "type": "container",
-                "name": "Contact buttons",
-                "props": {},
-                "style": {
-                  "desktop": {
-                    "display": "flex",
-                    "flex-wrap": "wrap",
-                    "gap": "10px",
-                    "justify-content": "center"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": [
-                  {
-                    "id": "ct-wa",
-                    "type": "button",
-                    "name": "Button · WhatsApp",
-                    "props": {
-                      "label": "WhatsApp",
-                      "href": "https://wa.me/919243824709",
-                      "variant": "lime",
-                      "target": "_blank",
-                      "icon": "arrow-ne"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "ct-ig",
-                    "type": "button",
-                    "name": "Button · Instagram",
-                    "props": {
-                      "label": "Instagram [@your-handle]",
-                      "href": "#",
-                      "variant": "glass",
-                      "target": "_blank"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "ct-li",
-                    "type": "button",
-                    "name": "Button · LinkedIn",
-                    "props": {
-                      "label": "LinkedIn [your profile]",
-                      "href": "#",
-                      "variant": "glass",
-                      "target": "_blank"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "ct-status",
-                "type": "container",
-                "name": "Status",
-                "props": {},
-                "style": {
-                  "desktop": {
-                    "display": "flex",
-                    "gap": "10px 22px",
-                    "flex-wrap": "wrap",
-                    "justify-content": "center",
-                    "margin-top": "8px",
-                    "font-family": "var(--font-mono)",
-                    "font-size": "12.5px",
-                    "color": "var(--e-muted)"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": [
-                  {
-                    "id": "ct-time",
-                    "type": "readout",
-                    "name": "Local time",
-                    "props": {
-                      "mode": "tz",
-                      "tz": "Asia/Kolkata",
-                      "tzLabel": "IST"
-                    },
-                    "style": {
-                      "desktop": {},
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "ct-avail",
-                    "type": "text",
-                    "name": "Availability",
-                    "props": {
-                      "text": "● [Booking from — month]",
-                      "tag": "span",
-                      "textStyle": "small"
-                    },
-                    "style": {
-                      "desktop": {
-                        "color": "var(--lime)",
-                        "font-family": "var(--font-mono)",
-                        "font-size": "12.5px"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "ct-where",
-                    "type": "text",
-                    "name": "Location",
-                    "props": {
-                      "text": "India · Working worldwide",
-                      "tag": "span",
-                      "textStyle": "small"
-                    },
-                    "style": {
-                      "desktop": {
-                        "font-family": "var(--font-mono)",
-                        "font-size": "12.5px"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  }
-                ]
-              },
-              {
-                "id": "ct-foot",
-                "type": "container",
-                "name": "Footer row",
-                "props": {},
-                "style": {
-                  "desktop": {
-                    "width": "100%",
-                    "display": "flex",
-                    "justify-content": "space-between",
-                    "flex-wrap": "wrap",
-                    "gap": "12px",
-                    "margin-top": "clamp(56px,8vw,110px)",
-                    "padding-top": "20px",
-                    "border-top": "1px solid var(--e-border)"
-                  },
-                  "tablet": {},
-                  "mobile": {}
-                },
-                "children": [
-                  {
-                    "id": "ct-year",
-                    "type": "readout",
-                    "name": "Copyright",
-                    "props": {
-                      "mode": "year",
-                      "prefix": "PRAXIS · Vishal Singh Kahar "
-                    },
-                    "style": {
-                      "desktop": {
-                        "font-family": "var(--font-mono)",
-                        "font-size": "12.5px",
-                        "color": "var(--e-muted)"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  },
-                  {
-                    "id": "ct-top",
-                    "type": "link",
-                    "name": "Link · Back to top",
-                    "props": {
-                      "label": "Back to top ↑",
-                      "href": "#top"
-                    },
-                    "style": {
-                      "desktop": {
-                        "font-family": "var(--font-mono)",
-                        "font-size": "12.5px"
-                      },
-                      "tablet": {},
-                      "mobile": {}
-                    },
-                    "children": []
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        }
       }
-    ]
-  }
+    },
+    {
+      "id": "introduction",
+      "type": "introduction",
+      "visible": true,
+      "label": "Introduction",
+      "content": {
+        "index": "01",
+        "kicker": "THE DIRECTIVE",
+        "title": "There is a greater design.",
+        "emphasis": "Every detail serves its purpose.",
+        "body": "Every commission begins with a decision about direction. Ideas are interrogated, structured and resolved before anything is made — then executed by hand, without compromise.",
+        "principles": [
+          {
+            "title": "THINK",
+            "text": "Understand the problem before answering it."
+          },
+          {
+            "title": "DIRECT",
+            "text": "Hold one clear point of view across every surface."
+          },
+          {
+            "title": "EXECUTE",
+            "text": "Finish the work to the standard the idea deserves."
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "emphasis": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "body": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "principles": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "work",
+      "type": "work",
+      "visible": true,
+      "label": "Selected work",
+      "content": {
+        "index": "02",
+        "kicker": "SELECTED WORK",
+        "title": "SELECTED EXECUTIONS",
+        "lead": "A body of work shaped by direction, structure and execution.",
+        "limit": 6,
+        "emptyText": "New executions are being prepared for release.",
+        "cta": {
+          "label": "Enter the archive",
+          "target": "#archive"
+        }
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "cards": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "archive",
+      "type": "archive",
+      "visible": true,
+      "label": "Archive",
+      "content": {
+        "index": "03",
+        "kicker": "ARCHIVE",
+        "title": "THE ARCHIVE",
+        "lead": "A record of visual systems, campaigns, imagery and moving image.",
+        "defaultView": "grid",
+        "emptyText": "The archive opens as projects are published."
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "capabilities",
+      "type": "capabilities",
+      "visible": true,
+      "label": "Capabilities",
+      "content": {
+        "index": "04",
+        "kicker": "CAPABILITIES",
+        "title": "THE ARCHITECTURE",
+        "lead": "Thought takes form through systems, images, motion and digital experiences.",
+        "statement": "Unlock the potential. Direct the power. Own the outcome.",
+        "items": [
+          {
+            "title": "Brand identity",
+            "text": "Marks, systems and the rules that hold them together."
+          },
+          {
+            "title": "Graphic design",
+            "text": "Layout, typography and image composed with intent."
+          },
+          {
+            "title": "Art direction",
+            "text": "A single point of view held across every frame and surface."
+          },
+          {
+            "title": "Product photography",
+            "text": "Objects lit, framed and resolved to their essential form."
+          },
+          {
+            "title": "Creative photography",
+            "text": "Imagery built around an idea, not a template."
+          },
+          {
+            "title": "Motion graphics",
+            "text": "Type, form and system brought into controlled movement."
+          },
+          {
+            "title": "Video editing",
+            "text": "Rhythm, cut and sequence shaped into a finished story."
+          },
+          {
+            "title": "Cinematography",
+            "text": "Light, lens and camera movement in service of the narrative."
+          },
+          {
+            "title": "Social & product marketing",
+            "text": "Campaign assets engineered for the feed and the shelf."
+          },
+          {
+            "title": "Digital experiences",
+            "text": "Websites and interfaces built as designed environments."
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "items": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "statement": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "visible": true,
+      "label": "About",
+      "content": {
+        "index": "05",
+        "kicker": "ABOUT",
+        "title": "THE INTELLIGENCE BEHIND VECTR",
+        "body": "VECTR is an independent creative practice founded by Vishal Singh Kahar. Its work is shaped by deliberate direction and hands-on execution across visual design, imagery, motion and digital experiences.",
+        "quote": "Noise is a distraction. Precision is power.",
+        "portrait": null,
+        "portraitAlt": "Portrait of Vishal Singh Kahar"
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "body": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "quote": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "portrait": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "visible": true,
+      "label": "Contact",
+      "content": {
+        "index": "06",
+        "kicker": "CONTACT",
+        "title": "ENTER THE AUDIENCE CHAMBER",
+        "lead": "For commissions, collaborations and considered conversations.",
+        "emailLabel": "Write to VECTR",
+        "formTitle": "Compose a message",
+        "formNote": "Opens your email app with the message ready to send.",
+        "footnote": "© 2026 VECTR®. All rights reserved.",
+        "credits": "Space Mono and Cormorant Garamond are used under the SIL Open Font License 1.1."
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "links": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "footnote": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "decree",
+      "type": "decree",
+      "visible": true,
+      "label": "Final decree",
+      "content": {
+        "lines": [
+          "THE WORLD ANSWERS TO ME!",
+          "FOR I AM VECTR!"
+        ],
+        "highlight": "VECTR!"
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "text": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    }
+  ],
+  "projects": [],
+  "media": []
 }
