@@ -283,11 +283,302 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
 .simple .modes{grid-template-columns:repeat(2,1fr)}.simple .modes button{height:42px}
 .simple .ctx h3{font-size:18px}
 @media (max-width:900px){.simple #file-btn,.simple .tb .sep{display:none}.simple[data-mnav=edit] #rtabs,.simple[data-mnav=layout] #rtabs,.simple[data-mnav=publish] #rtabs,.simple[data-mnav=style] #rtabs{display:none}}
+
+/* =====================================================================
+   VECTR STUDIO v6 — card-based editor (inspired by the supplied UI refs:
+   bento cards, pill tabs, big numerals, round icon buttons).
+   Rounded shapes live only in the private editor; the public site keeps
+   its machined plates.
+   ===================================================================== */
+.v6{--r:14px;--rc:24px;--rp:999px;--gap:12px;
+  --bg:#0e1110;--panel:#151918;--panel-2:#1c211f;--field:#222826;--hover:#262c2a;--line:#2b322f;--line-2:#45504b;
+  --text:#eef2f0;--text-2:#aab4af;--text-3:#7d8883;--accent:#6bd6a4;--accent-bg:#2f9e70;--on-accent:#04140c;--accent-ink:#8fe3bb;
+  --card:#1a1f1d;--card-2:#212725;--chip:#262d2a;--hi:#6bd6a4;--hi-ink:#04140c;--metal:#b9c0bc;--antique:#b39a6a;--shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+:root[data-ui=light] .v6{--bg:#e4e8e6;--panel:#eef1ef;--panel-2:#f6f8f7;--field:#ffffff;--hover:#e8ecea;--line:#d6dcd9;--line-2:#9aa59f;
+  --text:#0e1a15;--text-2:#465650;--text-3:#6a7872;--accent:#14563e;--accent-bg:#14563e;--on-accent:#ffffff;--accent-ink:#0e6644;
+  --card:#ffffff;--card-2:#f3f5f4;--chip:#e9edeb;--hi:#14563e;--hi-ink:#ffffff;--metal:#59635e;--antique:#6a5430;--shadow:0 20px 40px -24px rgba(20,40,30,.35)}
+@media (prefers-color-scheme:light){:root:not([data-ui=dark]) .v6{--bg:#e4e8e6;--panel:#eef1ef;--panel-2:#f6f8f7;--field:#ffffff;--hover:#e8ecea;--line:#d6dcd9;--line-2:#9aa59f;
+  --text:#0e1a15;--text-2:#465650;--text-3:#6a7872;--accent:#14563e;--accent-bg:#14563e;--on-accent:#ffffff;--accent-ink:#0e6644;
+  --card:#ffffff;--card-2:#f3f5f4;--chip:#e9edeb;--hi:#14563e;--hi-ink:#ffffff;--metal:#59635e;--antique:#6a5430;--shadow:0 20px 40px -24px rgba(20,40,30,.35)}}
+
+body:has(.v6){background:var(--bg)}
+html body .app.v6{display:grid!important;height:100dvh;background:var(--bg);color:var(--text);font:400 14px/1.45 var(--ui);
+  grid-template-columns:84px minmax(340px,420px) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;grid-template-areas:"rail panel canvas";gap:12px;padding:12px}
+.v6 .legacy{display:none!important}
+
+/* ---------- rail (desktop) ---------- */
+.v6 .rail{grid-area:rail;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;background:var(--panel);border-radius:var(--rc);overflow:auto}
+.v6 .rail .logo{font:800 13px/1 'PP Neue Machina Inktrap',var(--ui);letter-spacing:-.02em;margin:4px 0 14px;color:var(--text)}
+.v6 .rail .logo i{font-style:normal;color:var(--accent)}
+.v6 .rail button{appearance:none;border:0;background:none;color:var(--text-2);width:64px;min-height:58px;border-radius:18px;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:4px;font:600 9px/1 var(--ui);letter-spacing:.02em}
+.v6 .rail button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.v6 .rail button:hover{background:var(--hover);color:var(--text)}
+.v6 .rail button[aria-current=true]{background:var(--hi);color:var(--hi-ink)}
+.v6 .rail .grow{flex:1}
+.v6 .rail .line{width:1px;height:18px;background:var(--line)}
+
+/* ---------- panel ---------- */
+.v6 .panel{grid-area:panel;display:flex;flex-direction:column;min-height:0;background:var(--panel);border-radius:var(--rc);overflow:hidden}
+.v6 .ph{display:flex;align-items:center;gap:10px;padding:16px 16px 10px}
+.v6 .rb{appearance:none;flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer}
+.v6 .rb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.v6 .rb:hover{border-color:var(--line-2)}
+.v6 .rb:disabled{opacity:.35;cursor:default}
+.v6 .ph .pt{flex:1;min-width:0}
+.v6 .ph small{display:block;font:500 11px/1.2 var(--ui);color:var(--text-3)}
+.v6 .ph h1{margin:2px 0 0;font:500 24px/1.1 'PP Neue Machina',var(--ui);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6 .ph .acts{display:flex;gap:6px}
+.v6 #pbody{flex:1;min-height:0;min-width:0;overflow-x:hidden;overflow-y:auto;padding:4px 16px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.v6 #pbody>*+*{margin-top:var(--gap)}
+
+/* ---------- cards ---------- */
+.v6 .card{background:var(--card);border-radius:var(--rc);padding:18px;position:relative;overflow:hidden}
+.v6 .card.flat{background:var(--card-2)}
+.v6 .card.hi{background:var(--hi);color:var(--hi-ink)}
+.v6 .card.hi .muted{color:color-mix(in srgb,var(--hi-ink) 72%,transparent)}
+.v6 .card h2{margin:0;font:500 20px/1.15 'PP Neue Machina',var(--ui);letter-spacing:-.01em}
+.v6 .card h3{margin:0;font:600 15px/1.2 var(--ui)}
+.v6 .card p{margin:6px 0 0;color:var(--text-2);font-size:13px;line-height:1.5}
+.v6 .card.hi p{color:color-mix(in srgb,var(--hi-ink) 78%,transparent)}
+.v6 .muted{color:var(--text-3)}
+.v6 .big{font:400 46px/.95 'PP Neue Machina',var(--ui);letter-spacing:-.03em}
+.v6 .big sup{font-size:.42em;vertical-align:top;margin-left:2px;letter-spacing:0}
+.v6 .label{font:600 11px/1.2 var(--ui);color:var(--text-3);text-transform:none}
+.v6 .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.v6 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+
+/* bento home */
+.v6 .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.v6 .tile{appearance:none;border:0;text-align:left;cursor:pointer;color:inherit;background:var(--card);border-radius:var(--rc);padding:16px;min-height:142px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;position:relative;overflow:hidden;font:inherit;transition:transform .2s,background .2s}
+.v6 .tile:hover{background:var(--card-2)}
+.v6 .tile:active{transform:scale(.98)}
+.v6 .tile .ti{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.v6 .tile .ico{width:40px;height:40px;border-radius:50%;background:var(--chip);display:grid;place-items:center;flex:none}
+.v6 .tile .ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.v6 .tile .go{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.v6 .tile .go svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+.v6 .tile b{display:block;font:600 15px/1.2 var(--ui)}
+.v6 .tile .stat{font:400 30px/1 'PP Neue Machina',var(--ui);letter-spacing:-.02em}
+.v6 .tile .stat small{font:500 11px/1 var(--ui);color:var(--text-3);margin-left:4px;letter-spacing:0}
+.v6 .tile .sub{font-size:12px;color:var(--text-3);margin-top:2px}
+.v6 .tile.wide{grid-column:1/-1;min-height:118px}
+.v6 .tile.hi{background:var(--hi);color:var(--hi-ink)}.v6 .tile.hi .sub,.v6 .tile.hi .stat small{color:color-mix(in srgb,var(--hi-ink) 70%,transparent)}
+.v6 .tile.hi .ico{background:color-mix(in srgb,var(--hi-ink) 14%,transparent)}.v6 .tile.hi .go{border-color:color-mix(in srgb,var(--hi-ink) 30%,transparent)}
+.v6 .tile.dark{background:#0b0d0c;color:#eef2f0}.v6 .tile.dark .sub{color:#8d9893}.v6 .tile.dark .ico{background:#1d2220}
+:root[data-ui=light] .v6 .tile.dark{background:#16201b}
+.v6 .tile .spark{position:absolute;right:-10px;bottom:-14px;width:150px;height:80px;opacity:.5;pointer-events:none}
+.v6 .tile .spark path{fill:none;stroke:currentColor;stroke-width:1.4}
+.v6 .bars{display:flex;align-items:flex-end;gap:5px;height:46px}
+.v6 .bars i{flex:1;border-radius:8px;background:color-mix(in srgb,currentColor 18%,transparent)}
+.v6 .bars i.on{background:currentColor}
+
+/* status card */
+.v6 .status6{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.v6 .status6 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--antique);margin-right:6px;vertical-align:middle}
+.v6 .status6 .dot.ok{background:var(--accent)}
+
+/* pills, segmented, chips */
+.v6 .pill{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:var(--rp);min-height:42px;padding:0 18px;font:600 13px/1 var(--ui);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.v6 .pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.v6 .pill.primary{background:var(--hi);border-color:var(--hi);color:var(--hi-ink)}
+.v6 .pill.dark{background:var(--text);border-color:var(--text);color:var(--bg)}
+.v6 .pill.wide{width:100%}.v6 .pill.lg{min-height:52px;font-size:14px}
+.v6 .pill:disabled{opacity:.45;cursor:default}
+.v6 .pills{display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.v6 .pills::-webkit-scrollbar{display:none}
+.v6 .pills button{appearance:none;flex:none;border:1px solid var(--line);background:var(--card);color:var(--text-2);border-radius:var(--rp);min-height:38px;padding:0 16px;font:600 12px/1 var(--ui);cursor:pointer}
+.v6 .pills button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.v6 .seg6{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:var(--card-2);border-radius:var(--rp)}
+.v6 .seg6 button{appearance:none;border:0;background:none;color:var(--text-2);border-radius:var(--rp);min-height:38px;padding:0 10px;font:600 12px/1 var(--ui);cursor:pointer;white-space:nowrap}
+.v6 .seg6 button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.v6 .card .seg6{background:var(--card-2)}
+
+/* list cards (sections, projects) */
+.v6 .lc{display:grid;gap:8px}
+.v6 .lc button.it{appearance:none;width:100%;border:0;background:var(--card);color:inherit;border-radius:20px;padding:14px 14px 14px 16px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font:inherit}
+.v6 .lc button.it:hover{background:var(--card-2)}
+.v6 .lc .it .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font:600 11px/1 var(--mono);color:var(--text-2)}
+.v6 .lc .it .tx{flex:1;min-width:0}
+.v6 .lc .it .tx b{display:block;font:600 14px/1.25 var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6 .lc .it .tx span{display:block;font-size:12px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.v6 .lc .it .chev{width:16px;height:16px;fill:none;stroke:var(--text-3);stroke-width:2;flex:none}
+.v6 .lc .it.off{opacity:.5}
+.v6 .lc .it .thumb{flex:none;width:58px;height:44px;border-radius:12px;background:var(--chip) center/cover no-repeat}
+
+/* sliders */
+.v6 .sl{display:grid;gap:8px}
+.v6 .sl .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.v6 .sl .top b{font:600 13px/1.2 var(--ui)}
+.v6 .sl .top output{font:500 13px/1 var(--mono);color:var(--text)}
+.v6 .sl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer}
+.v6 .sl input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--hi) var(--p,50%),var(--chip) var(--p,50%))}
+.v6 .sl input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:var(--chip)}
+.v6 .sl input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--hi)}
+.v6 .sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--card);border:2px solid var(--hi);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.v6 .sl input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--card);border:2px solid var(--hi)}
+.v6 .sl .hint{font-size:11px;color:var(--text-3)}
+.v6 .tg{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;cursor:pointer}
+.v6 .tg span{font:600 13px/1.3 var(--ui)}
+.v6 .tg small{display:block;font:400 11px/1.4 var(--ui);color:var(--text-3);margin-top:2px}
+.v6 .tg input{-webkit-appearance:none;appearance:none;flex:none;width:50px;height:30px;border-radius:30px;background:var(--chip);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.v6 .tg input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s}
+.v6 .tg input:checked{background:var(--hi)}
+.v6 .tg input:checked::after{transform:translateX(20px)}
+.v6 .card>.tg+.tg{border-top:1px solid var(--line)}
+.v6 .stack{display:grid;gap:14px}
+
+/* size guide */
+.v6 .need{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--card-2);font-size:12px;line-height:1.45;color:var(--text-2)}
+.v6 .need b{color:var(--text)}
+.v6 .need svg{flex:none;width:16px;height:16px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.8}
+.v6 .need.ok{background:color-mix(in srgb,var(--accent) 16%,var(--card-2));color:var(--text)}
+.v6 .need.warn{background:color-mix(in srgb,var(--antique) 22%,var(--card-2));color:var(--text)}
+.v6 .sizes{display:grid;gap:8px}
+.v6 .sizes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px;border-radius:16px;background:var(--card-2)}
+.v6 .sizes b{font:600 13px/1.2 var(--ui)}
+.v6 .sizes code{font:600 12px/1.2 var(--mono);color:var(--accent-ink);text-align:right}
+.v6 .sizes span{grid-column:1/-1;font-size:11px;color:var(--text-3)}
+.v6 .drop{display:grid;place-items:center;gap:8px;text-align:center;padding:26px 16px;border:2px dashed var(--line-2);border-radius:var(--rc);cursor:pointer;background:var(--card)}
+.v6 .drop svg{width:30px;height:30px;fill:none;stroke:var(--accent);stroke-width:1.6}
+.v6 .drop.over{border-color:var(--accent);background:var(--card-2)}
+.v6 .swatches{display:flex;gap:10px;flex-wrap:wrap}
+.v6 .swatches button{appearance:none;width:46px;height:46px;border-radius:50%;border:3px solid var(--card);outline:2px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.v6 .swatches button[aria-pressed=true]{outline-color:var(--text)}
+.v6 .back{appearance:none;border:0;background:var(--card-2);color:var(--text);border-radius:var(--rp);min-height:36px;padding:0 14px 0 10px;font:600 12px/1 var(--ui);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.v6 .back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* legacy controls inside cards get the new look */
+.v6 .f input,.v6 .f select,.v6 .f textarea,.v6 .colorf input,.v6 .alr input[type=number]{border-radius:12px;border-color:var(--line);background:var(--field);min-height:44px;font-size:15px}
+.v6 .f textarea{min-height:96px}
+.v6 .f>.lb,.v6 .f>label>span:first-child,.v6 .f>span.lb{font:600 12px/1.3 var(--ui);letter-spacing:0;text-transform:none;color:var(--text-2)}
+.v6 .sect{border:0;background:var(--card);border-radius:var(--rc);margin:0}
+.v6 .sect+.sect{margin-top:var(--gap)}
+.v6 .sect summary{padding:16px 18px;font:600 14px/1.2 var(--ui);letter-spacing:0;text-transform:none;color:var(--text);list-style:none}
+.v6 .sect summary::-webkit-details-marker{display:none}
+.v6 .sect>div,.v6 .sect .sb{padding:0 18px 18px}
+.v6 .ctx{border:0;background:var(--card);border-radius:var(--rc);padding:18px;margin-bottom:var(--gap)}
+.v6 .ctx .sub{font:600 11px/1.2 var(--ui);letter-spacing:0;text-transform:none;color:var(--text-3)}
+.v6 .ctx h3{font:500 22px/1.15 'PP Neue Machina',var(--ui)}
+.v6 .btn{border-radius:var(--rp);min-height:42px;padding:0 16px;font:600 12px/1 var(--ui);letter-spacing:0;text-transform:none}
+.v6 .btn.sm{min-height:36px}
+.v6 .btn.primary{background:var(--hi);border-color:var(--hi);color:var(--hi-ink)}
+.v6 .seg button{border-radius:12px;min-height:42px}
+.v6 .devbar button{border-radius:16px}
+.v6 .note{border-radius:14px;border:0;background:var(--card-2);font-size:12px}
+.v6 .li{border-radius:16px;border-color:var(--line)}
+.v6 .chip{border-radius:var(--rp)}
+.v6 .mprev{border-radius:16px}
+.v6 .pcard{margin:0 0 var(--gap);border:0;background:var(--card);border-radius:var(--rc)}
+.v6 .modes{border:0;background:var(--card-2);border-radius:var(--rp);padding:4px}
+.v6 .modes button{border-radius:var(--rp)}
+.v6 .modes button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.v6[data-view=text] .modes{display:none}
+
+/* ---------- canvas ---------- */
+.v6 .canvas{grid-area:canvas!important;grid-row:auto!important;grid-column:auto!important;display:flex!important;flex-direction:column;min-height:0;background:var(--panel);border-radius:var(--rc);overflow:hidden}
+.v6 .cv-top{display:flex;align-items:center;gap:8px;padding:12px 12px 0;flex-wrap:wrap}
+.v6 .cv-top .grow{flex:1}
+.v6 .cv-top .seg6{background:var(--card)}
+.v6 .cv-top .seg6 button{min-height:34px;padding:0 12px}
+.v6 .cv-top .seg6 button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.v6 .cv-top [data-device]{font-size:0;min-width:42px}.v6 .cv-top [data-device] svg{width:18px!important;height:18px!important}
+.v6 .cv-top .seg6 svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;vertical-align:middle}
+.v6 .stpill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:var(--rp);background:var(--card);font:600 12px/1 var(--ui);color:var(--text-2);max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6 .stpill i{width:8px;height:8px;border-radius:50%;background:var(--antique);flex:none}
+.v6 .stpill.ok i{background:var(--accent)}
+.v6 .stage{flex:1;min-height:0;padding:12px!important;background:none}
+.v6 .fwrap{border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.v6 .cbar{display:none!important}
+.v6 .dock,.v6 .pv-bar{display:none}
+
+/* ---------- tablet: no rail, panel + preview ---------- */
+@media (max-width:1100px){
+  html body .app.v6{grid-template-columns:minmax(320px,380px) minmax(0,1fr)!important;grid-template-areas:"panel canvas";gap:10px;padding:10px}
+  .v6 .rail{display:none}
+}
+/* ---------- phone: header, live preview strip, panel, dock ---------- */
+@media (max-width:760px){
+  html body .app.v6{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto var(--ph,0px) auto minmax(0,1fr) calc(70px + env(safe-area-inset-bottom))!important;
+    grid-template-areas:"ph" "canvas" "pvbar" "body" "dock";gap:0;padding:0}
+  .v6 .panel{display:contents}
+  .v6 .ph{grid-area:ph;padding:max(12px,env(safe-area-inset-top)) 14px 8px;background:var(--bg)}
+  .v6 .ph h1{font-size:22px}
+  .v6 #pbody{grid-area:body;padding:10px 14px 24px}
+  .v6 .canvas{border-radius:0 0 22px 22px;background:var(--panel);margin:0 10px}
+  .v6 .cv-top{display:none}
+  .v6 .stage{padding:6px!important}
+  .v6 .fwrap{border-radius:14px}
+  .v6 .pv-bar{grid-area:pvbar;display:flex;justify-content:center;padding:8px 14px 2px;background:var(--bg)}
+  .v6 .pv-bar button{appearance:none;border:0;background:var(--card);color:var(--text-2);border-radius:var(--rp);min-height:34px;padding:0 16px;font:600 12px/1 var(--ui);display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+  .v6 .pv-bar button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+  .v6[data-pv=open] .pv-bar button svg{transform:rotate(180deg)}
+  html body .app.v6[data-pv=full]{grid-template-rows:auto minmax(0,1fr) auto 0 calc(70px + env(safe-area-inset-bottom))!important}
+  .v6[data-pv=full] #pbody{display:none}
+  .v6 .dock{grid-area:dock;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px max(10px,env(safe-area-inset-bottom));background:var(--bg)}
+  .v6 .dock nav{display:flex;gap:4px;padding:5px;border-radius:var(--rp);background:var(--card);box-shadow:var(--shadow)}
+  .v6 .dock nav button{appearance:none;border:0;background:none;color:var(--text-2);border-radius:var(--rp);min-height:46px;min-width:64px;padding:0 14px;font:600 11px/1 var(--ui);display:grid;place-items:center;gap:3px;cursor:pointer}
+  .v6 .dock nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .v6 .dock nav button[aria-pressed=true]{background:var(--hi);color:var(--hi-ink)}
+  .v6 .big{font-size:40px}
+  .v6 .tile{min-height:128px;padding:14px}
+  .v6 .tile .stat{font-size:26px}
+}
 </style>
 </head>
 <body>
-<div class="app" id="app" data-mview="canvas">
-  <header class="tb" role="toolbar" aria-label="Studio toolbar">
+<div class="app v6" id="app" data-view="home" data-pv="closed">
+  <nav class="rail" aria-label="Studio tools"><span class="logo" aria-label="VECTR Studio">V<i>/</i>S</span>
+    <button type="button" data-go="home" aria-current="false"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+    <button type="button" data-go="text" aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Text</span></button>
+    <button type="button" data-go="fonts" aria-current="false"><svg viewBox="0 0 24 24"><path d="M4 19l5-14h1l5 14M6 14h7M16 19l3-8 3 8M17 16.5h4"/></svg><span>Fonts</span></button>
+    <button type="button" data-go="theme" aria-current="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span>Theme</span></button>
+    <button type="button" data-go="motion" aria-current="false"><svg viewBox="0 0 24 24"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/><path d="M3 18c3-3 6-3 9 0" opacity=".5"/></svg><span>Motion</span></button>
+    <button type="button" data-go="intro" aria-current="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9l5 3-5 3z"/></svg><span>Opening</span></button>
+    <button type="button" data-go="spacing" aria-current="false"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="10" rx="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Spacing</span></button>
+    <button type="button" data-go="work" aria-current="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg><span>Portfolio</span></button>
+    <button type="button" data-go="pages" aria-current="false"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="15" rx="2"/><path d="M8 21h10a2 2 0 0 0 2-2V7"/></svg><span>Pages</span></button>
+    <button type="button" data-go="site" aria-current="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Site</span></button>
+    <button type="button" data-go="publish" aria-current="false"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span>Publish</span></button>
+    <span class="grow"></span>
+    <button type="button" id="ui-theme" title="Editor colours: system, dark, light" aria-label="Editor colours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span>Colours</span></button>
+  </nav>
+  <section class="panel" aria-label="Editor">
+    <header class="ph">
+      <button class="rb" id="p-back" type="button" data-go="home" aria-label="Back to home" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="pt"><small id="p-kick">VECTR Studio</small><h1 id="p-title">Home</h1></div>
+      <div class="acts">
+        <button class="rb" id="undo" type="button" title="Undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+        <button class="rb" id="redo" type="button" title="Redo" aria-label="Redo" disabled><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+      </div>
+    </header>
+    <div id="pbody"></div>
+  </section>
+  <main class="canvas" aria-label="Live website preview">
+    <div class="cv-top">
+      <div class="seg6" role="group" aria-label="Device preview">
+        <button type="button" data-device="desktop" aria-pressed="true" title="Desktop"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg> Desktop</button>
+        <button type="button" data-device="tablet" aria-pressed="false" title="Tablet"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/></svg> Tablet</button>
+        <button type="button" data-device="mobile" aria-pressed="false" title="Phone"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/></svg> Phone</button>
+      </div>
+      <div class="seg6" role="group" aria-label="Preview theme">
+        <button type="button" data-ptheme="system" aria-pressed="true">Auto</button><button type="button" data-ptheme="dark" aria-pressed="false">Dark</button><button type="button" data-ptheme="light" aria-pressed="false">Light</button>
+      </div>
+      <span class="grow"></span>
+      <span class="stpill" id="status" aria-live="polite"><i></i><span id="st1">Loading…</span><span id="st2" class="legacy"></span></span>
+      <button class="pill" type="button" data-cmd="preview">Open preview</button>
+      <button class="pill primary" type="button" data-go="publish">Publish</button>
+    </div>
+    <div class="cbar legacy"><span id="devinfo">Desktop · 1440 px</span><span class="bp" id="bpinfo" aria-hidden="true"><i data-bp="mobile">≤599</i><i data-bp="tablet">600–1023</i><i data-bp="desktop">≥1024</i></span><span class="hide-sm" id="zoominfo">Fit</span></div>
+    <div class="stage" id="stage"><div class="fwrap" id="fwrap"><iframe id="frame" title="VECTR website preview" src="about:blank"></iframe><div class="loading" id="floading">CONNECTING TO THE PREVIEW</div></div></div>
+  </main>
+  <div class="pv-bar"><button type="button" id="pv-toggle">Show live preview <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  <div class="dock"><nav aria-label="Studio">
+    <button type="button" data-go="home" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button type="button" id="dock-pv" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview</button>
+    <button type="button" data-go="work" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>Work</button>
+    <button type="button" data-go="publish" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Publish</button>
+  </nav></div>
+  <div class="legacy" aria-hidden="true"><header class="tb" role="toolbar" aria-label="Studio toolbar">
     <span class="mark" aria-label="VECTR Studio"><b>VECTR</b><span>STUDIO</span></span>
     <div class="menu"><button class="ib" id="file-btn" aria-haspopup="menu" aria-expanded="false" title="File">File</button>
       <div class="dd" id="file-dd" role="menu">
@@ -310,32 +601,30 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
         <button data-cmd="about" role="menuitem">About saving, publishing &amp; security</button>
       </div></div>
     <span class="sep hide-sm"></span>
-    <button class="ib" id="undo" title="Undo (Ctrl Z)" aria-label="Undo" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
-    <button class="ib" id="redo" title="Redo (Ctrl Shift Z)" aria-label="Redo" disabled><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button class="ib" data-old="undo" title="Undo (Ctrl Z)" aria-label="Undo" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="ib" data-old="redo" title="Redo (Ctrl Shift Z)" aria-label="Redo" disabled><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
     <span class="sep hide-sm"></span>
     <div class="grp hide-sm" role="group" aria-label="Canvas tool">
-      <button class="ib" data-tool="select" aria-pressed="true" title="Select and edit (click to select, double-click text to edit)"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg><span class="hide-md">Select</span></button>
-      <button class="ib" data-tool="interact" aria-pressed="false" title="Interact with the site (links, filters, menus)"><svg class="i" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v2M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2V9"/></svg><span class="hide-md">Interact</span></button>
+      <button class="ib" data-oldtool="select" aria-pressed="true" title="Select and edit (click to select, double-click text to edit)"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z"/></svg><span class="hide-md">Select</span></button>
+      <button class="ib" data-oldtool="interact" aria-pressed="false" title="Interact with the site (links, filters, menus)"><svg class="i" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v2M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2V9"/></svg><span class="hide-md">Interact</span></button>
     </div>
     <div class="grp" role="group" aria-label="Device preview">
-      <button class="ib" data-device="desktop" aria-pressed="true" title="Desktop 1440"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/></svg><span class="sr">Desktop</span></button>
-      <button class="ib" data-device="tablet" aria-pressed="false" title="Tablet 834"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M11 18h2"/></svg><span class="sr">Tablet</span></button>
-      <button class="ib" data-device="mobile" aria-pressed="false" title="Mobile 390"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18"/><path d="M11 18h2"/></svg><span class="sr">Mobile</span></button>
+      <button class="ib" data-olddevice="desktop" aria-pressed="true" title="Desktop 1440"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/></svg><span class="sr">Desktop</span></button>
+      <button class="ib" data-olddevice="tablet" aria-pressed="false" title="Tablet 834"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M11 18h2"/></svg><span class="sr">Tablet</span></button>
+      <button class="ib" data-olddevice="mobile" aria-pressed="false" title="Mobile 390"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18"/><path d="M11 18h2"/></svg><span class="sr">Mobile</span></button>
     </div>
     <div class="grp hide-sm" role="group" aria-label="Preview theme">
-      <button class="ib" data-ptheme="system" aria-pressed="true" title="Preview: follow this device">SYS</button>
-      <button class="ib" data-ptheme="dark" aria-pressed="false" title="Preview dark theme">DARK</button>
-      <button class="ib" data-ptheme="light" aria-pressed="false" title="Preview light theme">LIGHT</button>
+      <button class="ib" data-oldptheme="system" aria-pressed="true" title="Preview: follow this device">SYS</button>
+      <button class="ib" data-oldptheme="dark" aria-pressed="false" title="Preview dark theme">DARK</button>
+      <button class="ib" data-oldptheme="light" aria-pressed="false" title="Preview light theme">LIGHT</button>
     </div>
     <span class="spacer"></span>
-    <div class="status" id="status" aria-live="polite"><span class="s1" id="st1">Loading…</span><span class="s2" id="st2"></span></div>
-    <button class="btn hide-sm" data-cmd="save" title="Save draft (Ctrl S)">Save</button>
-    <button class="btn hide-md" data-cmd="preview" title="Open the draft in a new tab">Preview</button>
-    <button class="btn primary" data-cmd="publish">Publish</button>
-    <button class="ib hide-sm" id="ui-theme" title="Studio interface theme" aria-label="Studio interface theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
-  </header>
-
-  <aside class="left" aria-label="Site structure">
+    <div class="status" data-old="status" aria-live="polite"><span class="s1" data-old="st1">Loading…</span><span class="s2" data-old="st2"></span></div>
+    <button class="btn hide-sm" data-oldcmd="save">Save</button>
+    <button class="btn hide-md" data-oldcmd="preview" title="Open the draft in a new tab">Preview</button>
+    <button class="btn primary" data-oldcmd="publish">Publish</button>
+    <button class="ib hide-sm" data-old="ui-theme" title="Studio interface theme" aria-label="Studio interface theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+  </header><aside class="left" aria-label="Site structure">
     <div class="tabs" role="tablist" id="ltabs">
       <button role="tab" data-ltab="structure" aria-selected="true">Structure</button>
       <button role="tab" data-ltab="projects" aria-selected="false">Projects</button>
@@ -343,14 +632,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
       <button role="tab" data-ltab="site" aria-selected="false">Site</button>
     </div>
     <div class="pbody" id="lbody"></div>
-  </aside>
-
-  <main class="canvas" aria-label="Live website preview">
-    <div class="cbar"><span id="devinfo">Desktop · 1440 px</span><span class="bp" id="bpinfo" aria-hidden="true"><i data-bp="mobile">≤599</i><i data-bp="tablet">600–1023</i><i data-bp="desktop">≥1024</i></span><span class="hide-sm" id="zoominfo">Fit</span></div>
-    <div class="stage" id="stage"><div class="fwrap" id="fwrap"><iframe id="frame" title="VECTR website preview" src="about:blank"></iframe><div class="loading" id="floading">CONNECTING TO RENDERER</div></div></div>
-  </main>
-
-  <aside class="right" aria-label="Inspector">
+  </aside><aside class="right" aria-label="Inspector">
     <div class="tabs" role="tablist" id="rtabs">
       <button role="tab" data-rtab="inspect" aria-selected="true">Inspect</button>
       <button role="tab" data-rtab="theme" aria-selected="false">Theme</button>
@@ -359,9 +641,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
       <button role="tab" data-rtab="publish" aria-selected="false">Publish</button>
     </div>
     <div class="pbody" id="rbody"></div>
-  </aside>
-
-  <div class="sheetbar" id="sheetbar" aria-label="Editing sheet"><div class="crumbs" id="sheetcrumb"></div>
+  </aside><div class="sheetbar" id="sheetbar" aria-label="Editing sheet"><div class="crumbs" id="sheetcrumb"></div>
     <button class="ib" id="sh-prev" type="button" aria-label="Previous section" title="Previous section"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     <button class="ib" id="sh-next" type="button" aria-label="Next section" title="Next section"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
     <button class="ib" id="sh-max" type="button" aria-pressed="false" aria-label="Full-screen preview" title="Full-screen preview"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
@@ -371,7 +651,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
     <button data-mnav="layout" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16"/><rect x="13" y="4" width="8" height="7"/><rect x="13" y="13" width="8" height="7"/></svg>Layout</button>
     <button data-mnav="design" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Design</button>
     <button data-mnav="publish" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Publish</button>
-  </nav>
+  </nav></div>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <input type="file" id="file-media" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/svg+xml,video/mp4,video/webm,video/quicktime" multiple hidden>
@@ -1308,6 +1588,241 @@ function rightPublish(box){
 }
 function setSimple(v){S.simple=!!v;try{localStorage.setItem('vectr.studio.simple',v?'1':'0')}catch(e){}app.classList.toggle('simple',S.simple);if(S.simple&&S.imode==='style')S.imode='content';renderLeft();renderRight()}
 
+
+/* =====================================================================
+   v6 — card-based Studio: Home → tools (Text, Fonts, Theme, Animation,
+   Opening, Spacing & size, Portfolio, Pages, Site, Publish)
+   ===================================================================== */
+const num=(v,d)=>{const n=parseFloat(v);return isFinite(n)?n:d};
+const SV=(p)=>{const t=document.createElement('template');t.innerHTML=p.trim();return t.content.firstChild};
+const I6={
+  home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>',
+  text:'<svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>',
+  fonts:'<svg viewBox="0 0 24 24"><path d="M4 19l5-14h1l5 14M6 14h7M16 19l3-8 3 8M17 16.5h4"/></svg>',
+  theme:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
+  motion:'<svg viewBox="0 0 24 24"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/><path d="M3 18c3-3 6-3 9 0" opacity=".5"/></svg>',
+  intro:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9l5 3-5 3z"/></svg>',
+  spacing:'<svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="10" rx="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+  work:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>',
+  pages:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="15" rx="2"/><path d="M8 21h10a2 2 0 0 0 2-2V7"/></svg>',
+  site:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+  publish:'<svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
+  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  go:'<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+  chev:'<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+  up:'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+  info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+  ok:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
+  warn:'<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></svg>',
+  eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
+const VIEWS={home:['Home','VECTR Studio'],text:['Text & words','Edit any headline or paragraph'],fonts:['Fonts','Typefaces and sizes'],theme:['Theme','Colours and look'],
+  motion:['Animation','Motion across the site'],intro:['Opening animation','What visitors see first'],spacing:['Spacing & size','Width, height and gaps'],work:['Portfolio','Your creative work'],
+  pages:['Pages & sections','Add, order, show or hide'],site:['Site details','Name, contact, links, SEO'],publish:['Save & publish','Make it live']};
+S.view='home';
+/* ---------- tiny UI builders ---------- */
+const card=(cls,...kids)=>h('div',{class:'card '+(cls||'')},...kids);
+function slider6(label,get,set,o){const v=get()??o.def??o.min;const out=h('output',null,fmtU(v,o));const r=h('input',{type:'range',min:o.min,max:o.max,step:o.step||1,value:v,'aria-label':label});
+  const paint=()=>r.style.setProperty('--p',((r.value-o.min)/(o.max-o.min)*100)+'%');paint();
+  r.oninput=()=>{out.textContent=fmtU(Number(r.value),o);paint();set(Number(r.value))};
+  return h('div',{class:'sl'},h('div',{class:'top'},h('b',null,label),out),r,o.hint?h('span',{class:'hint'},o.hint):null)}
+function fmtU(v,o){return (o.fmt?o.fmt(v):(Math.round(v*100)/100)+(o.unit||''))}
+function tg6(label,get,set,sub){const i=h('input',{type:'checkbox',role:'switch',checked:!!get(),onchange:e=>set(e.target.checked)});return h('label',{class:'tg'},h('span',null,label,sub?h('small',null,sub):null),i)}
+function seg6(label,opts,get,set){const cur=String(get());const box=h('div',{class:'seg6',role:'group','aria-label':label},opts.map(([v,t])=>h('button',{type:'button','aria-pressed':String(cur===String(v)),onclick:e=>{$$('button',box).forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)));set(v)}},t)));
+  return h('div',{class:'stack',style:'gap:8px'},h('span',{class:'label'},label),box)}
+function devPills(cb){const box=h('div',{class:'seg6',role:'group','aria-label':'Device'},Object.entries(DEVICES).map(([k,d])=>h('button',{type:'button','aria-pressed':String(S.device===k),onclick:()=>{setDevice(k);cb&&cb()}},d.label==='Mobile'?'Phone':d.label)));return box}
+const xg6=k=>(S.config.experience||{})[k],xs6=(k,v,key)=>commit(c=>{c.experience=c.experience||{};c.experience[k]=v},key===undefined?'x6:'+k:key);
+const mg6=k=>(S.config.motion||{})[k],ms6=(k,v)=>commit(c=>{c.motion=c.motion||{};c.motion[k]=v},'m6:'+k);
+const lg6=k=>(S.config.layout||{})[k],ls6=(k,v)=>commit(c=>{c.layout[k]=v},'l6:'+k);
+function go(v,o={}){if(!VIEWS[v])v='home';if(!o.keepSel&&(v!==S.view||v==='home')&&['text','work','spacing','pages','home'].includes(v)){S.sel={kind:'none'};S.spacingSec=false}S.view=v;app.dataset.view=v;
+  $$('.rail [data-go]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===v)));
+  $$('.dock [data-go]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===v)));
+  if(innerWidth<=760){if(v==='home')setPV('closed');else if(app.dataset.pv==='full'||(app.dataset.pv==='closed'&&o.pv!==false))setPV('open')}
+  renderPanel();if(!o.keepScroll)$('#pbody').scrollTop=0}
+function setPV(m){app.dataset.pv=m;app.style.setProperty('--ph',m==='open'?'34dvh':'0px');const t=$('#pv-toggle');if(t)t.firstChild.textContent=m==='open'?'Hide preview ':'Show live preview ';$('#dock-pv')?.setAttribute('aria-pressed',String(m==='full'));requestAnimationFrame(layoutFrame)}
+
+/* ---------- panel router ---------- */
+function renderPanel(){const box=$('#pbody');if(!box||!S.config)return;const st=box.scrollTop;box.innerHTML='';const [t,k]=VIEWS[S.view];
+  $('#p-title').textContent=t;$('#p-kick').textContent=k;$('#p-back').hidden=S.view==='home';
+  ({home:vHome,text:vText,fonts:vFonts,theme:vTheme,motion:vMotion,intro:vIntro,spacing:vSpacing,work:vWork,pages:vPages,site:vSite,publish:vPublish})[S.view](box);box.scrollTop=st;updSheet&&updSheet()}
+
+/* ---------- HOME ---------- */
+function vHome(box){const c=S.config,p=S.published,live=p&&p.hash===hash(c),pr=(c.projects||[]),pub=pr.filter(x=>x.status==='published').length,secs=c.sections.filter(s=>s.type!=='decree').length;
+  const sp=()=>SV('<svg class="spark" viewBox="0 0 150 80"><path d="M0 70 C20 70 22 20 40 22 S60 60 78 50 S100 10 120 18 S140 40 150 36"/></svg>');
+  box.append(card('status6',h('div',null,h('span',{class:'label'},h('span',{class:'dot'+(live?' ok':'')}),live?'Live site is up to date':'Changes waiting to publish'),
+      h('h2',{style:'margin-top:8px'},live?'All published':'Ready when you are'),h('p',null,S.savedAt?'Saved on this device at '+fmtTime(S.savedAt):'Edits save automatically.')),
+    h('button',{class:'pill primary',onclick:()=>go('publish')},SV(I6.publish),'Publish')));
+  const tile=(v,title,stat,sub,cls,extra)=>{const b=h('button',{type:'button',class:'tile '+(cls||''),onclick:()=>go(v)},h('div',{class:'ti'},h('span',{class:'ico'},SV(I6[v])),h('span',{class:'go'},SV(I6.go))),h('div',null,stat?h('div',{class:'stat'},...stat):null,h('b',null,title),sub?h('div',{class:'sub'},sub):null));if(extra)b.append(extra);return b};
+  const T=num(xg6('introDuration'),4800)/1000;
+  box.append(h('div',{class:'bento'},
+    tile('work','Portfolio',[String(pr.length),h('small',null,pub+' live')],'Upload your creative work','hi wide'),
+    tile('text','Text & words',[String(secs),h('small',null,'blocks')],'Tap any text to change it'),
+    tile('intro','Opening animation',[T.toFixed(1),h('small',null,'sec')],(xg6('gateIn')||'ignite')+' in · '+(xg6('gateOut')||'split')+' out','dark'),
+    tile('fonts','Fonts',[String(Object.keys(c.typography.roles).length),h('small',null,'styles')],'Typefaces and sizes'),
+    tile('theme','Theme & colours',null,'Default: '+({system:'follows device',dark:'dark',light:'light'}[c.theme.default]||'follows device')),
+    tile('motion','Animation',[(num(mg6('speed'),1)).toFixed(1)+'×'],xg6('field')===false?'Particles off':'Particles on',null,sp()),
+    tile('spacing','Spacing & size',[String(num(c.layout.maxWidth,1440)),h('small',null,'px wide')],'Margins, gaps, heights'),
+    tile('pages','Pages & sections',[String((c.pages||[]).length),h('small',null,'pages')],'Add, order, hide'),
+    tile('site','Site details',null,'Name, email, social, SEO'),
+    tile('publish','Save & publish',null,GH.on?'GitHub connected':'Connect GitHub once','wide')));
+  box.append(card('flat',h('h3',null,'Quick actions'),h('div',{class:'row2',style:'margin-top:12px'},h('button',{class:'pill',onclick:openPreview},SV(I6.eye),'Open preview'),h('button',{class:'pill',onclick:()=>{post({type:'gate'});if(innerWidth<=760)setPV('full')}},SV(I6.intro),'Play opening'))));
+}
+
+/* ---------- TEXT ---------- */
+function pagePills(cb){return h('div',{class:'pills',role:'group','aria-label':'Page'},(S.config.pages||[]).map(pg=>h('button',{type:'button','aria-pressed':String(S.page===pg.id),onclick:()=>{select({kind:'page',id:pg.id},{reveal:false,v6:true});S.sel={kind:'none'};cb()}},pg.label)))}
+function secSummary(s){const c=s.content||{};const t=c.title||c.statement||c.text||c.lead||(Array.isArray(c.items)&&c.items[0]&&(c.items[0].title||c.items[0].text))||'';return String(t).replace(/\s+/g,' ').slice(0,70)}
+function sectionList(box,onpick,{showHidden=true}={}){const secs=pageSecs(S.config,S.page);const lc=h('div',{class:'lc'});
+  secs.forEach((s,i)=>lc.append(h('button',{type:'button',class:'it'+(s.visible===false?' off':''),onclick:()=>onpick(s)},h('span',{class:'n'},String(i+1).padStart(2,'0')),h('span',{class:'tx'},h('b',null,s.label||TYPES[s.type]?.label||s.id),h('span',null,(s.visible===false?'Hidden · ':'')+(secSummary(s)||TYPES[s.type]?.label||''))),SV(I6.chev))));
+  if(!secs.length)lc.append(card('flat',h('p',null,'This page has no sections yet. Add one in Pages & sections.')));box.append(lc)}
+function vText(box){const s=S.sel.kind==='section'?secById(S.config,S.sel.id):null;
+  if(!s){box.append(card('flat',h('p',{style:'margin:0'},'Pick a block below, or tap any text in the preview. Changes appear in the preview as you type.')));box.append(pagePills(()=>renderPanel()));sectionList(box,x=>{select({kind:'section',id:x.id,el:'section'},{v6:true});renderPanel()});return}
+  box.append(h('button',{class:'back',onclick:()=>{S.sel={kind:'none'};renderPanel()}},SV(I6.back),'All blocks on '+(pageById(S.config,S.page)?.label||'page')));
+  S.imode='content';inspectSection(box,s);
+}
+
+/* ---------- FONTS ---------- */
+function vFonts(box){const c=S.config;const roles=c.typography.roles;
+  box.append(card('flat',h('p',{style:'margin:0'},'Each text style is used across the whole site. Sizes can differ on desktop, tablet and phone.')));
+  box.append(card('',h('div',{class:'stack'},h('span',{class:'label'},'Editing sizes for'),devPills(()=>renderPanel()))));
+  const fams=Object.entries(c.typography.families).map(([k,f])=>[k,f.label||k]);const nice={'display-xl':'Giant wordmark','display-l':'Page headlines','display-m':'Section headlines','display-s':'Small headlines',lead:'Intro paragraphs',body:'Body text',label:'Labels & buttons',meta:'Small technical text',editorial:'Editorial lines',longform:'Long-form serif',display:'Big display',quote:'Quotes'};
+  Object.entries(roles).forEach(([r,o])=>{const g=k=>S.config.typography.roles[r][k],s=(k,v)=>commit(cc=>{cc.typography.roles[r][k]=v},'f6:'+r+k);const fam=c.typography.families[g('family')]||{};
+    box.append(sect((nice[r]||r)+' · '+(fam.label||g('family')),false,
+      h('div',{style:`font-family:${fam.stack||'inherit'};font-weight:${g('weight')};text-transform:${g('transform')||'none'};font-size:${Math.min(40,Math.max(14,num(g('size')?.desktop,16)*.5))}px;line-height:1.1;padding:10px 0 4px`},'Aa — VECTR® 0123'),
+      F.select('Typeface',fams,()=>g('family'),v=>{s('family',v);renderPanel()}),
+      slider6('Size on '+(S.device==='mobile'?'phone':S.device),()=>g('size')?.[S.device],v=>commit(cc=>{cc.typography.roles[r].size[S.device]=v},'f6:'+r+'sz'+S.device),{min:8,max:r==='display'?480:200,unit:' px'}),
+      seg6('Weight',[[400,'Regular'],[500,'Medium'],[700,'Bold'],[800,'Heavy']],()=>g('weight'),v=>s('weight',Number(v))),
+      seg6('Letters',[['none','As typed'],['uppercase','CAPITALS']],()=>g('transform')||'none',v=>s('transform',v)),
+      slider6('Line height',()=>g('lineHeight'),v=>s('lineHeight',v),{min:.7,max:2.2,step:.02}),
+      slider6('Letter spacing',()=>g('letterSpacing'),v=>s('letterSpacing',v),{min:-.1,max:.4,step:.005,fmt:v=>v.toFixed(3)+' em'})))});
+  box.append(card('',h('h3',null,'Font files'),h('p',null,'Upload WOFF2 (best), WOFF, TTF or OTF. Only upload fonts your licence allows on a website.'),h('div',{style:'margin-top:12px'},h('button',{class:'pill wide',onclick:uploadFont},'Upload a font')),
+    h('div',{class:'need warn',style:'margin-top:12px'},SV(I6.warn),h('span',null,h('b',null,'Licence: '),'PP Neue Machina, PP Valve and PP Editorial Old came with a personal-use licence. Buy commercial web licences from Pangram Pangram before launch.'))));
+}
+
+/* ---------- THEME ---------- */
+const ACCENTS=[['Emerald','#6bd6a4','#0e6644'],['Lit emerald','#4cc38a','#14563e'],['Deep emerald','#2f9e70','#0f3a2b'],['Antique metal','#c9b083','#6a5430'],['Silver','#c9d0cc','#3e4844']];
+function vTheme(box){const c=S.config;
+  box.append(card('',h('div',{class:'stack'},seg6('Visitors see',[['system','Their device'],['dark','Dark'],['light','Light']],()=>c.theme.default||'system',v=>commit(cc=>{cc.theme.default=v},null)),
+    seg6('Preview here in',[['system','Device'],['dark','Dark'],['light','Light']],()=>S.ptheme,v=>setPTheme(v)))));
+  const cur=c.theme.dark.accent;
+  box.append(card('',h('h3',null,'Accent colour'),h('p',null,'From the VECTR palette. Used for links, highlights and buttons.'),h('div',{class:'swatches',style:'margin-top:14px'},ACCENTS.map(([n,d,l])=>h('button',{type:'button',title:n,'aria-label':n,'aria-pressed':String(cur===d),style:`background:${d}`,onclick:()=>{commit(cc=>{cc.theme.dark.accent=d;cc.theme.light.accent=l;cc.theme.dark.focus=d;cc.theme.light.focus=l},null);renderPanel()}})))));
+  box.append(card('',h('div',{class:'stack'},
+    slider6('Plate corner cut',()=>num(lg6('cut'),20),v=>ls6('cut',v),{min:0,max:48,unit:' px',hint:'The angled corners on panels and buttons. 0 makes them square.'}),
+    tg6('Film grain texture',()=>lg6('grain')!==false,v=>ls6('grain',v)),
+    tg6('Moving light on panels',()=>xg6('pools')!==false,v=>xs6('pools',v),'Soft emerald light drifting across metal plates'))));
+  box.append(sect('All colours (advanced)',false,h('div',{class:'theme6'})));const host=$('.theme6',box);rightTheme(host);
+}
+
+/* ---------- ANIMATION ---------- */
+function vMotion(box){
+  box.append(card('',h('div',{class:'stack'},
+    slider6('Animation speed',()=>num(mg6('speed'),1),v=>ms6('speed',v),{min:.5,max:2,step:.1,fmt:v=>v.toFixed(1)+'×',hint:'Scroll reveals, text, lines, particles and the emerald core.'}),
+    seg6('Frame rate',[[0,'Auto'],[60,'60 fps'],[30,'30 fps'],[24,'24 fps']],()=>num(xg6('fps'),0),v=>xs6('fps',Number(v))),
+    h('span',{class:'hint muted',style:'font-size:11px'},'Auto uses 60 fps and drops to 30 on slow phones. Lower frame rates save battery.'),
+    seg6('Quality',[['auto','Auto'],['full','Full'],['lite','Lite']],()=>xg6('quality')||'auto',v=>xs6('quality',v)))));
+  box.append(card('',
+    tg6('Scroll reveals',()=>mg6('reveals')!==false,v=>ms6('reveals',v),'Blocks rise into place as you scroll'),
+    tg6('Emerald core',()=>xg6('orb')!==false,v=>xs6('orb',v),'The glowing ribbon sphere in hero and panels'),
+    tg6('Particle field',()=>xg6('field')!==false,v=>xs6('field',v),'Living dots behind every page'),
+    tg6('3D headline depth',()=>xg6('depthScroll')!==false,v=>xs6('depthScroll',v)),
+    tg6('Decoding text',()=>xg6('scramble')!==false,v=>xs6('scramble',v),'Labels type themselves in'),
+    tg6('Cursor ring',()=>xg6('cursor')!==false,v=>xs6('cursor',v),'Mouse only'),
+    tg6('Chapter markers',()=>xg6('streamMarkers')!==false,v=>xs6('streamMarkers',v),'“End of chapter → Next” at page ends'),
+    tg6('Floating fragments',()=>(xg6('fragments')||[]).length>0&&xg6('frags')!==false,v=>xs6('frags',v)),
+    tg6('Corner HUD',()=>xg6('hud')!==false,v=>xs6('hud',v),'Section name, clock, motion and sound switches'),
+    tg6('Optional ambient sound',()=>xg6('sound')!==false,v=>xs6('sound',v),'Never plays unless the visitor chooses it')));
+  if(xg6('field')!==false)box.append(card('',slider6('Particle amount',()=>num(xg6('density'),1200),v=>xs6('density',v),{min:300,max:2400,step:100,hint:'Phones use about half automatically.'})));
+  box.append(card('flat',h('p',{style:'margin:0'},'Visitors who switch on “reduce motion” on their device always get a still version.')));
+}
+
+/* ---------- OPENING ---------- */
+function vIntro(box){const ic=S.config.intro=S.config.intro||{};
+  box.append(card('hi',h('div',{class:'status6'},h('div',null,h('span',{class:'label muted'},'Opening animation'),h('div',{class:'big',style:'margin-top:6px'},(num(xg6('introDuration'),4800)/1000).toFixed(1),h('sup',null,'s'))),
+    h('button',{class:'pill dark',onclick:()=>{post({type:'gate'});if(innerWidth<=760)setPV('full')}},SV(I6.intro),'Play'))));
+  box.append(card('',tg6('Show the opening animation',()=>xg6('bootGate')!==false,v=>{xs6('bootGate',v);renderPanel()}),tg6('Only once per visit',()=>ic.oncePerSession!==false,v=>commit(c=>{c.intro=c.intro||{};c.intro.oncePerSession=v},null),'Off = plays on every page load')));
+  if(xg6('bootGate')===false)return;
+  box.append(card('',h('div',{class:'stack'},
+    slider6('Length before Enter appears',()=>num(xg6('introDuration'),4800)/1000,v=>xs6('introDuration',Math.round(v*1000)),{min:3,max:10,step:.5,fmt:v=>v.toFixed(1)+' s',hint:'At least 3 s so visitors can read it. Skip is always available.'}),
+    seg6('In — how it starts',[['ignite','Ignite'],['fade','Fade'],['rise','Rise']],()=>xg6('gateIn')||'ignite',v=>xs6('gateIn',v)),
+    seg6('Out — how it leaves',[['split','Split'],['fade','Fade'],['wipe','Wipe'],['zoom','Zoom']],()=>xg6('gateOut')||'split',v=>xs6('gateOut',v)),
+    slider6('Exit speed',()=>num(xg6('gateOutMs'),1100)/1000,v=>xs6('gateOutMs',Math.round(v*1000)),{min:.3,max:3,step:.1,fmt:v=>v.toFixed(1)+' s'}),
+    seg6('Frame rate',[[0,'Auto'],[60,'60'],[30,'30'],[24,'24']],()=>num(xg6('fps'),0),v=>xs6('fps',Number(v))),
+    slider6('Continue by itself after',()=>num(xg6('autoContinue'),12),v=>xs6('autoContinue',v),{min:0,max:30,step:1,fmt:v=>v?v+' s':'Never',hint:'Time after Enter appears. 0 waits for the visitor.'}))));
+  box.append(card('',tg6('Enter-with-sound button',()=>xg6('sound')!==false,v=>xs6('sound',v))));
+  const lines=()=>xg6('bootLines')||[];
+  box.append(sect('Start-up lines',false,h('p',{class:'hint',style:'margin:0 0 8px;font-size:12px;color:var(--text-3)'},'Shown one by one. Start a line with [ OK ] to get a green tick.'),
+    ...lines().map((l,i)=>h('div',{style:'display:flex;gap:6px;align-items:end'},h('div',{style:'flex:1'},F.text('Line '+(i+1),()=>lines()[i],v=>commit(c=>{c.experience.bootLines[i]=v},'bl'+i))),ib('trash','Remove line',()=>{commit(c=>{c.experience.bootLines.splice(i,1)},null);renderPanel()}))),
+    h('button',{class:'pill wide',onclick:()=>{commit(c=>{(c.experience.bootLines=c.experience.bootLines||[]).push('[ OK ] NEW LINE')},null);renderPanel()}},'Add line')));
+  const L=()=>(S.config.intro.lines||[]);
+  box.append(sect('Words after Enter',true,F.text('First line',()=>L()[0],v=>commit(c=>{c.intro.lines=c.intro.lines||[];c.intro.lines[0]=v},'il0')),F.text('Second line',()=>L()[1],v=>commit(c=>{c.intro.lines=c.intro.lines||[];c.intro.lines[1]=v},'il1'))));
+}
+
+/* ---------- SPACING & SIZE ---------- */
+function vSpacing(box){const L=S.config.layout;const s=S.sel.kind==='section'?secById(S.config,S.sel.id):null;
+  if(s&&S.spacingSec){box.append(h('button',{class:'back',onclick:()=>{S.spacingSec=false;renderPanel()}},SV(I6.back),'Whole site'));box.append(layoutEditor(s));return}
+  box.append(card('',h('div',{class:'stack'},h('span',{class:'label'},'Whole site · editing'),devPills(()=>renderPanel()),
+    slider6('Content width',()=>num(L.maxWidth,1440),v=>ls6('maxWidth',v),{min:900,max:2200,step:20,unit:' px',hint:'Widest the content gets on big screens.'}),
+    slider6('Page margins',()=>num(L.gutter?.[S.device],64),v=>commit(c=>{c.layout.gutter[S.device]=v},'g6'+S.device),{min:0,max:160,unit:' px'}),
+    slider6('Space between sections',()=>num(L.sectionSpacing?.[S.device],144),v=>commit(c=>{c.layout.sectionSpacing[S.device]=v},'ss6'+S.device),{min:0,max:320,step:4,unit:' px'}))));
+  box.append(card('flat',h('h3',null,'One block only'),h('p',null,'Pick a block to change its width, height, columns, alignment or spacing for desktop, tablet or phone.')));
+  box.append(pagePills(()=>renderPanel()));sectionList(box,x=>{select({kind:'section',id:x.id,el:'section'},{v6:true});S.spacingSec=true;renderPanel()});
+}
+
+/* ---------- PORTFOLIO ---------- */
+const NEED={
+  cover:{label:'Project cover',w:2400,h:1500,min:1600,ratio:1.6,note:'16:10 landscape. Used on project cards and the top of the project page.'},
+  gallery:{label:'Gallery image',w:2400,h:0,min:1600,note:'Full width: 2400 px wide, any height. Half width: 1600 px wide is enough.'},
+  portrait:{label:'Portrait',w:1600,h:2000,min:1000,ratio:.8,note:'4:5 upright.'},
+  og:{label:'Social share image',w:1200,h:630,min:1200,ratio:1.905,note:'Shown when your link is shared.'},
+  any:{label:'Image',w:2400,h:0,min:1200,note:'Wide images look sharpest at 2400 px.'}};
+const VIDEO_NEED='Video: MP4 (H.264), 1920 × 1080, up to 45 MB to publish on GitHub.';
+function needFor(label){label=String(label||'').toLowerCase();if(/cover/.test(label))return NEED.cover;if(/portrait/.test(label))return NEED.portrait;if(/share|og|social/.test(label))return NEED.og;if(/gallery|^media$/.test(label))return NEED.gallery;return NEED.any}
+function mediaCheck(m,need){if(!m)return null;if(m.type==='video'){const big=m.bytes>45*1048576,small=(m.width||0)<1280;return big?['warn',`${fmtBytes(m.bytes)}: too big to publish through GitHub (45 MB max). Compress it.`]:small?['warn',`${m.width}×${m.height}: below 1280 px wide, may look soft.`]:['ok',`${m.width||'?'}×${m.height||'?'} · ${fmtBytes(m.bytes)}: good.`]}
+  if(m.src&&/\.svg$/i.test(m.src))return ['ok','SVG: sharp at any size.'];const w=m.width||0,hh=m.height||0;if(!w)return null;
+  if(w<need.min)return ['warn',`${w}×${hh} px: smaller than the ${need.min} px minimum. It may look soft. Recommended: ${need.w}${need.h?' × '+need.h:''} px.`];
+  if(need.ratio&&hh){const r=w/hh;if(Math.abs(r-need.ratio)/need.ratio>.1)return ['warn',`${w}×${hh} px: sharp enough, but a different shape from ${need.h?need.w+'×'+need.h:'recommended'}. Edges will be cropped. Tap the image to choose what stays in view.`]}
+  return ['ok',`${w}×${hh} px: perfect.`]}
+{const _media=F.media;F.media=(label,get,set,o={})=>{const el=_media(label,get,set,o);if(!app.classList.contains('v6'))return el;const need=o.need||needFor(label);const ref=get();const id=typeof ref==='string'?ref:ref?.media;const m=id?mediaById(S.config,id):null;const chk=mediaCheck(m,need);
+  el.insertBefore(h('div',{class:'need'},SV(I6.info),h('span',null,h('b',null,'Needed: '),need.w+(need.h?' × '+need.h:' px wide')+(need.h?' px':'')+' · JPG, PNG or WebP. '+need.note+' '+VIDEO_NEED)),el.children[1]||null);
+  if(chk)el.append(h('div',{class:'need '+chk[0]},SV(chk[0]==='ok'?I6.ok:I6.warn),h('span',null,chk[1])));return el}}
+function sizeGuide(){return h('div',{class:'sizes'},[NEED.cover,NEED.gallery,NEED.portrait,NEED.og].map(n=>h('div',null,h('b',null,n.label),h('code',null,n.w+(n.h?' × '+n.h:' wide')),h('span',null,n.note+' Minimum '+n.min+' px wide.'))),
+  h('div',null,h('b',null,'Video'),h('code',null,'1920 × 1080'),h('span',null,'MP4 (H.264), short loops, up to 45 MB. A still frame is made automatically.')),
+  h('div',null,h('b',null,'Formats'),h('code',null,'JPG · PNG · WebP'),h('span',null,'Studio converts images to WebP at 2400 and 960 px for fast loading, so large originals are fine (under 30 MB).')))}
+async function newProjectFromFiles(files){if(!files||!files.length)return;const imgs=[...files].filter(f=>/^(image|video)\//.test(f.type));if(!imgs.length){toast('Choose images or videos.','warn');return}
+  toast('Preparing '+imgs.length+' file'+(imgs.length>1?'s':'')+'…');imgs._silent=true;const ids=await importFiles(imgs);if(!ids.length)return;
+  const title=(imgs[0].name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\b\w/g,x=>x.toUpperCase())).slice(0,60)||'New project';const pid=rid('p');
+  commit(c=>{c.projects=c.projects||[];c.projects.unshift({id:pid,title,slug:uniqueSlug(c,slugify(title),pid),status:'draft',featured:false,client:'',year:'',categories:[],summary:'',description:'',role:'',deliverables:[],link:'',
+    cover:{media:ids[0],alt:'',focal:{x:50,y:50}},gallery:ids.slice(1).map(m=>({id:rid('g'),media:m,alt:'',caption:'',span:12,focal:{x:50,y:50}})),credits:[]})},null);
+  select({kind:'project',id:pid},{v6:true});go('work',{keepSel:true});toast('Project created as a draft. Add a title and details, then set it to Published.')}
+function vWork(box){const c=S.config;const p=S.sel.kind==='project'?projById(c,S.sel.id):null;
+  if(p){box.append(h('button',{class:'back',onclick:()=>{S.sel={kind:'none'};renderPanel()}},SV(I6.back),'All projects'));inspectProject(box,p);return}
+  const inp=h('input',{type:'file',multiple:true,accept:'image/jpeg,image/png,image/webp,image/avif,image/gif,video/mp4,video/webm',hidden:true,onchange:e=>newProjectFromFiles(e.target.files)});
+  const drop=h('div',{class:'drop',role:'button',tabindex:'0',onclick:()=>inp.click(),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}}},SV(I6.up),h('b',null,'Upload new work'),h('span',{class:'muted',style:'font-size:12px'},'Choose images or a video. The first becomes the cover, the rest the gallery.'),inp);
+  ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));drop.addEventListener('drop',e=>newProjectFromFiles(e.dataTransfer.files));
+  box.append(drop);
+  const pr=c.projects||[];
+  box.append(card('',h('div',{style:'display:flex;justify-content:space-between;align-items:center'},h('h3',null,'Projects · '+pr.length),h('button',{class:'pill',onclick:()=>{newProject();go('work')}},'+ Empty project'))));
+  if(pr.length){const lc=h('div',{class:'lc'});pr.forEach(x=>{const m=x.cover&&mediaById(c,x.cover.media);const th=h('span',{class:'thumb'});if(m&&m.type!=='video')th.style.backgroundImage=`url("${murl(m.variants?.[0]?.src||m.src)}")`;
+    lc.append(h('button',{type:'button',class:'it',onclick:()=>{select({kind:'project',id:x.id},{v6:true});renderPanel()}},th,h('span',{class:'tx'},h('b',null,x.title||'Untitled'),h('span',null,(x.status==='published'?'Published':'Draft — hidden')+(x.year?' · '+x.year:'')+(x.gallery?.length?' · '+x.gallery.length+' images':''))),SV(I6.chev)))});box.append(lc)}
+  else box.append(card('flat',h('p',{style:'margin:0'},'No projects yet. The Work page shows sealed placeholder plates until you publish one.')));
+  box.append(sect('What size should my files be?',!pr.length,sizeGuide()));
+  box.append(sect('Media library',false,h('div',{class:'medlib'})));leftMedia($('.medlib',box));
+}
+
+/* ---------- PAGES / SITE / PUBLISH ---------- */
+function vPages(box){if(S.sel.kind==='page'){const pg=pageById(S.config,S.sel.id);if(pg){box.append(h('button',{class:'back',onclick:()=>{S.sel={kind:'none'};renderPanel()}},SV(I6.back),'All sections'));inspectPage(box,pg);return}}
+  box.append(card('flat',h('p',{style:'margin:0'},'Tap a block to select it, then use the arrows to move it, the eye to hide it, or the bin to remove it.')));leftStructure(box)}
+function vSite(box){const g=S.siteGroup||'general';box.append(h('div',{class:'pills'},SITE_GROUPS.map(([k,l])=>h('button',{type:'button','aria-pressed':String(g===k),onclick:()=>{S.siteGroup=k;renderPanel()}},l))));inspectSite(box,g)}
+function vPublish(box){rightPublish(box)}
+
+/* ---------- wiring ---------- */
+renderLeft=renderPanel;renderRight=renderPanel;
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&app.classList.contains('v6')){e.preventDefault();go(g.dataset.go)}});
+$('#pv-toggle').onclick=()=>setPV(app.dataset.pv==='open'?'closed':'open');
+$('#dock-pv').onclick=()=>setPV(app.dataset.pv==='full'?(S.view==='home'?'closed':'open'):'full');
+
+setMNav=function(k){if(k==='publish')go('publish')};
+{const _select=select;select=function(sel,o={}){_select(sel,o);if(!app.classList.contains('v6'))return;
+  if(o.fromFrame){if(sel.kind==='section'&&!['text','spacing'].includes(S.view)){S.spacingSec=false;go('text',{pv:false,keepSel:true})}else if(sel.kind==='project'&&S.view!=='work')go('work',{pv:false,keepSel:true});else renderPanel()}}}
+
 /* ---------- canvas sizing ---------- */
 function layoutFrame(){
   const stage=$('#stage'),wrapEl=$('#fwrap'),d=DEVICES[S.device];const W=d.w;const avail=stage.clientWidth-(innerWidth<=900?24:48);const availH=stage.clientHeight-(innerWidth<=900?24:48);
@@ -1321,7 +1836,7 @@ $('#zoominfo').addEventListener('click',()=>{S.zoom=S.zoom==='fit'?'100':'fit';l
 /* ---------- toolbar wiring ---------- */
 function setPTheme(m){S.ptheme=m;$$('[data-ptheme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ptheme===m)));post({type:'theme',mode:m});if(S.rtab==='theme')renderRight()}
 function setMView(v){app.dataset.mview=v;requestAnimationFrame(layoutFrame);updSheet()}
-const CMDS={save:()=>saveDraft(true),preview:openPreview,publish:()=>{if(innerWidth<=900)setMNav('publish');else if(GH.on||GH.guess)publishGitHub();else openPublish()},'export-json':exportJSON,'export-zip':exportZip,'import-json':importJSON,connect:connectFolder,discard:discardDraft,intro:()=>post({type:'intro'}),'gh-connect':()=>openConnectGitHub(),'gh-load':loadFromGitHub,simple:()=>{setSimple(!S.simple);toast(S.simple?'Simple editor: advanced options hidden.':'Advanced options shown.')},about:aboutDlg,'ui-theme':()=>$('#ui-theme').click()};
+const CMDS={save:()=>saveDraft(true),preview:openPreview,publish:()=>{if(app.classList.contains('v6'))go('publish');else if(GH.on||GH.guess)publishGitHub();else openPublish()},'export-json':exportJSON,'export-zip':exportZip,'import-json':importJSON,connect:connectFolder,discard:discardDraft,intro:()=>post({type:'intro'}),'gh-connect':()=>openConnectGitHub(),'gh-load':loadFromGitHub,simple:()=>{setSimple(!S.simple);toast(S.simple?'Simple editor: advanced options hidden.':'Advanced options shown.')},about:aboutDlg,'ui-theme':()=>$('#ui-theme').click()};
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-cmd]');if(c){$('#file-dd').classList.remove('open');$('#file-btn').setAttribute('aria-expanded','false');CMDS[c.dataset.cmd]?.();return}
   const t=e.target.closest('[data-tool]');if(t){S.tool=t.dataset.tool;$$('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));post({type:'tool',tool:S.tool});return}
@@ -1375,8 +1890,8 @@ async function boot(){
     try{const all=await mAll();Object.entries(all).forEach(([k,v])=>{if(v&&v.blob)MEDIA[k]=URL.createObjectURL(v.blob)})}catch(e){}
     let simple=null;try{simple=localStorage.getItem('vectr.studio.simple')}catch(e){}S.simple=simple==null?innerWidth<=900:simple==='1';app.classList.toggle('simple',S.simple);
     if(newer)setTimeout(()=>confirmDlg('A newer version is on GitHub','It was published from another device or browser after the draft on this device was saved. Open the GitHub version, or keep working on this device’s draft.','Open GitHub version',()=>{commit(c=>{Object.keys(c).forEach(k=>delete c[k]);Object.assign(c,clone(S.base))},null,{left:true,right:true});S.ghSha=remote.sha;updateStatus();toast('Opened the version published on GitHub.')}),900);
-    if(innerWidth<=900){setDevice('mobile');setMNav('pages')}
-    snapshotInit();renderLeft();renderRight();updateStatus();layoutFrame();
+    if(innerWidth<=760)setDevice('mobile');S.simple=true;app.classList.add('simple');
+    snapshotInit();go('home');updateStatus();layoutFrame();
     frame.src='index.html?studio=1';
     setTimeout(()=>{if(!frameReady){$('#floading').textContent='PREVIEW DID NOT CONNECT — CHECK THAT index.html IS IN THIS FOLDER'}},8000);
     if(draft&&!newer&&hash(draft.config)!==hash(S.base))toast('Restored your unpublished draft from '+new Date(draft.savedAt).toLocaleString()+'.');
