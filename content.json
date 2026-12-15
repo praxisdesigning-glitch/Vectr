@@ -28,52 +28,52 @@
  "theme": {
   "default": "system",
   "dark": {
-   "stage": "#07090a",
-   "on-stage": "#dde3df",
-   "base": "#0c100f",
-   "surface": "#121816",
-   "raised": "#1a221f",
-   "overlay": "#1f2825",
-   "ink": "#dde3df",
-   "ink-2": "#aab4ae",
-   "ink-3": "#8e9993",
-   "line": "#26302c",
-   "line-strong": "#64726b",
-   "emerald-deep": "#0b2e22",
-   "emerald": "#12573f",
-   "emerald-lit": "#2f9e70",
+   "stage": "#050605",
+   "on-stage": "#e9ece9",
+   "base": "#0e0f0e",
+   "surface": "#171918",
+   "raised": "#222523",
+   "overlay": "#2a2d2b",
+   "ink": "#ecedea",
+   "ink-2": "#b4b8b5",
+   "ink-3": "#8c918e",
+   "line": "#2a2d2b",
+   "line-strong": "#4d524f",
+   "emerald-deep": "#0f3a2b",
+   "emerald": "#1f8a5c",
+   "emerald-lit": "#3fbf86",
    "accent": "#6bd6a4",
-   "on-emerald": "#e8eee9",
-   "antique": "#b39a64",
-   "stage-accent": "#6bd6a4",
-   "focus": "#7fe3b4",
+   "on-emerald": "#04140c",
+   "antique": "#c9a96a",
+   "stage-accent": "#7ee0b0",
+   "focus": "#6bd6a4",
    "danger": "#f08a72",
    "success": "#8fd6b0"
   },
   "light": {
-   "stage": "#0d241b",
-   "on-stage": "#e8ece9",
-   "base": "#e4e7e5",
-   "surface": "#dadfdc",
-   "raised": "#d0d6d2",
-   "overlay": "#f1f3f2",
-   "ink": "#0e1a15",
-   "ink-2": "#2f3f37",
-   "ink-3": "#4a5952",
-   "line": "#c3cac6",
-   "line-strong": "#6b7771",
-   "emerald-deep": "#0f3a2b",
-   "emerald": "#14563e",
-   "emerald-lit": "#1d6b4c",
-   "accent": "#0e6644",
-   "on-emerald": "#eef1ef",
-   "antique": "#6a5430",
-   "stage-accent": "#8fdcb8",
-   "focus": "#0b6142",
+   "stage": "#0f1110",
+   "on-stage": "#e9ece9",
+   "base": "#e8e8e5",
+   "surface": "#f3f3f1",
+   "raised": "#dededa",
+   "overlay": "#fafaf8",
+   "ink": "#111312",
+   "ink-2": "#474a48",
+   "ink-3": "#5f6360",
+   "line": "#d2d3cf",
+   "line-strong": "#9a9d99",
+   "emerald-deep": "#0d4a32",
+   "emerald": "#13704a",
+   "emerald-lit": "#1f8a5c",
+   "accent": "#0f6b45",
+   "on-emerald": "#ffffff",
+   "antique": "#8a6a2e",
+   "stage-accent": "#7ee0b0",
+   "focus": "#0f6b45",
    "danger": "#a8361f",
    "success": "#1e6e4e"
   },
-  "status": "Provisional palette: design interpretation, not yet sampled from approved references."
+  "status": "Automatic: follows each visitor's device (light or dark). Colours are provisional until sampled from the master brand files."
  },
  "typography": {
   "fonts": [
@@ -208,90 +208,78 @@
   },
   "roles": {
    "display-xl": {
-    "family": "inktrap",
-    "weight": 800,
+    "family": "machina",
+    "weight": 400,
     "size": {
-     "desktop": 176,
-     "tablet": 120,
-     "mobile": 64
+     "desktop": 150,
+     "tablet": 104,
+     "mobile": 58
     },
-    "lineHeight": 0.86,
-    "letterSpacing": -0.03,
-    "transform": "uppercase"
+    "lineHeight": 0.9,
+    "letterSpacing": -0.045,
+    "transform": "none"
    },
    "display-l": {
     "family": "machina",
-    "weight": 800,
+    "weight": 400,
     "size": {
-     "desktop": 88,
-     "tablet": 64,
+     "desktop": 84,
+     "tablet": 60,
      "mobile": 40
     },
-    "lineHeight": 0.94,
-    "letterSpacing": -0.02,
-    "transform": "uppercase"
+    "lineHeight": 0.95,
+    "letterSpacing": -0.035,
+    "transform": "none"
    },
    "display-m": {
     "family": "machina",
     "weight": 400,
     "size": {
-     "desktop": 44,
+     "desktop": 46,
      "tablet": 36,
      "mobile": 28
     },
     "lineHeight": 1.05,
-    "letterSpacing": -0.01,
+    "letterSpacing": -0.025,
     "transform": "none"
    },
    "display-s": {
     "family": "machina",
-    "weight": 800,
+    "weight": 400,
     "size": {
-     "desktop": 22,
-     "tablet": 20,
-     "mobile": 18
+     "desktop": 26,
+     "tablet": 22,
+     "mobile": 20
     },
-    "lineHeight": 1.15,
-    "letterSpacing": 0,
-    "transform": "uppercase"
+    "lineHeight": 1.1,
+    "letterSpacing": -0.02,
+    "transform": "none"
    },
    "lead": {
-    "family": "valve",
-    "weight": 500,
+    "family": "machina",
+    "weight": 400,
     "size": {
      "desktop": 21,
      "tablet": 19,
      "mobile": 18
     },
-    "lineHeight": 1.5,
-    "letterSpacing": 0,
+    "lineHeight": 1.45,
+    "letterSpacing": -0.005,
     "transform": "none"
    },
    "body": {
-    "family": "valve",
-    "weight": 500,
+    "family": "machina",
+    "weight": 400,
     "size": {
      "desktop": 17,
      "tablet": 17,
      "mobile": 16
     },
-    "lineHeight": 1.62,
+    "lineHeight": 1.6,
     "letterSpacing": 0,
     "transform": "none"
    },
    "label": {
-    "family": "valve",
-    "weight": 800,
-    "size": {
-     "desktop": 13,
-     "tablet": 13,
-     "mobile": 12
-    },
-    "lineHeight": 1.2,
-    "letterSpacing": 0.08,
-    "transform": "uppercase"
-   },
-   "meta": {
     "family": "mono",
     "weight": 400,
     "size": {
@@ -299,31 +287,44 @@
      "tablet": 12,
      "mobile": 11
     },
-    "lineHeight": 1.5,
-    "letterSpacing": 0.05,
+    "lineHeight": 1.3,
+    "letterSpacing": 0.08,
+    "transform": "uppercase"
+   },
+   "meta": {
+    "family": "mono",
+    "weight": 400,
+    "size": {
+     "desktop": 11,
+     "tablet": 11,
+     "mobile": 10
+    },
+    "lineHeight": 1.4,
+    "letterSpacing": 0.08,
     "transform": "uppercase"
    },
    "editorial": {
     "family": "editorial",
     "weight": 400,
     "size": {
-     "desktop": 56,
-     "tablet": 44,
-     "mobile": 32
+     "desktop": 30,
+     "tablet": 26,
+     "mobile": 22
     },
-    "lineHeight": 1.06,
+    "lineHeight": 1.2,
     "letterSpacing": -0.01,
-    "transform": "none"
+    "transform": "none",
+    "style": "italic"
    },
    "longform": {
-    "family": "serif",
+    "family": "editorial",
     "weight": 400,
     "size": {
-     "desktop": 24,
-     "tablet": 22,
-     "mobile": 20
+     "desktop": 20,
+     "tablet": 19,
+     "mobile": 18
     },
-    "lineHeight": 1.5,
+    "lineHeight": 1.55,
     "letterSpacing": 0,
     "transform": "none"
    }
@@ -332,23 +333,25 @@
  "layout": {
   "maxWidth": 1440,
   "gutter": {
-   "desktop": 64,
-   "tablet": 40,
-   "mobile": 20
+   "desktop": 56,
+   "tablet": 36,
+   "mobile": 16
   },
   "sectionSpacing": {
-   "desktop": 144,
-   "tablet": 104,
+   "desktop": 136,
+   "tablet": 100,
    "mobile": 72
   },
   "radius": 2,
   "grain": true,
-  "mesh": true
+  "mesh": true,
+  "cornerRadius": 36
  },
  "motion": {
   "reveals": true,
   "pageTransitions": true,
-  "heroMesh": true
+  "heroMesh": true,
+  "speed": 1
  },
  "intro": {
   "enabled": true,
@@ -684,7 +687,7 @@
      "target": "#/work"
     },
     "transition": "Whatever the challenge, the execution will exceed expectation.",
-    "vaultSlots": 6
+    "vaultSlots": 4
    },
    "style": {
     "section": {
@@ -714,6 +717,45 @@
     }
    },
    "page": "home"
+  },
+  {
+   "id": "designs",
+   "page": "home",
+   "type": "frames",
+   "visible": true,
+   "label": "Design frames",
+   "content": {
+    "kicker": "CREATE",
+    "title": "DESIGN FRAMES",
+    "lead": "Posters, identities, campaigns and key visuals. Each frame is ready for a finished piece.",
+    "items": [
+     {
+      "label": "Poster",
+      "ratio": "4/5"
+     },
+     {
+      "label": "Identity",
+      "ratio": "1/1"
+     },
+     {
+      "label": "Story",
+      "ratio": "9/16"
+     },
+     {
+      "label": "Campaign",
+      "ratio": "16/9"
+     },
+     {
+      "label": "Editorial",
+      "ratio": "3/4"
+     },
+     {
+      "label": "Banner",
+      "ratio": "21/9"
+     }
+    ]
+   },
+   "style": {}
   },
   {
    "id": "manifesto",
@@ -1010,6 +1052,37 @@
     }
    },
    "page": "work"
+  },
+  {
+   "id": "design-archive",
+   "page": "work",
+   "type": "frames",
+   "visible": true,
+   "label": "Design archive",
+   "content": {
+    "kicker": "DESIGN ARCHIVE",
+    "title": "GRAPHIC WORK",
+    "lead": "Individual design pieces, shown at their true shape.",
+    "items": [
+     {
+      "label": "Poster 01",
+      "ratio": "4/5"
+     },
+     {
+      "label": "Poster 02",
+      "ratio": "4/5"
+     },
+     {
+      "label": "Mark",
+      "ratio": "1/1"
+     },
+     {
+      "label": "Banner",
+      "ratio": "21/9"
+     }
+    ]
+   },
+   "style": {}
   },
   {
    "id": "consequence",
@@ -1907,16 +1980,24 @@
    "I DO NOT SEEK THE FUTURE. I ENGINEER IT."
   ],
   "bootLines": [
-   "VECTR@SYSTEM:~$ ./initialise --direction",
-   "[ OK ] THINK",
-   "[ OK ] DIRECT",
-   "[ OK ] EXECUTE",
-   "[ OK ] DIRECTION IS DELIBERATE"
+   "POWER ON",
+   "[ OK ] DISPLAY",
+   "[ OK ] TYPE SYSTEM",
+   "[ OK ] PORTFOLIO INDEX",
+   "READY"
   ],
   "clockLabel": "LOCAL TIME",
   "quality": "auto",
   "introDuration": 4800,
   "streamMarkers": true,
-  "returnLabel": "RETURN TO THE BEGINNING"
+  "returnLabel": "Back to the start",
+  "tilt": true,
+  "parallax": true,
+  "screens": true,
+  "knob": true,
+  "marquee": true,
+  "stack": true,
+  "gateIn": "ignite",
+  "gateOut": "split"
  }
 }

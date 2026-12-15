@@ -24,54 +24,37 @@ No build step, no framework and no external scripts.
 
 ## The website
 
-Five pages, each ending with the site index and the Final decree:
+**Look: "Instrument".** Old technology with modern minimalism. Light-grey hardware panels, a black inset screen with dot-matrix type and a live waveform, a turning knob, physical-feeling keys, pill navigation and image cards with large, quiet type. Emerald is used only as the small indicator-light colour.
 
-| Page | Address | Sections |
+**Light and dark switch automatically.** The site follows each visitor's device setting, live, with no buttons. Both themes are set in Studio → Theme → All colours.
+
+| Page | Address | Blocks |
 |---|---|---|
-| Home | `#/` | Hero with an animated 3D nanostructure core, awakening statement, introduction, kinetic disciplines band, selected work, scroll-lit manifesto, capabilities tiles, call to action |
-| Work | `#/work` | Page head, searchable and filterable archive (grid/list), statement, call to action |
-| Project | `#/work/<slug>` | Its own page: cover, story, details, gallery, credits, next project |
-| Capabilities | `#/capabilities` | Page head, ten detailed discipline rows, operating sequence (sticky steps), call to action |
-| About | `#/about` | Page head, founder, system readout, the code, statement, call to action |
-| Contact | `#/contact` | Page head, email + compose form + social links, engagement steps, statement |
+| Home | `#/` | Hero with the instrument, statement, introduction (three key cards), readout screen, moving bands, selected work, **design frames**, manifesto, capabilities grid, call to action |
+| Work | `#/work` | Page head, project index, searchable archive, **design archive frames**, statement, call to action |
+| Project | `#/work/<slug>` | Cover, story, details, gallery, credits, next project |
+| Capabilities | `#/capabilities` | Page head, ten discipline cards that stack as you scroll, process with transport keys, call to action |
+| About | `#/about` | Page head, portrait frame and founder text, key/value table, readout screen, the code, statement, call to action |
+| Contact | `#/contact` | Page head, email and compose form (shows "pending" until an email is added), steps, statement |
 
-Pages change with a blur-and-morph transition, and the boot gate plays once per visit.
+Every page ends with a next-page card, the site index and the Final decree (always the last element).
 
-### Layers
+**Motion on every card**
+- Cards and text rise into view as you scroll; headlines reveal word by word.
+- On a computer, cards tilt toward the mouse and catch a soft reflection.
+- On a phone, cards sway gently as they pass through the screen.
+- Images drift slightly inside their frames (parallax).
+- Capability cards stack on top of each other while scrolling.
+- The hero instrument: the knob turns with scroll and can be dragged (or use arrow keys); the keys switch channels (THINK / DIRECT / EXECUTE) with a dot-matrix decode; the waveform plays live; the VECTR wordmark ripples toward the mouse.
+- Buttons and keys press down when tapped. Pages change with a short slide-and-fade.
 
-From back to front:
+**Design frames.** Empty frames for your graphic design work, at their real shape (4:5, 1:1, 9:16, 16:9, 3:4, 21:9…), each labelled with the pixel size it needs. Add a design in Studio (Text & words → Design frames) and it replaces the empty frame. Empty project cards and the portrait work the same way.
 
-1. **Particle field:** a persistent particle "nanostructure" behind every page. It reshapes per page (orbit, core, ring, lattice, helix, portal) and reacts to the cursor and scroll.
-2. **Emerald core:** a sphere of light ribbons drawn on canvas, in the hero, the opening sequence and every call-to-action panel. It turns slowly and leans towards the cursor.
-3. **Content:** headlines glow and tilt back in 3D as they scroll away, and labels decode from glyphs.
-4. **Fragments:** mono text fragments drift with the cursor.
-5. **HUD frame:** current section, scroll counter (000/100), live local time, credit, the **Motion live / paused** switch (remembered per visitor) and the sound switch.
-6. **Cursor ring:** mouse only.
+**Opening.** An old device powering on: power light, start-up lines, VECTR in dot-matrix, the tagline, then **Enter** / **Enter with sound** keys. 4.8 s by default (3–10 s), with in/out styles, exit speed, frame rate and auto-continue set in Studio → Opening animation. **Skip intro** is always available; it plays once per visit.
 
-**Visual system.** Panels are machined metal plates: chamfered corners, a brushed surface and a slow pool of emerald light that follows the mouse. Numbers are set as dot-matrix figures that decode when they scroll into view. Trajectory lines are decorative signals, never data. Capability plates carry line-art glyphs. The guideline's "avoid" list rules out glassmorphism, rounded SaaS cards, purple/blue gradients and excessive glow, so the shapes in your reference images were translated into this armour-plate language in the VECTR palette.
+**Browsers.** Tested in Chrome, Firefox and Safari's engine (WebKit) on desktop and phone sizes. The code avoids features that break older Safari and Firefox (regex lookbehind, `@property`, `color-mix`), and falls back gracefully on Safari 14.
 
-**Opening sequence.** About 5 seconds by default (adjustable, 3 s minimum): the emerald core ignites while a dot-matrix counter runs to 100, the boot lines appear one by one, the VECTR® letters rise, then THINK. DIRECT. EXECUTE. and the statement. Only then do Enter and Enter-with-sound appear. Pressing Enter early shows everything at once instead of skipping, and **Skip intro** is always available. After Enter, the two interruption lines play and the screen splits open onto the hero. If nobody presses anything it continues after 12 more seconds. It plays once per browser session.
-
-**End-of-chapter markers.** Each page ends with "END OF CHAPTER · 02 / 05" and a large link to the next page, so the five pages read as one sequence.
-
-**Sound.** An ambient drone generated in the browser. There's no audio file, it only starts after a click, and it can always be switched off.
-
-**Work page.** Opens with a curved 3D index of project titles, with depth blur and a hover preview of each cover.
-
-**Performance.** The site runs in one of two modes:
-
-- **Full:** everything above, including live blur effects.
-- **Lite:** the same layers and 3D motion, but with no live blur or backdrop blur, fewer particles drawn at 30 fps, and no grain, glow or millisecond clock.
-
-**Auto** (the default) picks lite in four cases:
-- Firefox on Android.
-- Devices with 4 or fewer CPU cores or 3 GB or less memory.
-- Data Saver turned on.
-- Frames start dropping during a visit. Lite then stays on for the rest of that visit.
-
-You can override this in Studio → Global → Experience layers → Performance.
-
-**Settings.** Everything above is switchable in Studio → Global → Experience layers, and each page's scene is set in Structure → page Settings. Visitors with "reduce motion" get a still, readable version. Until projects are published, Selected work and the Archive show sealed "awaiting release" plates. Until an email is added, Contact shows a "channel opening" panel. Nothing is invented to fill either gap.
+**Performance.** Measured at phone size while scrolling: Chrome 60 fps; Firefox 57 fps (Home) and 50 fps (Work) on a test machine without a graphics card. Firefox gets lighter shadows automatically, and 3D tilt is only applied while a card is moving. On very low-end devices or with Data Saver on, tilt, parallax and the waveform switch off (Studio → Animation → Effects on slow devices). Visitors with "reduce motion" get a still, complete version.
 
 ## 1. Run it locally
 
@@ -89,38 +72,37 @@ Any static server works, for example `npx serve`.
 
 ## 2. Use VECTR STUDIO
 
-The layout:
+Open `editor.html` (on GitHub Pages: `…/Vectr/editor.html`). Studio opens on **Home**: a status card (saved / published, with a Publish button) and a grid of tool cards. Tap a card to open that tool; the live preview shows every change as you make it.
 
-- **Left panel:**
-  - **Structure:** choose a page, add or delete pages, edit page settings (title, address, navigation), and add or reorder sections. There are 18 section types, including manifesto, process, readout, kinetic band and call to action.
-  - **Projects** and **Media.**
-  - **Site:** SEO, brand, navigation, contact, social links, site index and footer, categories.
-- **Canvas:** the real website. In **Select** mode, click an element to select it and double-click text to edit it in place. Switch to **Interact** mode to click links and filters normally.
-- **Right panel:**
-  - **Inspect:** three tabs for the selected section: **Content** (text, links, lists), **Layout** (auto layout, below) and **Style** (fonts, colours, borders per element).
-  - **Theme:** the dark and light palettes, edited separately, with a contrast check.
-  - **Type:** site-wide type roles, plus font upload.
-  - **Global:** max width, default margins and section spacing, opening-sequence length, chapter markers, particles, motion and sound settings.
-- **Toolbar:** undo/redo, device preview (Desktop 1440, Tablet 834, Mobile 390), preview theme (System, Dark, Light, independent of your own device), save status, Save, Preview and Publish.
+**Layout by device**
+- **Computer:** tool rail on the left, the open tool in the middle, the live preview on the right (Desktop / Tablet / Phone and Auto / Dark / Light switches above it).
+- **Tablet:** the open tool beside the live preview.
+- **Phone:** the tool fills the screen with the live preview above it (tap *Hide preview* to make room). The bottom bar has **Home · Preview · Work · Publish**; Preview shows the site full screen.
 
-**Auto layout.** Select a section, open **Layout**, and pick Desktop, Tablet or Phone at the top (the preview switches to that size). Then set, with buttons rather than numbers:
-- visibility on that device
-- arrangement (side by side or stacked) and block order, for two-part sections
-- columns (1–4), for grids of plates or cards
-- block alignment, text alignment, content width (contained, wide, edge to edge) and height (fit content or full screen)
-- space above, space below, side margins and the gap between blocks (sliders)
+**Tools**
+| Tool | What you can change |
+|---|---|
+| **Text & words** | Pick a page and a block, then edit its headline, paragraphs, buttons and lists. Tapping text in the preview opens it here. **Design frames** live here too: give each frame a name, a shape and a design file; it shows the size needed for that shape. |
+| **Fonts** | For each text style (giant wordmark, page headlines, body text, labels…): typeface, size per device (slider), weight, capitals, line height, letter spacing. Upload WOFF2/WOFF/TTF/OTF fonts. |
+| **Theme** | Light/dark is automatic (follows each visitor's device). Preview either here, pick the indicator colour from the VECTR palette, set corner roundness. All individual colours under *advanced*. |
+| **Animation** | Overall speed (0.5×–2×), frame rate for the screen (Auto / 60 / 30 / 24 fps), effects on slow devices, and switches for scroll reveals, card movement, image parallax, live screen, knob, stacking cards, moving bands, next-page cards, page transitions and optional sound. |
+| **Opening animation** | On/off, once per visit, length before Enter appears (3–10 s), **In** style (Ignite / Fade / Rise), **Out** style (Split / Fade / Wipe / Zoom), exit speed, frame rate, auto-continue time (or never), the start-up lines and the two lines after Enter. *Play* replays it in the preview. |
+| **Spacing & size** | Site-wide content width, page margins and space between sections (per device). Pick one block to set its width, height, columns, alignment and spacing per device. |
+| **Portfolio** | **Upload new work**: choose images or a video; the first becomes the cover, the rest the gallery, as a draft project. Every image slot says the size it needs and checks your file. Edit title, year, client, categories, story, credits; set to Published. Media library included. |
+| **Pages & sections** | Add pages and blocks, move them, hide or delete them. |
+| **Site details** | Name, contact email, social links, navigation, footer, SEO. |
+| **Publish** | Save status, Publish to GitHub, backups. |
 
-Spacing, alignment and width flow from Desktop down to Tablet and Phone unless you change them there, and each control shows where its value comes from. Columns and arrangement stay **Auto** on smaller screens (the site stacks things sensibly by itself), so a desktop choice never squeezes the phone layout.
+**Upload sizes (shown in Studio too)**
+| Slot | Recommended | Minimum width |
+|---|---|---|
+| Project cover | 2400 × 1500 px (16:10) | 1600 px |
+| Gallery image | 2400 px wide (half width: 1600 px) | 1600 px |
+| Portrait | 1600 × 2000 px (4:5) | 1000 px |
+| Social share image | 1200 × 630 px | 1200 px |
+| Video | MP4 (H.264), 1920 × 1080, up to 45 MB | 1280 px |
 
-**On a phone or small tablet,** Studio keeps the live preview on screen at the top and puts the editing panel in a sheet underneath. Drag the bar between them to resize, use ‹ › to step through sections, or ⤢ for a full-screen preview. The bottom bar has **Pages · Edit · Layout · Style · Design**. Tapping something in the preview selects it and opens Edit.
-
-**Responsive styles.** Desktop is the base. Choose Tablet or Mobile, then change a value. The override applies only at that size and smaller: 1023 px and below for Tablet, 599 px and below for Mobile. Each field shows whether its value is inherited (for example `↳ DESKTOP: 44`) or overridden (`↺ RESET`).
-
-**Projects.** Projects → New project. Fill in the details, add a cover (click the image to set its focal point) and a gallery, then choose **Set published**. Draft projects never appear on the public site.
-
-**Media.** Upload or drag files into the Media tab. Images are resized to 960 px and 2400 px and converted to WebP, and the site uses them through `srcset`. Video (MP4 or WebM, up to 80 MB) is stored as uploaded, with a poster frame captured automatically. **Replace file** swaps a file everywhere it is used.
-
-**Keyboard:** Ctrl/⌘ S saves, Ctrl/⌘ Z undoes, Ctrl/⌘ Shift Z (or Ctrl Y) redoes.
+JPG, PNG or WebP. Studio converts images to WebP at 2400 and 960 px, so large originals (under ~30 MB) are fine. If an image is too small or a different shape, the slot shows a warning; tap the image to choose which part stays in view when it is cropped.
 
 ## 3. Saving, backing up and publishing
 
@@ -203,7 +185,7 @@ This is a static site with no server, so there is no login.
 
 ## 7. What was tested
 
-Automated browser tests in headless Chrome, at viewports from 360 px to 1600 px. All 163 checks passed (77 website, 73 Studio, 13 GitHub publishing against a simulated GitHub API).
+Automated browser tests in headless Chrome, at viewports from 360 px to 1600 px. All 172 checks passed: 110 website checks run in Chrome, Firefox and WebKit (Safari's engine), 49 Studio checks on computer, tablet and phone, and 13 GitHub publishing checks against a simulated GitHub API.
 
 - **Website (77 checks)**
   - Lite mode: entered automatically for Firefox Android, fewer particles, no live blur, no backdrop blur.

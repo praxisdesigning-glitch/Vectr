@@ -730,6 +730,7 @@ const TYPES={
   contact:{label:'Contact',desc:'Email link, compose form and social links.',insert:true,fields:[...COMMON_HEAD,['emailLabel','Send button label','text'],['formTitle','Form title','text'],['formNote','Form note','text']],els:['section','kicker','title','lead','links'],note:'Email, phone, location and social links are edited in Site → Contact and Site → Social. The footer line lives in Site → Footer.'},
   decree:{label:'Final decree',desc:'Closing declaration. Always the last element of every page.',unique:true,locked:true,fields:[['lines','Lines','strings'],['highlight','Highlighted word','text']],els:['section','text']},
   text:{label:'Text block',desc:'Kicker, title and paragraph.',insert:true,fields:[...COMMON_HEAD,['body','Body','textarea']],els:['section','kicker','title','lead','body'],make:()=>({index:'',kicker:'NEW SECTION',title:'NEW SECTION TITLE',lead:'',body:'Write the section text here.'})},
+  frames:{label:'Design frames',desc:'Frames for your graphic design work, shown at their real shape. Empty frames show the size they need.',insert:true,fields:[['index','Index number','text'],['kicker','Kicker','text'],['title','Title','text'],['lead','Supporting line','textarea'],['items','Frames','list',[['label','Name','text'],['ratio','Shape','select',[['4/5','Portrait 4:5'],['1/1','Square 1:1'],['3/4','Portrait 3:4'],['9/16','Story 9:16'],['16/9','Landscape 16:9'],['16/10','Landscape 16:10'],['4/3','Landscape 4:3'],['21/9','Banner 21:9']]],['media','Design (image or video)','media'],['alt','Alt text','text'],['caption','Caption','text']]]],els:['section','kicker','title','lead','items'],make:()=>({kicker:'CREATE',title:'DESIGN FRAMES',lead:'',items:[{label:'Poster',ratio:'4/5'},{label:'Identity',ratio:'1/1'},{label:'Story',ratio:'9/16'}]})},
   statement:{label:'Statement',desc:'One large editorial line.',insert:true,fields:[['quote','Statement','textarea'],['cite','Attribution / label','text']],els:['section','quote','cite'],make:()=>({quote:'Every structure can evolve. Every limitation can be rewritten.',cite:''})},
   media:{label:'Media',desc:'Full-width image or video.',insert:true,fields:[['media','Image or video','media'],['alt','Alt text','text'],['caption','Caption','text'],['ratio','Aspect ratio','select',[['16/9','16:9'],['21/9','21:9'],['4/3','4:3'],['1/1','1:1'],['4/5','4:5']]],['fullBleed','Full bleed (edge to edge)','toggle'],['ambient','Video: autoplay muted loop','toggle']],els:['section','media','caption'],make:()=>({media:null,alt:'',caption:'',ratio:'16/9',fullBleed:false,ambient:false})}
 };
@@ -1048,7 +1049,7 @@ function fieldFor(f,get,set,secId){
   if(type==='strings'){return F.list(label,()=>get(k),(it,i)=>F.text('Line',()=>get(k)[i],v=>commit(c=>{secById(c,secId).content[k][i]=v},'c:'+secId+':'+k+i)),()=>'NEW LINE',{
     add:v=>commit(c=>{secById(c,secId).content[k].push(v)},null,{right:true}),remove:i=>commit(c=>{secById(c,secId).content[k].splice(i,1)},null,{right:true}),
     move:(a,b)=>commit(c=>{const arr=secById(c,secId).content[k];arr.splice(b,0,arr.splice(a,1)[0])},null,{right:true}),title:it=>String(it).slice(0,24)})}
-  if(type==='list'){return F.list(label,()=>get(k),(it,i)=>h('div',{style:'display:grid;gap:8px'},opt.map(([sk,sl,st])=>st==='textarea'?F.area(sl,()=>get(k)[i]?.[sk],v=>commit(c=>{secById(c,secId).content[k][i][sk]=v},'c:'+secId+':'+k+i+sk)):F.text(sl,()=>get(k)[i]?.[sk],v=>commit(c=>{secById(c,secId).content[k][i][sk]=v},'c:'+secId+':'+k+i+sk)))),
+  if(type==='list'){return F.list(label,()=>get(k),(it,i)=>h('div',{style:'display:grid;gap:8px'},opt.map(([sk,sl,st,so])=>st==='textarea'?F.area(sl,()=>get(k)[i]?.[sk],v=>commit(c=>{secById(c,secId).content[k][i][sk]=v},'c:'+secId+':'+k+i+sk)):st==='select'?F.select(sl,so,()=>get(k)[i]?.[sk],v=>commit(c=>{secById(c,secId).content[k][i][sk]=v},null,{right:true})):st==='media'?F.media(sl,()=>get(k)[i]?.[sk],v=>commit(c=>{secById(c,secId).content[k][i][sk]=v},null,{right:true}),{accept:'any',need:typeof needForRatio==='function'?needForRatio(get(k)[i]?.ratio):undefined}):F.text(sl,()=>get(k)[i]?.[sk],v=>commit(c=>{secById(c,secId).content[k][i][sk]=v},'c:'+secId+':'+k+i+sk)))),
     ()=>Object.fromEntries(opt.map(([sk])=>[sk,sk==='title'?'NEW ITEM':''])),{
     add:v=>commit(c=>{(secById(c,secId).content[k]=secById(c,secId).content[k]||[]).push(v)},null,{right:true}),remove:i=>commit(c=>{secById(c,secId).content[k].splice(i,1)},null,{right:true}),
     move:(a,b)=>commit(c=>{const arr=secById(c,secId).content[k];arr.splice(b,0,arr.splice(a,1)[0])},null,{right:true}),title:it=>String(it.title||'').slice(0,24),addLabel:'Add '+label.toLowerCase().replace(/s$/,'')})}
@@ -1615,7 +1616,7 @@ const I6={
   ok:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
   warn:'<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></svg>',
   eye:'<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
-const VIEWS={home:['Home','VECTR Studio'],text:['Text & words','Edit any headline or paragraph'],fonts:['Fonts','Typefaces and sizes'],theme:['Theme','Colours and look'],
+const VIEWS={home:['Home','VECTR Studio'],text:['Text & words','Edit any headline or paragraph'],fonts:['Fonts','Typefaces and sizes'],theme:['Theme','Automatic light & dark'],
   motion:['Animation','Motion across the site'],intro:['Opening animation','What visitors see first'],spacing:['Spacing & size','Width, height and gaps'],work:['Portfolio','Your creative work'],
   pages:['Pages & sections','Add, order, show or hide'],site:['Site details','Name, contact, links, SEO'],publish:['Save & publish','Make it live']};
 S.view='home';
@@ -1658,8 +1659,8 @@ function vHome(box){const c=S.config,p=S.published,live=p&&p.hash===hash(c),pr=(
     tile('text','Text & words',[String(secs),h('small',null,'blocks')],'Tap any text to change it'),
     tile('intro','Opening animation',[T.toFixed(1),h('small',null,'sec')],(xg6('gateIn')||'ignite')+' in · '+(xg6('gateOut')||'split')+' out','dark'),
     tile('fonts','Fonts',[String(Object.keys(c.typography.roles).length),h('small',null,'styles')],'Typefaces and sizes'),
-    tile('theme','Theme & colours',null,'Default: '+({system:'follows device',dark:'dark',light:'light'}[c.theme.default]||'follows device')),
-    tile('motion','Animation',[(num(mg6('speed'),1)).toFixed(1)+'×'],xg6('field')===false?'Particles off':'Particles on',null,sp()),
+    tile('theme','Theme',null,'Automatic light & dark'),
+    tile('motion','Animation',[(num(mg6('speed'),1)).toFixed(1)+'×'],xg6('tilt')===false?'Card movement off':'Card movement on',null,sp()),
     tile('spacing','Spacing & size',[String(num(c.layout.maxWidth,1440)),h('small',null,'px wide')],'Margins, gaps, heights'),
     tile('pages','Pages & sections',[String((c.pages||[]).length),h('small',null,'pages')],'Add, order, hide'),
     tile('site','Site details',null,'Name, email, social, SEO'),
@@ -1698,41 +1699,34 @@ function vFonts(box){const c=S.config;const roles=c.typography.roles;
 }
 
 /* ---------- THEME ---------- */
-const ACCENTS=[['Emerald','#6bd6a4','#0e6644'],['Lit emerald','#4cc38a','#14563e'],['Deep emerald','#2f9e70','#0f3a2b'],['Antique metal','#c9b083','#6a5430'],['Silver','#c9d0cc','#3e4844']];
+const ACCENTS=[['Emerald','#6bd6a4','#0f6b45'],['Lit emerald','#4cc38a','#14563e'],['Deep emerald','#2f9e70','#0f3a2b'],['Antique metal','#c9b083','#6a5430'],['Silver','#c9d0cc','#3e4844']];
 function vTheme(box){const c=S.config;
-  box.append(card('',h('div',{class:'stack'},seg6('Visitors see',[['system','Their device'],['dark','Dark'],['light','Light']],()=>c.theme.default||'system',v=>commit(cc=>{cc.theme.default=v},null)),
-    seg6('Preview here in',[['system','Device'],['dark','Dark'],['light','Light']],()=>S.ptheme,v=>setPTheme(v)))));
+  box.append(card('hi',h('h3',null,'Automatic light & dark'),h('p',null,'The website follows each visitor’s device: light when their phone or computer is light, dark when it is dark. There is no switch on the site.')));
+  box.append(card('',seg6('Preview here in',[['system','Device'],['dark','Dark'],['light','Light']],()=>S.ptheme,v=>setPTheme(v))));
   const cur=c.theme.dark.accent;
-  box.append(card('',h('h3',null,'Accent colour'),h('p',null,'From the VECTR palette. Used for links, highlights and buttons.'),h('div',{class:'swatches',style:'margin-top:14px'},ACCENTS.map(([n,d,l])=>h('button',{type:'button',title:n,'aria-label':n,'aria-pressed':String(cur===d),style:`background:${d}`,onclick:()=>{commit(cc=>{cc.theme.dark.accent=d;cc.theme.light.accent=l;cc.theme.dark.focus=d;cc.theme.light.focus=l},null);renderPanel()}})))));
-  box.append(card('',h('div',{class:'stack'},
-    slider6('Plate corner cut',()=>num(lg6('cut'),20),v=>ls6('cut',v),{min:0,max:48,unit:' px',hint:'The angled corners on panels and buttons. 0 makes them square.'}),
-    tg6('Film grain texture',()=>lg6('grain')!==false,v=>ls6('grain',v)),
-    tg6('Moving light on panels',()=>xg6('pools')!==false,v=>xs6('pools',v),'Soft emerald light drifting across metal plates'))));
+  box.append(card('',h('h3',null,'Indicator colour'),h('p',null,'The small lights, links and highlights. From the VECTR palette.'),h('div',{class:'swatches',style:'margin-top:14px'},ACCENTS.map(([n,d,l])=>h('button',{type:'button',title:n,'aria-label':n,'aria-pressed':String(cur===d),style:`background:${d}`,onclick:()=>{commit(cc=>{cc.theme.dark.accent=d;cc.theme.light.accent=l;cc.theme.dark.focus=d;cc.theme.light.focus=l},null);renderPanel()}})))));
+  box.append(card('',h('div',{class:'stack'},slider6('Corner roundness',()=>num(lg6('cornerRadius'),36),v=>ls6('cornerRadius',v),{min:0,max:56,unit:' px',hint:'Cards, panels and frames. Lower is sharper, higher is softer.'}))));
   box.append(sect('All colours (advanced)',false,h('div',{class:'theme6'})));const host=$('.theme6',box);rightTheme(host);
 }
-
 /* ---------- ANIMATION ---------- */
 function vMotion(box){
   box.append(card('',h('div',{class:'stack'},
-    slider6('Animation speed',()=>num(mg6('speed'),1),v=>ms6('speed',v),{min:.5,max:2,step:.1,fmt:v=>v.toFixed(1)+'×',hint:'Scroll reveals, text, lines, particles and the emerald core.'}),
-    seg6('Frame rate',[[0,'Auto'],[60,'60 fps'],[30,'30 fps'],[24,'24 fps']],()=>num(xg6('fps'),0),v=>xs6('fps',Number(v))),
-    h('span',{class:'hint muted',style:'font-size:11px'},'Auto uses 60 fps and drops to 30 on slow phones. Lower frame rates save battery.'),
-    seg6('Quality',[['auto','Auto'],['full','Full'],['lite','Lite']],()=>xg6('quality')||'auto',v=>xs6('quality',v)))));
+    slider6('Animation speed',()=>num(mg6('speed'),1),v=>ms6('speed',v),{min:.5,max:2,step:.1,fmt:v=>v.toFixed(1)+'×',hint:'Reveals, headlines, the screen and moving bands.'}),
+    seg6('Frame rate (screen & waveform)',[[0,'Auto'],[60,'60 fps'],[30,'30 fps'],[24,'24 fps']],()=>num(xg6('fps'),0),v=>xs6('fps',Number(v))),
+    seg6('Effects on slow devices',[['auto','Auto'],['full','Always full'],['lite','Always light']],()=>xg6('quality')||'auto',v=>xs6('quality',v)))));
   box.append(card('',
-    tg6('Scroll reveals',()=>mg6('reveals')!==false,v=>ms6('reveals',v),'Blocks rise into place as you scroll'),
-    tg6('Emerald core',()=>xg6('orb')!==false,v=>xs6('orb',v),'The glowing ribbon sphere in hero and panels'),
-    tg6('Particle field',()=>xg6('field')!==false,v=>xs6('field',v),'Living dots behind every page'),
-    tg6('3D headline depth',()=>xg6('depthScroll')!==false,v=>xs6('depthScroll',v)),
-    tg6('Decoding text',()=>xg6('scramble')!==false,v=>xs6('scramble',v),'Labels type themselves in'),
-    tg6('Cursor ring',()=>xg6('cursor')!==false,v=>xs6('cursor',v),'Mouse only'),
-    tg6('Chapter markers',()=>xg6('streamMarkers')!==false,v=>xs6('streamMarkers',v),'“End of chapter → Next” at page ends'),
-    tg6('Floating fragments',()=>(xg6('fragments')||[]).length>0&&xg6('frags')!==false,v=>xs6('frags',v)),
-    tg6('Corner HUD',()=>xg6('hud')!==false,v=>xs6('hud',v),'Section name, clock, motion and sound switches'),
-    tg6('Optional ambient sound',()=>xg6('sound')!==false,v=>xs6('sound',v),'Never plays unless the visitor chooses it')));
-  if(xg6('field')!==false)box.append(card('',slider6('Particle amount',()=>num(xg6('density'),1200),v=>xs6('density',v),{min:300,max:2400,step:100,hint:'Phones use about half automatically.'})));
+    tg6('Scroll reveals',()=>mg6('reveals')!==false,v=>ms6('reveals',v),'Cards and text rise into place'),
+    tg6('Card movement',()=>xg6('tilt')!==false,v=>xs6('tilt',v),'Tilt with the mouse; gentle sway while scrolling on phones'),
+    tg6('Image parallax',()=>xg6('parallax')!==false,v=>xs6('parallax',v),'Pictures drift slightly inside their frames'),
+    tg6('Live screen',()=>xg6('screens')!==false,v=>xs6('screens',v),'Waveform and dot-matrix words on the hero device'),
+    tg6('Knob follows scroll',()=>xg6('knob')!==false,v=>xs6('knob',v)),
+    tg6('Stacking cards',()=>xg6('stack')!==false,v=>xs6('stack',v),'Capabilities stack as you scroll'),
+    tg6('Moving bands',()=>xg6('marquee')!==false,v=>xs6('marquee',v)),
+    tg6('Next-page cards',()=>xg6('streamMarkers')!==false,v=>xs6('streamMarkers',v)),
+    tg6('Page transitions',()=>mg6('pageTransitions')!==false,v=>ms6('pageTransitions',v)),
+    tg6('Optional ambient sound',()=>xg6('sound')!==false,v=>xs6('sound',v),'Only plays if a visitor chooses “Enter with sound”')));
   box.append(card('flat',h('p',{style:'margin:0'},'Visitors who switch on “reduce motion” on their device always get a still version.')));
 }
-
 /* ---------- OPENING ---------- */
 function vIntro(box){const ic=S.config.intro=S.config.intro||{};
   box.append(card('hi',h('div',{class:'status6'},h('div',null,h('span',{class:'label muted'},'Opening animation'),h('div',{class:'big',style:'margin-top:6px'},(num(xg6('introDuration'),4800)/1000).toFixed(1),h('sup',null,'s'))),
@@ -1773,6 +1767,8 @@ const NEED={
   portrait:{label:'Portrait',w:1600,h:2000,min:1000,ratio:.8,note:'4:5 upright.'},
   og:{label:'Social share image',w:1200,h:630,min:1200,ratio:1.905,note:'Shown when your link is shared.'},
   any:{label:'Image',w:2400,h:0,min:1200,note:'Wide images look sharpest at 2400 px.'}};
+const RATIO_NEED={'4/5':[2000,2500],'1/1':[2400,2400],'3/4':[1800,2400],'9/16':[1440,2560],'16/9':[2400,1350],'16/10':[2400,1500],'4/3':[2400,1800],'21/9':[2520,1080]};
+function needForRatio(r){const v=RATIO_NEED[r]||RATIO_NEED['4/5'],[a,b]=String(r||'4/5').split('/').map(Number);return {label:'Design frame',w:v[0],h:v[1],min:Math.round(v[0]*.6),ratio:a&&b?a/b:.8,note:'Shape '+String(r||'4/5').replace('/',':')+'.'}}
 const VIDEO_NEED='Video: MP4 (H.264), 1920 × 1080, up to 45 MB to publish on GitHub.';
 function needFor(label){label=String(label||'').toLowerCase();if(/cover/.test(label))return NEED.cover;if(/portrait/.test(label))return NEED.portrait;if(/share|og|social/.test(label))return NEED.og;if(/gallery|^media$/.test(label))return NEED.gallery;return NEED.any}
 function mediaCheck(m,need){if(!m)return null;if(m.type==='video'){const big=m.bytes>45*1048576,small=(m.width||0)<1280;return big?['warn',`${fmtBytes(m.bytes)}: too big to publish through GitHub (45 MB max). Compress it.`]:small?['warn',`${m.width}×${m.height}: below 1280 px wide, may look soft.`]:['ok',`${m.width||'?'}×${m.height||'?'} · ${fmtBytes(m.bytes)}: good.`]}
