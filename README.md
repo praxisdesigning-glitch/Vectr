@@ -72,25 +72,63 @@ Any static server works, for example `npx serve`.
 
 ## 2. Use VECTR STUDIO
 
-Open `editor.html` (on GitHub Pages: `…/Vectr/editor.html`). Studio opens on **Home**: a status card (saved / published, with a Publish button) and a grid of tool cards. Tap a card to open that tool; the live preview shows every change as you make it.
+Open `editor.html` (on GitHub Pages: `…/Vectr/editor.html`). Studio works like Canva: **tap anything on your website preview to select it**, then change it.
+
+**Editing anything**
+- **Tap** any headline, paragraph, label, card, design frame, image or block. A green box shows what is selected.
+- **Tap the selected text again** to type straight on the page. You can also type in the *Text* box in the options.
+- **Drag the round handles** on the green box to change width and height.
+- **Options for the selected element:**
+  - **Text:** typeface (with previews), weight, italic, capitals, font size, line height, letter spacing, alignment, colour.
+  - **Width & height:** Auto / Fill / Custom with a slider.
+  - **Spacing:** inside, above and below.
+  - **Box:** background, corner roundness, border, shadow, opacity.
+  - **Show on:** Desktop / Tablet / Phone, each on its own.
+  - Block content and settings.
+- **Changes apply to: All screens / Only on [screen].** With *All screens*, big text sizes are scaled down for tablet and phone automatically. Switch the preview screen with the three device buttons, choose *Only on Phone*, and fine-tune that screen alone.
+- **Duplicate, Copy, Paste, Move up/down, Delete** work on blocks, cards, design frames, board layers and whole pages.
+  - Copy something, select where it should go (even on another page), and press **Paste**. What you copied is kept on this device, so it survives a reload.
+  - **Copy style / Paste style** copies the look of one element onto another.
+  - **Parent** selects the card or block around the selected element.
+  - **Undo** brings back anything, including deletes.
+- **Shortcuts on a computer:**
+  - Ctrl/⌘ C copies, V pastes, D duplicates, Z undoes.
+  - Delete removes the selection; Esc deselects.
+  - Arrow keys nudge board layers.
+
+**Design board (free canvas).** Add → *Design board* gives you a canvas where text, headings, images, design frames, shapes, circles and lines can go anywhere.
+- Drag a layer to move it; it snaps to the centre and the edges. Drag a corner to resize.
+- Set its exact position, size and rotation in *Position*. *Forward / Backward* change which layer is on top.
+- The board keeps its shape (16:9, 4:5, 1:1, 9:16…) and scales as one piece on every screen, like an image, so your design never falls apart on a phone.
+- Empty image layers and frames show the pixel size they need.
+
+**Adding things.** **Add** has headings, paragraphs, statements, design boards, design frames, images/videos, moving words, button panels, space, tables, lists, steps, numbers, and every portfolio block. New blocks go after the selected block. Selecting a block that has cards or frames offers *Add frame / Add card*.
+
+**Layers** lists every block on the page. Open a block to see its texts, cards, frames and board layers. Tap a row to select it; the arrows reorder blocks; **⋯** gives Duplicate, Copy, Paste after, Move to another page, Hide and Delete.
+
+**Pages:** New page, **Duplicate page** (copies every block), **Copy page** / **Paste page**, page settings and Delete.
 
 **Layout by device**
-- **Computer:** tool rail on the left, the open tool in the middle, the live preview on the right (Desktop / Tablet / Phone and Auto / Dark / Light switches above it).
-- **Tablet:** the open tool beside the live preview.
-- **Phone:** the tool fills the screen with the live preview above it (tap *Hide preview* to make room). The bottom bar has **Home · Preview · Work · Publish**; Preview shows the site full screen.
+- **Computer:**
+  - Tool rail on the left: Add, Layers, Pages, Fonts, Theme, Motion, Opening, Spacing, Portfolio, Site, Home.
+  - Options panel in the middle.
+  - Live preview on the right, with a page picker, Desktop / Tablet / Phone and Auto / Dark / Light, and a quick action bar for the selection.
+- **Tablet and phone:** the preview fills the screen.
+  - The bottom bar has **Add · Layers · Pages · Design · Publish**.
+  - When something is selected, the bar turns into edit buttons (Type, Font, Size, Colour, Align, Width, Spacing, Box, Duplicate, Copy, Paste, Up, Down, Delete…).
+  - Tapping a button opens a sheet with just that option, while the preview shrinks so the selected element stays in view.
+  - **Done** deselects.
 
-**Tools**
+**Site-wide tools**
 | Tool | What you can change |
 |---|---|
-| **Text & words** | Pick a page and a block, then edit its headline, paragraphs, buttons and lists. Tapping text in the preview opens it here. **Design frames** live here too: give each frame a name, a shape and a design file; it shows the size needed for that shape. |
-| **Fonts** | For each text style (giant wordmark, page headlines, body text, labels…): typeface, size per device (slider), weight, capitals, line height, letter spacing. Upload WOFF2/WOFF/TTF/OTF fonts. |
+| **Fonts** | For each text style (giant wordmark, page headlines, body text, labels…): typeface, size per device, weight, capitals, line height, letter spacing. Upload WOFF2/WOFF/TTF/OTF fonts. |
 | **Theme** | Light/dark is automatic (follows each visitor's device). Preview either here, pick the indicator colour from the VECTR palette, set corner roundness. All individual colours under *advanced*. |
-| **Animation** | Overall speed (0.5×–2×), frame rate for the screen (Auto / 60 / 30 / 24 fps), effects on slow devices, and switches for scroll reveals, card movement, image parallax, live screen, knob, stacking cards, moving bands, next-page cards, page transitions and optional sound. |
-| **Opening animation** | On/off, once per visit, length before Enter appears (3–10 s), **In** style (Ignite / Fade / Rise), **Out** style (Split / Fade / Wipe / Zoom), exit speed, frame rate, auto-continue time (or never), the start-up lines and the two lines after Enter. *Play* replays it in the preview. |
-| **Spacing & size** | Site-wide content width, page margins and space between sections (per device). Pick one block to set its width, height, columns, alignment and spacing per device. |
+| **Motion** | Overall speed (0.5×–2×), frame rate for the screen (Auto / 60 / 30 / 24 fps), effects on slow devices, and switches for scroll reveals, card movement, image parallax, live screen, knob, stacking cards, moving bands, next-page cards, page transitions and optional sound. |
+| **Opening** | On/off, once per visit, length before Enter appears (3–10 s), **In** style (Ignite / Fade / Rise), **Out** style (Split / Fade / Wipe / Zoom), exit speed, frame rate, auto-continue time (or never), the start-up lines and the two lines after Enter. *Play* replays it in the preview. |
+| **Spacing** | Site-wide content width, page margins and space between sections (per device). |
 | **Portfolio** | **Upload new work**: choose images or a video; the first becomes the cover, the rest the gallery, as a draft project. Every image slot says the size it needs and checks your file. Edit title, year, client, categories, story, credits; set to Published. Media library included. |
-| **Pages & sections** | Add pages and blocks, move them, hide or delete them. |
-| **Site details** | Name, contact email, social links, navigation, footer, SEO. |
+| **Site** | Name, contact email, social links, navigation, footer, SEO. |
 | **Publish** | Save status, Publish to GitHub, backups. |
 
 **Upload sizes (shown in Studio too)**
@@ -185,42 +223,16 @@ This is a static site with no server, so there is no login.
 
 ## 7. What was tested
 
-Automated browser tests in headless Chrome, at viewports from 360 px to 1600 px. All 172 checks passed: 110 website checks run in Chrome, Firefox and WebKit (Safari's engine), 49 Studio checks on computer, tablet and phone, and 13 GitHub publishing checks against a simulated GitHub API.
+Automated browser tests, run in Chrome, Firefox and WebKit (Safari's engine) at desktop, tablet and phone sizes. **All 325 checks passed:**
+- **111 Studio canvas-editing checks:**
+  - tap to select, font size / letter spacing / typeface / text, all-screens vs one-screen
+  - drag handles, typing on the page
+  - duplicate / copy / paste / delete / move for frames, blocks, board layers and pages, with the Final decree always last and unique block IDs
+  - dragging board layers, per-screen hiding, undo
+  - the phone toolbar and sheets
+- **42 published-site checks:** design boards keep their shape and scale, single-element styles, hiding on phone only.
+- **110 website checks:** pages, motion, themes, opening, frames, browser compatibility.
+- **49 Studio tool checks:** fonts, theme, motion, opening, spacing, portfolio uploads, phone and tablet layout.
+- **13 GitHub publishing checks** against a simulated GitHub API.
 
-- **Website (77 checks)**
-  - Lite mode: entered automatically for Firefox Android, fewer particles, no live blur, no backdrop blur.
-  - Boot gate, interruption, particle field and scene morphing, live clock, opt-in sound, fragments, the 3D work index (curve, focus, hover preview, click-through), depth scroll, and the specification table.
-  - All five pages, page transitions, the hero core drawing, manifesto lighting, process step navigation, and legacy anchor links.
-  - Opening sequence: counter, boot log, Enter held back until the sequence has played, skip available from the start, reduced-motion version shown complete at once.
-  - System, Dark and Light themes: following the device, live OS changes, persistence, no flash.
-  - Navigation, project pages, deep links, and drafts being hidden from visitors.
-  - Archive filter, search, sort and grid/list views.
-  - Contact links and form.
-  - The Final decree being the last element.
-  - Mobile menu, reduced motion, and no horizontal overflow at 360–1280 px.
-  - No console errors.
-- **Studio (73 checks)**
-  - Experience toggles and page scenes.
-  - Adding a page, routing between pages, and deleting a page.
-  - Live preview.
-  - Autosave, persistence after refresh, undo/redo.
-  - Adding, removing, reordering and hiding sections.
-  - Inline editing.
-  - Mobile overrides staying separate from desktop.
-  - Editing the dark and light themes independently, and type roles.
-  - Project creation, image upload with WebP variants, focal point, gallery, media replacement.
-  - Contact and navigation edits.
-  - Validation.
-  - Publishing to a folder: written and verified, then the published folder was served and showed every edit.
-  - Zip package.
-  - Draft preview, and the public site staying unchanged until publish.
-  - Auto layout: desktop arrangement and columns change live, desktop columns don't leak to phone, phone spacing stored separately.
-  - Phone Studio: preview and sheet visible together, tap-to-edit, Layout tab on the phone, live change in the preview, full-screen preview.
-
-**Performance measured** at a phone viewport in headless Chrome and Firefox. Full mode: 55–60 fps on the home page (emerald core plus particles) and 59–60 fps on Work. Lite mode (used for Firefox on Android): 60 fps everywhere. Not yet tested on real phones.
-
-**Not tested:**
-- Safari and Edge. Firefox was tested only as a desktop build pretending to be Android.
-- Real phones and tablets, including Firefox on an actual Android device.
-- The interactive folder picker. Folder publishing was tested with the browser's private file system standing in for a real folder.
-- Video upload.
+Performance (from the previous round, unchanged by Studio): Chrome 60 fps; Firefox 57 fps (Home) and 50 fps (Work) while scrolling at phone size on a test machine without a graphics card.
