@@ -622,6 +622,9 @@ html body .app.v6{display:grid!important;height:100dvh;background:var(--bg);colo
 .v7 .tl8{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .v7 .paste8{appearance:none;border:0;width:100%;background:var(--hi);color:var(--hi-ink);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer}
 .v7 .paste8 svg{width:24px;height:24px}
+.v7 .ws8{background:#1f9d6a;color:#fff}
+.v7 .quote8{margin:0;font:500 15px/1.4 var(--ui);color:var(--text);background:var(--chip);border-radius:12px;padding:10px 12px}
+.v7 .dock8 .cb8 button.sw8c{background:#1f9d6a;color:#fff}
 .v7 .paste8 b{display:block;font:600 14px/1.2 var(--ui)}.v7 .paste8 small{display:block;font:500 12px/1.3 var(--ui);opacity:.8;margin-top:2px}
 .v7 .empty8{display:grid;justify-items:center;text-align:center;gap:8px;padding:40px 16px;color:var(--text-3)}
 .v7 .empty8 svg{width:34px;height:34px}.v7 .empty8 b{color:var(--text);font:600 15px/1.2 var(--ui)}.v7 .empty8 p{margin:0 0 6px;max-width:260px;font:400 13px/1.45 var(--ui)}
@@ -1520,7 +1523,6 @@ function rightLayout(box){
     F.toggle('Decoding text effect',()=>xg('scramble')!==false,v=>xs('scramble',v)),
     F.toggle('Cursor ring (mouse only)',()=>xg('cursor')!==false,v=>xs('cursor',v)),
     F.toggle('HUD frame (section, clock, credit)',()=>xg('hud')!==false,v=>xs('hud',v)),
-    F.toggle('Opt-in ambient sound (synthesised, never autoplays)',()=>xg('sound')!==false,v=>xs('sound',v)),
     F.text('Clock label',()=>xg('clockLabel'),v=>xs('clockLabel',v,'x:cl')),
     h('button',{type:'button',class:'btn sm',onclick:()=>post({type:'gate'})},'Replay opening sequence in canvas'),
     h('div',{class:'note info'},'Scenes are chosen per page in Structure → page Settings. Visitors with “reduce motion” get a still field, no depth effects and no decoding.')),
@@ -1917,8 +1919,7 @@ function vMotion(box){
     tg6('Stacking cards',()=>xg6('stack')!==false,v=>xs6('stack',v),'Capabilities stack as you scroll'),
     tg6('Moving bands',()=>xg6('marquee')!==false,v=>xs6('marquee',v)),
     tg6('Next-page cards',()=>xg6('streamMarkers')!==false,v=>xs6('streamMarkers',v)),
-    tg6('Page transitions',()=>mg6('pageTransitions')!==false,v=>ms6('pageTransitions',v)),
-    tg6('Optional ambient sound',()=>xg6('sound')!==false,v=>xs6('sound',v),'Only plays if a visitor chooses “Enter with sound”')));
+    tg6('Page transitions',()=>mg6('pageTransitions')!==false,v=>ms6('pageTransitions',v))));
   box.append(card('flat',h('p',{style:'margin:0'},'Visitors who switch on “reduce motion” on their device always get a still version.')));
 }
 /* ---------- OPENING ---------- */
@@ -1934,7 +1935,6 @@ function vIntro(box){const ic=S.config.intro=S.config.intro||{};
     slider6('Exit speed',()=>num(xg6('gateOutMs'),1100)/1000,v=>xs6('gateOutMs',Math.round(v*1000)),{min:.3,max:3,step:.1,fmt:v=>v.toFixed(1)+' s'}),
     seg6('Frame rate',[[0,'Auto'],[60,'60'],[30,'30'],[24,'24']],()=>num(xg6('fps'),0),v=>xs6('fps',Number(v))),
     slider6('Continue by itself after',()=>num(xg6('autoContinue'),12),v=>xs6('autoContinue',v),{min:0,max:30,step:1,fmt:v=>v?v+' s':'Never',hint:'Time after Enter appears. 0 waits for the visitor.'}))));
-  box.append(card('',tg6('Enter-with-sound button',()=>xg6('sound')!==false,v=>xs6('sound',v))));
   const lines=()=>xg6('bootLines')||[];
   box.append(sect('Start-up lines',false,h('p',{class:'hint',style:'margin:0 0 8px;font-size:12px;color:var(--text-3)'},'Shown one by one. Start a line with [ OK ] to get a green tick.'),
     ...lines().map((l,i)=>h('div',{style:'display:flex;gap:6px;align-items:end'},h('div',{style:'flex:1'},F.text('Line '+(i+1),()=>lines()[i],v=>commit(c=>{c.experience.bootLines[i]=v},'bl'+i))),ib('trash','Remove line',()=>{commit(c=>{c.experience.bootLines.splice(i,1)},null);renderPanel()}))),
@@ -2051,12 +2051,12 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- schema migration (keeps older content.json files usable) ---------- */
-function migrate(c){
+function migrate(c){if(c&&c.experience)delete c.experience.sound;
   c=clone(c);c.schema=c.schema||'vectr.site/2';c.meta=c.meta||{revision:1};c.site=c.site||{};c.brand=c.brand||{};c.media=c.media||[];c.projects=c.projects||[];c.categories=c.categories||[];c.navigation=c.navigation||[];c.social=c.social||[];c.contact=c.contact||{};
   c.layout=c.layout||{maxWidth:1440,gutter:{desktop:64,tablet:40,mobile:20},sectionSpacing:{desktop:144,tablet:104,mobile:72},radius:2};c.motion=c.motion||{reveals:true,heroMesh:true};c.intro=c.intro||{enabled:true,oncePerSession:true,lines:['',''],duration:5200};
   if(!Array.isArray(c.pages)||!c.pages.length)c.pages=[{id:'home',label:'Home',title:c.site.title||'',description:'',inNav:false}];
   c.footer=c.footer||{showIndex:true,note:'',credits:'',signoff:''};
-  c.experience=Object.assign({quality:'auto',introDuration:4800,streamMarkers:true,bootGate:true,field:true,density:1200,cursor:true,hud:true,sound:true,depthScroll:true,scramble:true,fragments:[],bootLines:[],clockLabel:'LOCAL TIME'},c.experience||{});
+  c.experience=Object.assign({quality:'auto',introDuration:4800,streamMarkers:true,bootGate:true,field:true,density:1200,cursor:true,hud:true,depthScroll:true,scramble:true,fragments:[],bootLines:[],clockLabel:'LOCAL TIME'},c.experience||{});
   (c.pages||[]).forEach(p=>{if(!p.scene)p.scene=({home:'core',work:'ring',capabilities:'lattice',about:'helix',contact:'portal'})[p.id]||'core'});
   c.sections.forEach(s=>{if(!s.page)s.page=s.type==='decree'?'*':'home'});
   c.sections.forEach(s=>{s.content=s.content||{};s.style=s.style||{};const T=TYPES[s.type];if(T)T.els.forEach(e=>{s.style[e]=s.style[e]||{desktop:{},tablet:{},mobile:{}}})});
@@ -2136,19 +2136,20 @@ const clipLabel=c=>!c?'':c.kind==='section'?'block “'+(c.sec.label||TYPES[c.se
 
 /* ---------- target model ---------- */
 function T8(){const s=S.sel;if(!s||s.kind!=='section'||!S.selActive)return null;const sec=secById(S.config,s.id);if(!sec)return null;const key=s.key||s.el||'section';const c=sec.content||(sec.content={});
-  const kind=key==='section'?'section':key.indexOf('layer:')===0?'layer':key.indexOf('k:')===0?'text':key.indexOf('i:')===0?'item':'el';
+  const kind=key==='section'?'section':key.indexOf('layer:')===0?'layer':key.indexOf('r:')===0?'run':key.indexOf('k:')===0?'text':key.indexOf('i:')===0?'item':'el';let run=null,runPath=null;
+  if(kind==='run'){const rid0=key.slice(2);Object.keys(sec.runs||{}).forEach(pth=>(sec.runs[pth]||[]).forEach(r=>{if(r.id===rid0){run=r;runPath=pth}}))}
   let path=null,list=null,idx=null,layer=null,li=-1;
   if(kind==='text')path=key.slice(2);else if(kind==='el'&&typeof c[key]==='string')path=key;
   if(kind==='layer'){li=(c.layers||[]).findIndex(l=>l.id===key.slice(6));layer=li>=0?c.layers[li]:null;if(layer&&layer.type==='text')path='layers.'+li+'.text'}
   const ip=kind==='item'?key.slice(2):kind==='text'?path:null;if(ip){const m=ip.match(/^([\w-]+)\.(\d+)/);if(m&&Array.isArray(c[m[1]])&&c[m[1]][+m[2]]!=null&&typeof c[m[1]][+m[2]]==='object'){list=m[1];idx=+m[2]}}
-  return {sec,key,kind,path,list,idx,layer,li,type:sec.type,locked:sec.type==='decree'}}
+  return {sec,key,kind,path,list,idx,layer,li,run,runPath,type:sec.type,locked:sec.type==='decree'}}
 const DEVLBL={desktop:'Desktop',tablet:'Tablet',mobile:'Phone'};
-function elName(t){if(!t)return '';if(t.kind==='section')return t.sec.label||TYPES[t.type]?.label||t.type;if(t.kind==='layer')return t.layer?({text:'Text layer',image:'Image layer',shape:'Shape',frame:'Design frame'}[t.layer.type]||'Layer'):'Layer';
+function elName(t){if(!t)return '';if(t.kind==='run')return 'Words “'+(t.run?String(t.run.t).trim().slice(0,28):'')+(t.run&&t.run.t.length>28?'…':'')+'”';if(t.kind==='section')return t.sec.label||TYPES[t.type]?.label||t.type;if(t.kind==='layer')return t.layer?({text:'Text layer',image:'Image layer',shape:'Shape',frame:'Design frame'}[t.layer.type]||'Layer'):'Layer';
   if(t.kind==='item')return singular(t.list)+' '+(t.idx+1);if(t.kind==='text')return t.list?'Text in '+singular(t.list).toLowerCase()+' '+(t.idx+1):(EL_LABEL[t.path]||cap(t.path));return EL_LABEL[t.key]||cap(t.key)}
 const cap=s=>String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1);
 const singular=(l,ty)=>({frames:{items:'Frame'},capabilities:{items:'Card'},creed:{items:'Line'},manifesto:{items:'Line'},readout:{items:'Number'},marquee:{items:'Word'}}[ty||(T8()||{}).type]||{})[l]||({items:'Item',principles:'Key',steps:'Step',rows:'Row',directives:'Directive',cards:'Card',layers:'Layer'})[l]||'Item';
-function objOf(t){if(!t)return null;if(t.kind==='layer')return 'layer';if(t.list!=null)return 'item';return 'section'}
-const objWord=t=>({layer:'layer',item:singular(t.list).toLowerCase(),section:'block'})[objOf(t)]||'element';
+function objOf(t){if(!t)return null;if(t.kind==='run')return 'run';if(t.kind==='layer')return 'layer';if(t.list!=null)return 'item';return 'section'}
+const objWord=t=>({run:'word style',layer:'layer',item:singular(t.list).toLowerCase(),section:'block'})[objOf(t)]||'element';
 
 /* ---------- style read / write (per element, per screen) ---------- */
 const CH8={desktop:['desktop'],tablet:['tablet','desktop'],mobile:['mobile','tablet','desktop']};
@@ -2190,7 +2191,7 @@ function grp8(id,title,icon,...kids){return h('section',{class:'gp8',id:'g8-'+id
 function textGroup(t){const v=cGet(t,t.path)??'';const multi=/(body|text|lead|quote)$/.test(t.path)||String(v).length>60;
   const ta=h('textarea',{class:'ta8',rows:multi?5:2,'aria-label':'Text',oninput:e=>cSet(t,t.path,e.target.value),onblur:()=>{renderDock()}},v);
   return grp8('text','Text','text',ta,h('div',{class:'row8b'},h('button',{type:'button',class:'pill sm',onclick:()=>{if(isPhone())openSheet(false);post({type:'editText'})}},sv8('edit'),'Type on the page'),
-    h('span',{class:'hint8'},'Tip: tap selected text in the preview to type there.')))}
+    h('span',{class:'hint8'},'To style only some words: select them in the preview (long-press on a phone, drag on a computer), then tap Style words.')))}
 function layerTextGroup(t){return textGroup(t)}
 function fontGroup(t){const L=t.kind==='layer',g=p=>L?lGet(t,p):stOwn(t,p),s=(p,v)=>L?lSet(t,p,v):stSet(t,p,v);
   const famKey=L?'font':'fontFamily',wt=g(L?'weight':'fontWeight')||(S.info&&!L?S.info.fontWeight:400);
@@ -2214,7 +2215,7 @@ function alignGroup(t){const L=t.kind==='layer',cur=L?(lGet(t,'align')||'left'):
   const A=[['left','<svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg>','Left'],['center','<svg viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg>','Centre'],['right','<svg viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg>','Right'],['justify','<svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>','Justify']];
   return grp8('align','Align','align',seg8(A,cur==='start'?'left':cur==='end'?'right':cur,v=>{L?lSet(t,'align',v):stSet(t,'textAlign',v);renderPanel()},{icons:true,label:'Text alignment'}))}
 function colorGroup(t){const L=t.kind==='layer';if(L&&t.layer.type==='shape')return grp8('color','Fill colour','color',col8('Fill',()=>lGet(t,'fill'),v=>lSet(t,'fill',v)));
-  return grp8('color','Colour','color',col8('Text colour',()=>L?lGet(t,'color'):stOwn(t,'color'),v=>L?lSet(t,'color',v):stSet(t,'color',v)))}
+  return grp8('color','Colour','color',col8('Text colour',()=>L?lGet(t,'color'):stOwn(t,'color'),v=>L?lSet(t,'color',v):stSet(t,'color',v)),t.kind==='run'?col8('Highlight behind the words',()=>stOwn(t,'background'),v=>stSet(t,'background',v),{none:true}):null)}
 function whGroup(t){const I=S.info||{},w=stOwn(t,'width'),hh=t.kind==='section'?stOwn(t,'minHeight'):stOwn(t,'height'),mw=stOwn(t,'maxWidth');
   const wMode=w==null||w===''?'auto':String(w)==='100%'?'fill':'custom',hMode=hh==null||hh===''?'auto':String(hh)==='100vh'?'screen':'custom',inline=I.display==='inline';
   const kids=[];
@@ -2281,6 +2282,7 @@ function contentGroup(t){const T=TYPES[t.type]||{fields:[]};const kids=[];
   kids.unshift(F.text('Block name (only in Studio)',()=>t.sec.label,v=>commit(c=>{secById(c,id).label=v},'label:'+id)));
   return grp8('content','Block content & settings','edit',...kids)}
 function groupsFor(t){const out=[];const isText=!!t.path,L=t.kind==='layer';
+  if(t.kind==='run'){out.push(['words',()=>wordsGroup(t)],['font',()=>fontGroup(t)],['size',()=>sizeGroup(t)],['color',()=>colorGroup(t)]);return out}
   if(L){const ty=t.layer.type;if(ty==='text')out.push(['text',()=>textGroup(t)],['font',()=>fontGroup(t)],['size',()=>sizeGroup(t)],['align',()=>alignGroup(t)],['color',()=>colorGroup(t)]);
     if(ty==='image'||ty==='frame')out.push(['media',()=>mediaGroup(t)]);if(ty==='shape')out.push(['color',()=>colorGroup(t)]);out.push(['pos',()=>posGroup(t)],['box',()=>boxGroup(t)]);return out}
   if(isText)out.push(['text',()=>textGroup(t)]);
@@ -2294,8 +2296,23 @@ function groupsFor(t){const out=[];const isText=!!t.path,L=t.kind==='layer';
 function sectionTypeGroup(t){return grp8('sfont','Text in this whole block','font',h('p',{class:'hint8'},'Sets the typeface and colour for everything inside this block. Single texts you style yourself keep their own settings.'),
   famSel8(()=>stOwn(t,'fontFamily'),v=>stSet(t,'fontFamily',v)),col8('Text colour',()=>stOwn(t,'color'),v=>stSet(t,'color',v)))}
 
+
+/* ---------- word styles (select words → own font, size, spacing, colour) ---------- */
+S.tsel=null;
+function elKeyFor(sec,path){return (TYPES[sec.type]?.els||[]).includes(path)?path:'k:'+path}
+function makeRun(){const ts=S.tsel;if(!ts)return;const sec=secById(S.config,ts.section);if(!sec){S.tsel=null;return}post({type:'stopEdit'});const id='w'+Math.random().toString(36).slice(2,8);
+  commit(c=>{const s=secById(c,ts.section);s.runs=s.runs||{};const L=s.runs[ts.path]=s.runs[ts.path]||[];L.push({id,start:ts.start,end:ts.end,t:ts.t});s.style=s.style||{};s.style['r:'+id]={desktop:{},tablet:{},mobile:{}}},null);
+  S.tsel=null;sel8(ts.section,'r:'+id,{focus:isPhone()?'font':null,noSheet:false,delay:120});toast('Now style just these words.')}
+function removeRun(t){const id=t.run.id,sid=t.sec.id,pth=t.runPath;commit(c=>{const s=secById(c,sid);s.runs[pth]=(s.runs[pth]||[]).filter(r=>r.id!==id);if(!s.runs[pth].length)delete s.runs[pth];if(s.style)delete s.style['r:'+id]},null);toastUndo('Word style removed.');sel8(sid,elKeyFor(t.sec,pth),{scroll:false})}
+function wordsGroup(t){const st=(t.sec.style||{})[t.key]||{};const u=stOwn(t,'textDecoration');
+  return grp8('words','These words','text',h('p',{class:'quote8'},'“'+(t.run?t.run.t:'')+'”'),
+    row8('Line',seg8([['none','None'],['underline','Underline'],['line-through','Strike']],u||'none',v=>{stSet(t,'textDecoration',v==='none'?null:v);renderPanel()})),
+    slide8('Raise / lower',()=>stOwn(t,'raise'),v=>stSet(t,'raise',v),{min:-1,max:1,step:.02,ph:0,unit:'em'}),
+    h('div',{class:'row8b'},h('button',{type:'button',class:'pill sm',onclick:()=>A8.parent(t)},sv8('parent'),'Whole text'),h('button',{type:'button',class:'pill sm',onclick:()=>removeRun(t)},sv8('trash'),'Remove word style')),
+    h('p',{class:'hint8'},'Change the words themselves with Type on the whole text. The style stays on these words.'))}
+function tselCard(){const ts=S.tsel;if(!ts)return null;return h('button',{type:'button',class:'paste8 ws8',onclick:makeRun},sv8('font'),h('span',null,h('b',null,'Style selected words'),h('small',null,'“'+ts.t.trim().slice(0,60)+(ts.t.length>60?'…':'')+'” · own font, size, spacing, colour')))}
 /* ---------- actions: duplicate / copy / paste / delete / move ---------- */
-function remapItems(sec,list,map){const st=sec.style||{},out={};Object.keys(st).forEach(k=>{const m=k.match(/^(i|k):([\w-]+)\.(\d+)(.*)$/);if(m&&m[2]===list){const ni=map(Number(m[3]));if(ni==null)return;out[m[1]+':'+list+'.'+ni+m[4]]=st[k]}else out[k]=st[k]});sec.style=out}
+function remapItems(sec,list,map){if(sec.runs){const ro={};Object.keys(sec.runs).forEach(k=>{const m=k.match(/^([\w-]+)\.(\d+)(.*)$/);if(m&&m[1]===list){const ni=map(Number(m[2]));if(ni==null)return;ro[list+'.'+ni+m[3]]=sec.runs[k]}else ro[k]=sec.runs[k]});sec.runs=ro}const st=sec.style||{},out={};Object.keys(st).forEach(k=>{const m=k.match(/^(i|k):([\w-]+)\.(\d+)(.*)$/);if(m&&m[2]===list){const ni=map(Number(m[3]));if(ni==null)return;out[m[1]+':'+list+'.'+ni+m[4]]=st[k]}else out[k]=st[k]});sec.style=out}
 function itemStyles(sec,list,i){const st=sec.style||{},out={};Object.keys(st).forEach(k=>{const m=k.match(/^(i|k):([\w-]+)\.(\d+)(.*)$/);if(m&&m[2]===list&&Number(m[3])===i)out[m[1]+'|'+m[4]]=clone(st[k])});return out}
 function putItemStyles(sec,list,i,styles){sec.style=sec.style||{};Object.keys(styles||{}).forEach(k=>{const [p,suf]=k.split('|');sec.style[p+':'+list+'.'+i+suf]=clone(styles[k])})}
 function uniqId8(c,type,taken){taken=taken||new Set();let i=1,id=type;while(c.sections.some(s=>s.id===id)||taken.has(id))id=type+'-'+(++i);taken.add(id);return id}
@@ -2307,12 +2324,12 @@ function sel8(secId,key,o){o=o||{};const sc=secById(S.config,secId);if(sc&&sc.pa
 function clearSel(){S.selActive=false;S.sel={kind:'none'};S.info=null;S.focus=null;post({type:'select',section:null});if(S.view==='props'){if(isSmall())openSheet(false);go(S.prevView&&S.prevView!=='props'?S.prevView:'layers',{noSheet:true})}renderDock();renderCtx()}
 const A8={
   edit(t){if(isPhone())openSheet(false);post({type:'editText'})},
-  dup(t){const o=objOf(t),id=t.sec.id;
+  dup(t){const o=objOf(t),id=t.sec.id;if(o==='run')return;
     if(o==='layer'){const n=clone(t.layer);n.id=rid('ly');n.x=num(n.x,10)+3;n.y=num(n.y,10)+3;commit(c=>{const ls=secById(c,id).content.layers;ls.splice(t.li+1,0,n)},null);sel8(id,'layer:'+n.id,{scroll:false,focus:S.focus});toast('Layer duplicated.');return}
-    if(o==='item'){const list=t.list,i=t.idx;commit(c=>{const s=secById(c,id),arr=s.content[list],n=clone(arr[i]);if(n&&n.id)n.id=rid('it');arr.splice(i+1,0,n);const st=itemStyles(s,list,i);remapItems(s,list,x=>x>i?x+1:x);putItemStyles(s,list,i+1,st)},null);sel8(id,'i:'+list+'.'+(i+1),{focus:S.focus});toast(singular(list)+' duplicated.');return}
+    if(o==='item'){const list=t.list,i=t.idx;commit(c=>{const s=secById(c,id),arr=s.content[list],n=clone(arr[i]);if(n&&n.id)n.id=rid('it');arr.splice(i+1,0,n);const st=itemStyles(s,list,i);remapItems(s,list,x=>x>i?x+1:x);putItemStyles(s,list,i+1,st);Object.keys(s.runs||{}).forEach(k=>{if(k.indexOf(list+'.'+i+'.')===0){const nk=list+'.'+(i+1)+k.slice((list+'.'+i).length);s.runs[nk]=s.runs[k].map(r=>{const nid='w'+Math.random().toString(36).slice(2,8);if(s.style&&s.style['r:'+r.id])s.style['r:'+nid]=clone(s.style['r:'+r.id]);return Object.assign({},r,{id:nid})})}})},null);sel8(id,'i:'+list+'.'+(i+1),{focus:S.focus});toast(singular(list)+' duplicated.');return}
     if(t.locked){toast('The Final decree stays single and last.','warn');return}
     const n=clone(t.sec);commit(c=>{n.id=uniqId8(c,t.sec.type);n.label=(t.sec.label||TYPES[t.type]?.label||t.type)+' copy';placeSection(c,n,t.sec.page==='*'?S.page:t.sec.page,id)},null);sel8(n.id,'section',{focus:S.focus});toast('Block duplicated.')},
-  copy(t){const o=objOf(t);if(o==='layer')clipSet({kind:'layer',layer:clone(t.layer)});else if(o==='item')clipSet({kind:'item',list:t.list,secType:t.type,item:clone(t.sec.content[t.list][t.idx]),styles:itemStyles(t.sec,t.list,t.idx)});
+  copy(t){const o=objOf(t);if(o==='run'){A8.copyStyle(t);return}if(o==='layer')clipSet({kind:'layer',layer:clone(t.layer)});else if(o==='item')clipSet({kind:'item',list:t.list,secType:t.type,item:clone(t.sec.content[t.list][t.idx]),styles:itemStyles(t.sec,t.list,t.idx)});
     else{if(t.locked){toast('The Final decree can’t be copied.','warn');return}clipSet({kind:'section',sec:clone(t.sec)})}toast('Copied '+clipLabel(clipGet())+'. Select a place and press Paste.');renderDock();renderCtx();if(S.view==='add'||S.view==='layers')renderPanel()},
   paste(t){const cl=clipGet();if(!cl){toast('Nothing copied yet.','warn');return}
     if(cl.kind==='section'){const n=clone(cl.sec);commit(c=>{n.id=uniqId8(c,n.type);n.page=S.page;placeSection(c,n,S.page,t?t.sec.id:null)},null);sel8(n.id,'section');toast('Pasted '+clipLabel(cl)+'.');return}
@@ -2321,13 +2338,13 @@ const A8={
     if(cl.kind==='item'){if(!t||!Array.isArray(t.sec.content[cl.list])){toast('Select a block that has '+singular(cl.list).toLowerCase()+'s (for example design frames) to paste into.','warn');return}
       const id=t.sec.id,list=cl.list,at=t.list===list?t.idx+1:t.sec.content[list].length;commit(c=>{const s=secById(c,id);remapItems(s,list,x=>x>=at?x+1:x);s.content[list].splice(at,0,clone(cl.item));putItemStyles(s,list,at,cl.styles)},null);sel8(id,'i:'+list+'.'+at);toast(singular(list)+' pasted.');return}
     if(cl.kind==='page'){toast('Use Pages → Paste page.','warn')}},
-  del(t){const o=objOf(t),id=t.sec.id;
+  del(t){const o=objOf(t),id=t.sec.id;if(o==='run'){removeRun(t);return}
     if(o==='layer'){commit(c=>{secById(c,id).content.layers.splice(t.li,1)},null);toastUndo('Layer deleted.');sel8(id,'board',{scroll:false,focus:null});return}
     if(o==='item'){const list=t.list,i=t.idx;commit(c=>{const s=secById(c,id);s.content[list].splice(i,1);remapItems(s,list,x=>x===i?null:x>i?x-1:x)},null);toastUndo(singular(list)+' deleted.');sel8(id,'section',{scroll:false});return}
     if(t.locked){toast('The Final decree is always the last element. You can hide it instead.','warn');return}
     const list=pageSecs(S.config,S.page),pos=list.findIndex(s=>s.id===id);commit(c=>{c.sections=c.sections.filter(x=>x.id!==id);(c.navigation||[]).forEach(n=>{if(n.target==='#'+id)n.target='#top'})},null);toastUndo('Block deleted.');
     const nx=pageSecs(S.config,S.page)[Math.max(0,pos-1)];if(nx)sel8(nx.id,'section',{scroll:true});else clearSel()},
-  move(t,d){const o=objOf(t),id=t.sec.id;
+  move(t,d){const o=objOf(t),id=t.sec.id;if(o==='run')return;
     if(o==='layer'){const ls=t.sec.content.layers,j=t.li+d;if(j<0||j>=ls.length)return;commit(c=>{const a=secById(c,id).content.layers;a.splice(j,0,a.splice(t.li,1)[0])},null);renderPanel();toast(d>0?'Brought forward.':'Sent backward.');return}
     if(o==='item'){const list=t.list,i=t.idx,j=i+d,arr=t.sec.content[list];if(j<0||j>=arr.length)return;commit(c=>{const s=secById(c,id),a=s.content[list];a.splice(j,0,a.splice(i,1)[0]);remapItems(s,list,x=>x===i?j:x===j?i:x)},null);sel8(id,(t.kind==='item'?'i:':'i:')+list+'.'+j,{focus:S.focus});return}
     if(t.locked)return;const list=pageSecs(S.config,S.page),i=list.findIndex(s=>s.id===id);if(i+d<0||i+d>=list.length){toast(d<0?'Already the first block on this page.':'Already the last block (the Final decree always closes the page).');return}moveSection(i,i+d);sel8(id,'section',{focus:S.focus})},
@@ -2337,7 +2354,7 @@ const A8={
   pasteStyle(t){const cs=clipGet(CLIPS);if(!cs){toast('Copy a style first.','warn');return}const id=t.sec.id;
     if(t.kind==='layer'){const props=cs.kind==='lstyle'?cs.props:{};commit(c=>{const L=secById(c,id).content.layers.find(l=>l.id===t.layer.id);Object.assign(L,props)},null)}
     else{if(cs.kind!=='style'){toast('That style came from a design board layer.','warn');return}commit(c=>{const s=secById(c,id);s.style=s.style||{};s.style[t.key]=clone(cs.props)},null)}renderPanel();toast('Style pasted.')},
-  parent(t){if(t.kind==='layer')return sel8(t.sec.id,'board',{focus:null});if(t.kind==='text'&&t.list!=null)return sel8(t.sec.id,'i:'+t.list+'.'+t.idx,{focus:null});sel8(t.sec.id,'section',{focus:null})}
+  parent(t){if(t.kind==='run')return sel8(t.sec.id,elKeyFor(t.sec,t.runPath),{focus:null});if(t.kind==='layer')return sel8(t.sec.id,'board',{focus:null});if(t.kind==='text'&&t.list!=null)return sel8(t.sec.id,'i:'+t.list+'.'+t.idx,{focus:null});sel8(t.sec.id,'section',{focus:null})}
 };
 function toastUndo(msg){const b=h('button',{type:'button',class:'tu8',onclick:()=>{undo();b.parentNode&&b.parentNode.remove()}},'Undo');const t=h('div',{class:'toast',role:'status'},msg,' ',b);$('#toasts').append(t);setTimeout(()=>t.remove(),6000)}
 
@@ -2375,12 +2392,13 @@ function propHead(t){const pg=pageById(S.config,S.page);const crumbs=h('div',{cl
     h('div',{class:'dv8',role:'group','aria-label':'Preview screen'},['desktop','tablet','mobile'].map(d=>h('button',{type:'button',title:DEVLBL[d],'aria-label':'Preview on '+DEVLBL[d],'aria-pressed':String(S.device===d),onclick:()=>{setDevice(d);renderPanel()}},sv8(d)))));
   return h('div',{class:'ph8'},crumbs,scope)}
 function arrangeBar(t){const o=objOf(t),w=objWord(t),cl=clipGet(),cs=clipGet(CLIPS);const B=(ic,label,fn,dis)=>h('button',{type:'button',class:'ab8',disabled:dis||null,title:label,onclick:fn},sv8(ic),h('span',null,label));
+  if(o==='run')return h('div',{class:'ar8'},B('stylecopy','Copy style',()=>A8.copyStyle(t)),B('paste','Paste style',()=>A8.pasteStyle(t),!cs),B('parent','Whole text',()=>A8.parent(t)),B('trash','Remove style',()=>removeRun(t)));
   const kids=[t.path?B('edit','Type',()=>A8.edit(t)):null,B('dup','Duplicate',()=>A8.dup(t),t.locked&&o==='section'),B('copy','Copy',()=>A8.copy(t),t.locked&&o==='section'),B('paste','Paste',()=>A8.paste(t),!cl),
     o==='layer'?B('front','Forward',()=>A8.move(t,1)):B('up','Move up',()=>A8.move(t,-1),t.locked),o==='layer'?B('back','Backward',()=>A8.move(t,-1)):B('down','Move down',()=>A8.move(t,1),t.locked),
     B('stylecopy','Copy style',()=>A8.copyStyle(t)),B('paste','Paste style',()=>A8.pasteStyle(t),!cs),t.kind!=='section'?B('parent','Parent',()=>A8.parent(t)):null,B('trash','Delete '+w,()=>A8.del(t),t.locked&&o==='section')];
   return h('div',{class:'ar8'},kids)}
 function vProps(box){const t=T8();if(!t){box.append(h('div',{class:'empty8'},sv8('props'),h('b',null,'Nothing selected'),h('p',null,'Tap any text, image, card or block in the preview to edit it.'),h('button',{type:'button',class:'pill',onclick:()=>go('layers')},'Open layers')));return}
-  box.append(propHead(t));if(!S.focus)box.append(arrangeBar(t));
+  box.append(propHead(t));const tc=tselCard();if(tc)box.append(tc);if(!S.focus)box.append(arrangeBar(t));
   if(t.kind==='section'&&TYPES[t.type]&&(TYPES[t.type].fields||[]).some(f=>f[2]==='list')&&!S.focus){const f=TYPES[t.type].fields.find(x=>x[2]==='list');box.append(h('button',{type:'button',class:'pill sm',style:'justify-self:start',onclick:()=>addItem(t)},sv8('add'),'Add '+singular(f[0]).toLowerCase()))}
   if(t.type==='board'&&!S.focus)box.append(boardAddRow());
   const gs=groupsFor(t).filter(g=>!S.focus||g[0]===S.focus||(S.focus==='font'&&g[0]==='sfont'));const shown=gs.length?gs:groupsFor(t);
@@ -2444,6 +2462,8 @@ function renderPanel(){const box=$('#pbody');if(!box||!S.config)return;const st=
   ({home:vHome,text:vText,fonts:vFonts,theme:vTheme,motion:vMotion,intro:vIntro,spacing:vSpacing,work:vWork,pages:vPages8,site:vSite,publish:vPublish,add:vAdd,layers:vLayers,props:vProps})[S.view](box);box.scrollTop=st;renderCtx();syncPageSel()}
 function syncPageSel(){$$('.pagesel8').forEach(s=>{const v=S.page;if(s.options.length!==(S.config.pages||[]).length||[...s.options].some((o,i)=>o.value!==S.config.pages[i].id||o.textContent!==S.config.pages[i].label)){s.innerHTML='';(S.config.pages||[]).forEach(p=>s.append(h('option',{value:p.id},p.label)))}s.value=v})}
 function chipsFor(t){const o=objOf(t),C=[];const G=(g,l,ic)=>C.push([l,ic,()=>{S.focus=g;if(S.view!=='props')S.prevView=S.view;go('props')}]);const A=(l,ic,fn,dis)=>C.push([l,ic,fn,dis]);
+  if(S.tsel)A('Style words','font',makeRun);
+  if(o==='run'){G('font','Font','font');G('size','Size','size');G('color','Colour','color');G('words','Line & raise','text');A('Copy style','stylecopy',()=>A8.copyStyle(t));if(clipGet(CLIPS))A('Paste style','paste',()=>A8.pasteStyle(t));A('Whole text','parent',()=>A8.parent(t));A('Remove','trash',()=>removeRun(t));return C}
   if(t.path)A('Type','edit',()=>A8.edit(t));
   if(t.kind==='layer'){const ty=t.layer.type;if(ty==='text'){G('font','Font','font');G('size','Size','size');G('color','Colour','color');G('align','Align','align')}if(ty==='image'||ty==='frame')G('media',ty==='frame'?'Design':'Image','image');if(ty==='shape')G('color','Colour','color');G('pos','Position','move');G('box','Effects','box')}
   else if(t.kind==='section'){G('content','Content','edit');G('wh','Size','wh');G('spacing','Spacing','spacing');G('box','Background','box');G('vis','Show on','eye')}
@@ -2454,12 +2474,12 @@ function chipsFor(t){const o=objOf(t),C=[];const G=(g,l,ic)=>C.push([l,ic,()=>{S
   A('Copy style','stylecopy',()=>A8.copyStyle(t));if(clipGet(CLIPS))A('Paste style','paste',()=>A8.pasteStyle(t));if(t.kind!=='section')A('Parent','parent',()=>A8.parent(t));A('Delete','trash',()=>A8.del(t),t.locked&&o==='section');
   return C}
 function renderDock(){const d=$('#dock8');if(!d||!S.config)return;d.innerHTML='';const t=T8();
-  if(t){d.classList.add('chips');const bar=h('div',{class:'cb8'},h('button',{type:'button',class:'done8',onclick:clearSel,'aria-label':'Done, deselect'},sv8('check'),h('span',null,'Done')),...chipsFor(t).map(([l,ic,fn,dis])=>h('button',{type:'button',disabled:dis||null,'aria-pressed':String(S.view==='props'&&app.dataset.sheet==='1'&&S.focus&&l===({font:'Font',size:'Size',color:'Colour',align:'Align',wh:'Width',spacing:'Spacing',box:'Box',content:'Content',vis:'Show on',pos:'Position',media:'Image'}[S.focus]))||'false',onclick:fn},sv8(ic),h('span',null,l))));
+  if(t){d.classList.add('chips');const bar=h('div',{class:'cb8'},h('button',{type:'button',class:'done8',onclick:clearSel,'aria-label':'Done, deselect'},sv8('check'),h('span',null,'Done')),...chipsFor(t).map(([l,ic,fn,dis])=>h('button',{type:'button',class:l==='Style words'?'sw8c':null,disabled:dis||null,'aria-pressed':String(S.view==='props'&&app.dataset.sheet==='1'&&S.focus&&l===({font:'Font',size:'Size',color:'Colour',align:'Align',wh:'Width',spacing:'Spacing',box:'Box',content:'Content',vis:'Show on',pos:'Position',media:'Image'}[S.focus]))||'false',onclick:fn},sv8(ic),h('span',null,l))));
     d.append(h('div',{class:'dl8'},h('span',null,elName(t))),bar);return}
   d.classList.remove('chips');const T=[['add','Add','add'],['layers','Layers','layers'],['pages','Pages','page'],['home','Design','design'],['publish','Publish','publish']];
   d.append(h('nav',{class:'tb8','aria-label':'Studio'},T.map(([v,l,ic])=>h('button',{type:'button','aria-pressed':String(app.dataset.sheet==='1'&&S.view===v),onclick:()=>{if(app.dataset.sheet==='1'&&S.view===v){openSheet(false);renderDock()}else go(v)}},sv8(ic),h('span',null,l)))))}
 function renderCtx(){const x=$('#ctx8');if(!x||!S.config)return;x.innerHTML='';const t=T8();app.dataset.sel=t?'1':'0';if(!t)return;
-  x.append(h('span',{class:'nm8'},h('i',null),elName(t)),...chipsFor(t).filter(c=>['Type','Duplicate','Copy','Paste','Up','Down','Forward','Backward','Parent','Delete'].includes(c[0])).map(([l,ic,fn,dis])=>h('button',{type:'button',disabled:dis||null,title:l,onclick:fn},sv8(ic),h('span',null,l))),
+  x.append(h('span',{class:'nm8'},h('i',null),elName(t)),...chipsFor(t).filter(c=>['Style words','Type','Whole text','Remove','Duplicate','Copy','Paste','Up','Down','Forward','Backward','Parent','Delete'].includes(c[0])).map(([l,ic,fn,dis])=>h('button',{type:'button',disabled:dis||null,title:l,onclick:fn},sv8(ic),h('span',null,l))),
     h('button',{type:'button',class:'x8',title:'Deselect (Esc)','aria-label':'Deselect',onclick:clearSel},sv8('close')))}
 function updateHistory(){const u=H.idx<=0,r=H.idx>=H.stack.length-1;$('#undo').disabled=u;$('#redo').disabled=r;$$('[data-c8=undo]').forEach(b=>b.disabled=u);$$('[data-c8=redo]').forEach(b=>b.disabled=r)}
 function syncSelectionToFrame(scroll){if(S.sel.kind==='section'&&S.selActive)post({type:'select',section:S.sel.id,key:S.sel.key||S.sel.el||'section',el:S.sel.el,scroll});else post({type:'select',section:null})}
@@ -2472,7 +2492,10 @@ addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.c
   if(d.type==='info'){S.info=d.info||S.info;const a=document.activeElement;if(S.view==='props'&&!(a&&a.closest&&a.closest('#pbody')))renderPanel()}
   else if(d.type==='resize'&&d.section&&secById(S.config,d.section)){const t={sec:secById(S.config,d.section),key:d.key};const obj={};if(d.w!=null)obj.width=Math.round(d.w);if(d.h!=null)obj[d.key==='section'?'minHeight':'height']=Math.round(d.h);stMulti(t,obj);renderPanel();toast('Size set for '+(S.scope==='all'?'all screens':DEVLBL[S.device])+'.')}
   else if(d.type==='layer'&&d.section){const s=secById(S.config,d.section);if(!s)return;commit(c=>{const L=(secById(c,d.section).content.layers||[]).find(l=>l.id===d.id);if(L){['x','y','w','h'].forEach(k=>{if(typeof d[k]==='number'&&isFinite(d[k]))L[k]=Math.round(d[k]*10)/10})}},null);if(S.view==='props'){const a=document.activeElement;if(!(a&&a.closest&&a.closest('#pbody')))renderPanel()}}
-  else if(d.type==='key'){keyCmd(d.key,d.mod,d.shift)}});
+  else if(d.type==='key'){keyCmd(d.key,d.mod,d.shift)}
+  else if(d.type==='textsel'){const was=!!S.tsel;S.tsel=d.none||!d.section||!secById(S.config,d.section)?null:{section:d.section,path:String(d.path),start:Number(d.start)||0,end:Number(d.end)||0,t:String(d.t||'')};
+    if(S.tsel&&!S.selActive){const sec=secById(S.config,d.section);S.sel={kind:'section',id:d.section,el:'section',key:elKeyFor(sec,S.tsel.path)};S.selActive=true;if(S.view!=='props')S.prevView=S.view;S.view='props';app.dataset.view='props'}
+    if(was||S.tsel){renderDock();renderCtx();const a=document.activeElement;if(S.view==='props'&&!(a&&a.closest&&a.closest('#pbody')))renderPanel()}}});
 function keyCmd(k,mod,shift){const t=T8();if(mod&&/^z$/i.test(k)){shift?redo():undo();return true}if(mod&&/^y$/i.test(k)){redo();return true}if(!t){return false}
   if(k==='Escape'){clearSel();return true}if(k==='Delete'||k==='Backspace'){A8.del(t);return true}if(mod&&/^d$/i.test(k)){A8.dup(t);return true}if(mod&&/^c$/i.test(k)){A8.copy(t);return true}if(mod&&/^v$/i.test(k)){A8.paste(t);return true}
   if(t.kind==='layer'&&/^Arrow/.test(k)){const st=shift?5:.5,dx=k==='ArrowLeft'?-st:k==='ArrowRight'?st:0,dy=k==='ArrowUp'?-st:k==='ArrowDown'?st:0;lSetMany(t,{x:Math.round((num(t.layer.x,0)+dx)*10)/10,y:Math.round((num(t.layer.y,0)+dy)*10)/10});return true}return false}

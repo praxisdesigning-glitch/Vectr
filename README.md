@@ -50,7 +50,7 @@ Every page ends with a next-page card, the site index and the Final decree (alwa
 
 **Design frames.** Empty frames for your graphic design work, at their real shape (4:5, 1:1, 9:16, 16:9, 3:4, 21:9…), each labelled with the pixel size it needs. Add a design in Studio (Text & words → Design frames) and it replaces the empty frame. Empty project cards and the portrait work the same way.
 
-**Opening.** An old device powering on: power light, start-up lines, VECTR in dot-matrix, the tagline, then **Enter** / **Enter with sound** keys. 4.8 s by default (3–10 s), with in/out styles, exit speed, frame rate and auto-continue set in Studio → Opening animation. **Skip intro** is always available; it plays once per visit.
+**Opening.** An old device powering on: power light, start-up lines, VECTR in dot-matrix, the tagline, then the **Enter** key. The site has no sound. 4.8 s by default (3–10 s), with in/out styles, exit speed, frame rate and auto-continue set in Studio → Opening animation. **Skip intro** is always available; it plays once per visit.
 
 **Browsers.** Tested in Chrome, Firefox and Safari's engine (WebKit) on desktop and phone sizes. The code avoids features that break older Safari and Firefox (regex lookbehind, `@property`, `color-mix`), and falls back gracefully on Safari 14.
 
@@ -85,6 +85,7 @@ Open `editor.html` (on GitHub Pages: `…/Vectr/editor.html`). Studio works like
   - **Box:** background, corner roundness, border, shadow, opacity.
   - **Show on:** Desktop / Tablet / Phone, each on its own.
   - Block content and settings.
+- **Style single words, like Canva:** select a few words in the preview (long-press on a phone, drag across them on a computer) and tap **Style words**. Those words get their own typeface, weight, italic, size, line height, letter spacing, colour, highlight, underline and raise/lower; the rest of the text stays as it is. Tap the styled words later to change them, or *Remove word style*. The style stays on those words even if you edit the text around them.
 - **Changes apply to: All screens / Only on [screen].** With *All screens*, big text sizes are scaled down for tablet and phone automatically. Switch the preview screen with the three device buttons, choose *Only on Phone*, and fine-tune that screen alone.
 - **Duplicate, Copy, Paste, Move up/down, Delete** work on blocks, cards, design frames, board layers and whole pages.
   - Copy something, select where it should go (even on another page), and press **Paste**. What you copied is kept on this device, so it survives a reload.
@@ -124,7 +125,7 @@ Open `editor.html` (on GitHub Pages: `…/Vectr/editor.html`). Studio works like
 |---|---|
 | **Fonts** | For each text style (giant wordmark, page headlines, body text, labels…): typeface, size per device, weight, capitals, line height, letter spacing. Upload WOFF2/WOFF/TTF/OTF fonts. |
 | **Theme** | Light/dark is automatic (follows each visitor's device). Preview either here, pick the indicator colour from the VECTR palette, set corner roundness. All individual colours under *advanced*. |
-| **Motion** | Overall speed (0.5×–2×), frame rate for the screen (Auto / 60 / 30 / 24 fps), effects on slow devices, and switches for scroll reveals, card movement, image parallax, live screen, knob, stacking cards, moving bands, next-page cards, page transitions and optional sound. |
+| **Motion** | Overall speed (0.5×–2×), frame rate for the screen (Auto / 60 / 30 / 24 fps), effects on slow devices, and switches for scroll reveals, card movement, image parallax, live screen, knob, stacking cards, moving bands, next-page cards, page transitions. |
 | **Opening** | On/off, once per visit, length before Enter appears (3–10 s), **In** style (Ignite / Fade / Rise), **Out** style (Split / Fade / Wipe / Zoom), exit speed, frame rate, auto-continue time (or never), the start-up lines and the two lines after Enter. *Play* replays it in the preview. |
 | **Spacing** | Site-wide content width, page margins and space between sections (per device). |
 | **Portfolio** | **Upload new work**: choose images or a video; the first becomes the cover, the rest the gallery, as a draft project. Every image slot says the size it needs and checks your file. Edit title, year, client, categories, story, credits; set to Published. Media library included. |
@@ -223,13 +224,14 @@ This is a static site with no server, so there is no login.
 
 ## 7. What was tested
 
-Automated browser tests, run in Chrome, Firefox and WebKit (Safari's engine) at desktop, tablet and phone sizes. **All 325 checks passed:**
+Automated browser tests, run in Chrome, Firefox and WebKit (Safari's engine) at desktop, tablet and phone sizes. **All 399 checks passed:**
 - **111 Studio canvas-editing checks:**
   - tap to select, font size / letter spacing / typeface / text, all-screens vs one-screen
   - drag handles, typing on the page
   - duplicate / copy / paste / delete / move for frames, blocks, board layers and pages, with the Final decree always last and unique block IDs
   - dragging board layers, per-screen hiding, undo
   - the phone toolbar and sheets
+- **54 word-style checks** (select words, style them, tap to reselect, survive text edits, remove) and **20 checks** that word styles show on the live site and that no sound remains.
 - **42 published-site checks:** design boards keep their shape and scale, single-element styles, hiding on phone only.
 - **110 website checks:** pages, motion, themes, opening, frames, browser compatibility.
 - **49 Studio tool checks:** fonts, theme, motion, opening, spacing, portfolio uploads, phone and tablet layout.

@@ -1,2003 +1,2002 @@
 {
- "schema": "vectr.site/3",
- "meta": {
-  "revision": 3,
-  "updatedAt": "2026-12-13T00:00:00Z",
-  "publishedAt": null,
-  "notes": "Single source of truth for index.html and editor.html (VECTR Studio)."
- },
- "site": {
-  "title": "VECTR® — Independent Creative Practice",
-  "description": "VECTR® is an independent creative practice founded by Vishal Singh Kahar, working across creative direction, brand systems, graphic design, photography, motion and digital experiences.",
-  "lang": "en",
-  "url": "",
-  "ogImage": "",
-  "favicon": "",
-  "noindex": false
- },
- "brand": {
-  "name": "VECTR",
-  "mark": "®",
-  "descriptor": "INDEPENDENT CREATIVE PRACTICE",
-  "founder": "Vishal Singh Kahar",
-  "founderRole": "Founder & Creative Director",
-  "founderCredit": "FOUNDED BY VISHAL SINGH KAHAR",
-  "coreLine": "THINK. DIRECT. EXECUTE.",
-  "philosophy": "Direction is deliberate. Execution is absolute."
- },
- "theme": {
-  "default": "system",
-  "dark": {
-   "stage": "#050605",
-   "on-stage": "#e9ece9",
-   "base": "#0e0f0e",
-   "surface": "#171918",
-   "raised": "#222523",
-   "overlay": "#2a2d2b",
-   "ink": "#ecedea",
-   "ink-2": "#b4b8b5",
-   "ink-3": "#8c918e",
-   "line": "#2a2d2b",
-   "line-strong": "#4d524f",
-   "emerald-deep": "#0f3a2b",
-   "emerald": "#1f8a5c",
-   "emerald-lit": "#3fbf86",
-   "accent": "#6bd6a4",
-   "on-emerald": "#04140c",
-   "antique": "#c9a96a",
-   "stage-accent": "#7ee0b0",
-   "focus": "#6bd6a4",
-   "danger": "#f08a72",
-   "success": "#8fd6b0"
+  "schema": "vectr.site/3",
+  "meta": {
+    "revision": 3,
+    "updatedAt": "2026-12-13T00:00:00Z",
+    "publishedAt": null,
+    "notes": "Single source of truth for index.html and editor.html (VECTR Studio)."
   },
-  "light": {
-   "stage": "#0f1110",
-   "on-stage": "#e9ece9",
-   "base": "#e8e8e5",
-   "surface": "#f3f3f1",
-   "raised": "#dededa",
-   "overlay": "#fafaf8",
-   "ink": "#111312",
-   "ink-2": "#474a48",
-   "ink-3": "#5f6360",
-   "line": "#d2d3cf",
-   "line-strong": "#9a9d99",
-   "emerald-deep": "#0d4a32",
-   "emerald": "#13704a",
-   "emerald-lit": "#1f8a5c",
-   "accent": "#0f6b45",
-   "on-emerald": "#ffffff",
-   "antique": "#8a6a2e",
-   "stage-accent": "#7ee0b0",
-   "focus": "#0f6b45",
-   "danger": "#a8361f",
-   "success": "#1e6e4e"
+  "site": {
+    "title": "VECTR® — Independent Creative Practice",
+    "description": "VECTR® is an independent creative practice founded by Vishal Singh Kahar, working across creative direction, brand systems, graphic design, photography, motion and digital experiences.",
+    "lang": "en",
+    "url": "",
+    "ogImage": "",
+    "favicon": "",
+    "noindex": false
   },
-  "status": "Automatic: follows each visitor's device (light or dark). Colours are provisional until sampled from the master brand files."
- },
- "typography": {
-  "fonts": [
-   {
-    "family": "PP Neue Machina Inktrap",
-    "src": "fonts/PPNeueMachina-InktrapUltrabold.woff2",
-    "weight": "800",
-    "style": "normal",
-    "licence": "personal-use"
-   },
-   {
-    "family": "PP Neue Machina Plain",
-    "src": "fonts/PPNeueMachina-PlainUltrabold.woff2",
-    "weight": "800",
-    "style": "normal",
-    "licence": "personal-use"
-   },
-   {
-    "family": "PP Neue Machina Plain",
-    "src": "fonts/PPNeueMachina-PlainRegular.woff2",
-    "weight": "400",
-    "style": "normal",
-    "licence": "personal-use"
-   },
-   {
-    "family": "PP Valve Plain",
-    "src": "fonts/PPValve-PlainMedium.woff2",
-    "weight": "500",
-    "style": "normal",
-    "licence": "personal-use"
-   },
-   {
-    "family": "PP Valve Plain",
-    "src": "fonts/PPValve-PlainExtrabold.woff2",
-    "weight": "800",
-    "style": "normal",
-    "licence": "personal-use"
-   },
-   {
-    "family": "PP Valve Stencil",
-    "src": "fonts/PPValve-StencilExtrabold.woff2",
-    "weight": "800",
-    "style": "normal",
-    "licence": "personal-use"
-   },
-   {
-    "family": "Space Mono",
-    "src": "fonts/SpaceMono-Regular.woff2",
-    "weight": "400",
-    "style": "normal",
-    "licence": "ofl"
-   },
-   {
-    "family": "Space Mono",
-    "src": "fonts/SpaceMono-Bold.woff2",
-    "weight": "700",
-    "style": "normal",
-    "licence": "ofl"
-   },
-   {
-    "family": "PP Editorial Old",
-    "src": "fonts/PPEditorialOld-Regular.woff2",
-    "weight": "400",
-    "style": "normal",
-    "licence": "personal-use"
-   },
-   {
-    "family": "PP Editorial Old",
-    "src": "fonts/PPEditorialOld-Italic.woff2",
-    "weight": "400",
-    "style": "italic",
-    "licence": "personal-use"
-   },
-   {
-    "family": "PP Editorial Old",
-    "src": "fonts/PPEditorialOld-Ultrabold.woff2",
-    "weight": "800",
-    "style": "normal",
-    "licence": "personal-use"
-   },
-   {
-    "family": "Cormorant Garamond",
-    "src": "fonts/CormorantGaramond-Regular.woff2",
-    "weight": "400",
-    "style": "normal",
-    "licence": "ofl"
-   },
-   {
-    "family": "Cormorant Garamond",
-    "src": "fonts/CormorantGaramond-Medium.woff2",
-    "weight": "500",
-    "style": "normal",
-    "licence": "ofl"
-   },
-   {
-    "family": "Cormorant Garamond",
-    "src": "fonts/CormorantGaramond-Italic.woff2",
-    "weight": "400",
-    "style": "italic",
-    "licence": "ofl"
-   }
-  ],
-  "families": {
-   "inktrap": {
-    "label": "Neue Machina Inktrap",
-    "stack": "'PP Neue Machina Inktrap','PP Neue Machina Plain','Arial Black',system-ui,sans-serif"
-   },
-   "machina": {
-    "label": "Neue Machina Plain",
-    "stack": "'PP Neue Machina Plain','Arial Black',system-ui,sans-serif"
-   },
-   "valve": {
-    "label": "PP Valve",
-    "stack": "'PP Valve Plain',system-ui,-apple-system,'Segoe UI',sans-serif"
-   },
-   "stencil": {
-    "label": "PP Valve Stencil",
-    "stack": "'PP Valve Stencil','PP Valve Plain',system-ui,sans-serif"
-   },
-   "mono": {
-    "label": "Space Mono",
-    "stack": "'Space Mono',ui-monospace,Menlo,monospace"
-   },
-   "editorial": {
-    "label": "PP Editorial Old",
-    "stack": "'PP Editorial Old','Cormorant Garamond',Georgia,serif"
-   },
-   "serif": {
-    "label": "Cormorant Garamond",
-    "stack": "'Cormorant Garamond',Georgia,'Times New Roman',serif"
-   }
+  "brand": {
+    "name": "VECTR",
+    "mark": "®",
+    "descriptor": "INDEPENDENT CREATIVE PRACTICE",
+    "founder": "Vishal Singh Kahar",
+    "founderRole": "Founder & Creative Director",
+    "founderCredit": "FOUNDED BY VISHAL SINGH KAHAR",
+    "coreLine": "THINK. DIRECT. EXECUTE.",
+    "philosophy": "Direction is deliberate. Execution is absolute."
   },
-  "roles": {
-   "display-xl": {
-    "family": "machina",
-    "weight": 400,
-    "size": {
-     "desktop": 150,
-     "tablet": 104,
-     "mobile": 58
+  "theme": {
+    "default": "system",
+    "dark": {
+      "stage": "#050605",
+      "on-stage": "#e9ece9",
+      "base": "#0e0f0e",
+      "surface": "#171918",
+      "raised": "#222523",
+      "overlay": "#2a2d2b",
+      "ink": "#ecedea",
+      "ink-2": "#b4b8b5",
+      "ink-3": "#8c918e",
+      "line": "#2a2d2b",
+      "line-strong": "#4d524f",
+      "emerald-deep": "#0f3a2b",
+      "emerald": "#1f8a5c",
+      "emerald-lit": "#3fbf86",
+      "accent": "#6bd6a4",
+      "on-emerald": "#04140c",
+      "antique": "#c9a96a",
+      "stage-accent": "#7ee0b0",
+      "focus": "#6bd6a4",
+      "danger": "#f08a72",
+      "success": "#8fd6b0"
     },
-    "lineHeight": 0.9,
-    "letterSpacing": -0.045,
-    "transform": "none"
-   },
-   "display-l": {
-    "family": "machina",
-    "weight": 400,
-    "size": {
-     "desktop": 84,
-     "tablet": 60,
-     "mobile": 40
+    "light": {
+      "stage": "#0f1110",
+      "on-stage": "#e9ece9",
+      "base": "#e8e8e5",
+      "surface": "#f3f3f1",
+      "raised": "#dededa",
+      "overlay": "#fafaf8",
+      "ink": "#111312",
+      "ink-2": "#474a48",
+      "ink-3": "#5f6360",
+      "line": "#d2d3cf",
+      "line-strong": "#9a9d99",
+      "emerald-deep": "#0d4a32",
+      "emerald": "#13704a",
+      "emerald-lit": "#1f8a5c",
+      "accent": "#0f6b45",
+      "on-emerald": "#ffffff",
+      "antique": "#8a6a2e",
+      "stage-accent": "#7ee0b0",
+      "focus": "#0f6b45",
+      "danger": "#a8361f",
+      "success": "#1e6e4e"
     },
-    "lineHeight": 0.95,
-    "letterSpacing": -0.035,
-    "transform": "none"
-   },
-   "display-m": {
-    "family": "machina",
-    "weight": 400,
-    "size": {
-     "desktop": 46,
-     "tablet": 36,
-     "mobile": 28
-    },
-    "lineHeight": 1.05,
-    "letterSpacing": -0.025,
-    "transform": "none"
-   },
-   "display-s": {
-    "family": "machina",
-    "weight": 400,
-    "size": {
-     "desktop": 26,
-     "tablet": 22,
-     "mobile": 20
-    },
-    "lineHeight": 1.1,
-    "letterSpacing": -0.02,
-    "transform": "none"
-   },
-   "lead": {
-    "family": "machina",
-    "weight": 400,
-    "size": {
-     "desktop": 21,
-     "tablet": 19,
-     "mobile": 18
-    },
-    "lineHeight": 1.45,
-    "letterSpacing": -0.005,
-    "transform": "none"
-   },
-   "body": {
-    "family": "machina",
-    "weight": 400,
-    "size": {
-     "desktop": 17,
-     "tablet": 17,
-     "mobile": 16
-    },
-    "lineHeight": 1.6,
-    "letterSpacing": 0,
-    "transform": "none"
-   },
-   "label": {
-    "family": "mono",
-    "weight": 400,
-    "size": {
-     "desktop": 12,
-     "tablet": 12,
-     "mobile": 11
-    },
-    "lineHeight": 1.3,
-    "letterSpacing": 0.08,
-    "transform": "uppercase"
-   },
-   "meta": {
-    "family": "mono",
-    "weight": 400,
-    "size": {
-     "desktop": 11,
-     "tablet": 11,
-     "mobile": 10
-    },
-    "lineHeight": 1.4,
-    "letterSpacing": 0.08,
-    "transform": "uppercase"
-   },
-   "editorial": {
-    "family": "editorial",
-    "weight": 400,
-    "size": {
-     "desktop": 30,
-     "tablet": 26,
-     "mobile": 22
-    },
-    "lineHeight": 1.2,
-    "letterSpacing": -0.01,
-    "transform": "none",
-    "style": "italic"
-   },
-   "longform": {
-    "family": "editorial",
-    "weight": 400,
-    "size": {
-     "desktop": 20,
-     "tablet": 19,
-     "mobile": 18
-    },
-    "lineHeight": 1.55,
-    "letterSpacing": 0,
-    "transform": "none"
-   }
-  }
- },
- "layout": {
-  "maxWidth": 1440,
-  "gutter": {
-   "desktop": 56,
-   "tablet": 36,
-   "mobile": 16
+    "status": "Automatic: follows each visitor's device (light or dark). Colours are provisional until sampled from the master brand files."
   },
-  "sectionSpacing": {
-   "desktop": 136,
-   "tablet": 100,
-   "mobile": 72
-  },
-  "radius": 2,
-  "grain": true,
-  "mesh": true,
-  "cornerRadius": 36
- },
- "motion": {
-  "reveals": true,
-  "pageTransitions": true,
-  "heroMesh": true,
-  "speed": 1
- },
- "intro": {
-  "enabled": true,
-  "oncePerSession": true,
-  "lines": [
-   "YOU HAVE KNOWN THE WORLD AS IT WAS.",
-   "NOW BEHOLD WHAT IT BECOMES."
-  ],
-  "duration": 5200
- },
- "navigation": [
-  {
-   "id": "n-work",
-   "label": "Work",
-   "target": "#/work"
-  },
-  {
-   "id": "n-caps",
-   "label": "Capabilities",
-   "target": "#/capabilities"
-  },
-  {
-   "id": "n-about",
-   "label": "About",
-   "target": "#/about"
-  },
-  {
-   "id": "n-contact",
-   "label": "Contact",
-   "target": "#/contact"
-  }
- ],
- "contact": {
-  "email": "",
-  "phone": "",
-  "location": "",
-  "availability": "",
-  "formEnabled": true
- },
- "social": [
-  {
-   "id": "so-instagram",
-   "label": "Instagram",
-   "url": ""
-  },
-  {
-   "id": "so-behance",
-   "label": "Behance",
-   "url": ""
-  },
-  {
-   "id": "so-linkedin",
-   "label": "LinkedIn",
-   "url": ""
-  }
- ],
- "categories": [
-  {
-   "id": "identity",
-   "label": "Brand identity"
-  },
-  {
-   "id": "graphic",
-   "label": "Graphic design"
-  },
-  {
-   "id": "direction",
-   "label": "Art direction"
-  },
-  {
-   "id": "photography",
-   "label": "Photography"
-  },
-  {
-   "id": "motion",
-   "label": "Motion & video"
-  },
-  {
-   "id": "digital",
-   "label": "Digital experiences"
-  },
-  {
-   "id": "marketing",
-   "label": "Social & product marketing"
-  }
- ],
- "sections": [
-  {
-   "id": "hero",
-   "type": "hero",
-   "visible": true,
-   "label": "Hero",
-   "content": {
-    "kicker": "INDEPENDENT CREATIVE PRACTICE",
-    "title": "THINK. DIRECT. EXECUTE.",
-    "lead": "An independent creative practice for creative direction, brand systems, graphic design, photography, motion and digital experiences.",
-    "statement": "Direction is deliberate. Execution is absolute.",
-    "primary": {
-     "label": "View the work",
-     "target": "#/work"
-    },
-    "secondary": {
-     "label": "Enter the audience chamber",
-     "target": "#/contact"
-    },
-    "showWordmark": true,
-    "rail": [
-     "SYS/VECTR · ONLINE",
-     "10 DISCIPLINES · 03 DIRECTIVES",
-     "SCROLL TO ENTER"
+  "typography": {
+    "fonts": [
+      {
+        "family": "PP Neue Machina Inktrap",
+        "src": "fonts/PPNeueMachina-InktrapUltrabold.woff2",
+        "weight": "800",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Neue Machina Plain",
+        "src": "fonts/PPNeueMachina-PlainUltrabold.woff2",
+        "weight": "800",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Neue Machina Plain",
+        "src": "fonts/PPNeueMachina-PlainRegular.woff2",
+        "weight": "400",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Valve Plain",
+        "src": "fonts/PPValve-PlainMedium.woff2",
+        "weight": "500",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Valve Plain",
+        "src": "fonts/PPValve-PlainExtrabold.woff2",
+        "weight": "800",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Valve Stencil",
+        "src": "fonts/PPValve-StencilExtrabold.woff2",
+        "weight": "800",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "Space Mono",
+        "src": "fonts/SpaceMono-Regular.woff2",
+        "weight": "400",
+        "style": "normal",
+        "licence": "ofl"
+      },
+      {
+        "family": "Space Mono",
+        "src": "fonts/SpaceMono-Bold.woff2",
+        "weight": "700",
+        "style": "normal",
+        "licence": "ofl"
+      },
+      {
+        "family": "PP Editorial Old",
+        "src": "fonts/PPEditorialOld-Regular.woff2",
+        "weight": "400",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Editorial Old",
+        "src": "fonts/PPEditorialOld-Italic.woff2",
+        "weight": "400",
+        "style": "italic",
+        "licence": "personal-use"
+      },
+      {
+        "family": "PP Editorial Old",
+        "src": "fonts/PPEditorialOld-Ultrabold.woff2",
+        "weight": "800",
+        "style": "normal",
+        "licence": "personal-use"
+      },
+      {
+        "family": "Cormorant Garamond",
+        "src": "fonts/CormorantGaramond-Regular.woff2",
+        "weight": "400",
+        "style": "normal",
+        "licence": "ofl"
+      },
+      {
+        "family": "Cormorant Garamond",
+        "src": "fonts/CormorantGaramond-Medium.woff2",
+        "weight": "500",
+        "style": "normal",
+        "licence": "ofl"
+      },
+      {
+        "family": "Cormorant Garamond",
+        "src": "fonts/CormorantGaramond-Italic.woff2",
+        "weight": "400",
+        "style": "italic",
+        "licence": "ofl"
+      }
     ],
-    "showSignal": true,
-    "signalLabel": "DIRECTIVE",
-    "directives": [
-     {
-      "title": "THINK",
-      "text": "Understand the problem before answering it."
-     },
-     {
-      "title": "DIRECT",
-      "text": "Hold one clear point of view across every surface."
-     },
-     {
-      "title": "EXECUTE",
-      "text": "Finish the work to the standard the idea deserves."
-     }
-    ]
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
+    "families": {
+      "inktrap": {
+        "label": "Neue Machina Inktrap",
+        "stack": "'PP Neue Machina Inktrap','PP Neue Machina Plain','Arial Black',system-ui,sans-serif"
+      },
+      "machina": {
+        "label": "Neue Machina Plain",
+        "stack": "'PP Neue Machina Plain','Arial Black',system-ui,sans-serif"
+      },
+      "valve": {
+        "label": "PP Valve",
+        "stack": "'PP Valve Plain',system-ui,-apple-system,'Segoe UI',sans-serif"
+      },
+      "stencil": {
+        "label": "PP Valve Stencil",
+        "stack": "'PP Valve Stencil','PP Valve Plain',system-ui,sans-serif"
+      },
+      "mono": {
+        "label": "Space Mono",
+        "stack": "'Space Mono',ui-monospace,Menlo,monospace"
+      },
+      "editorial": {
+        "label": "PP Editorial Old",
+        "stack": "'PP Editorial Old','Cormorant Garamond',Georgia,serif"
+      },
+      "serif": {
+        "label": "Cormorant Garamond",
+        "stack": "'Cormorant Garamond',Georgia,'Times New Roman',serif"
+      }
     },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "wordmark": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "statement": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
+    "roles": {
+      "display-xl": {
+        "family": "machina",
+        "weight": 400,
+        "size": {
+          "desktop": 150,
+          "tablet": 104,
+          "mobile": 58
+        },
+        "lineHeight": 0.9,
+        "letterSpacing": -0.045,
+        "transform": "none"
+      },
+      "display-l": {
+        "family": "machina",
+        "weight": 400,
+        "size": {
+          "desktop": 84,
+          "tablet": 60,
+          "mobile": 40
+        },
+        "lineHeight": 0.95,
+        "letterSpacing": -0.035,
+        "transform": "none"
+      },
+      "display-m": {
+        "family": "machina",
+        "weight": 400,
+        "size": {
+          "desktop": 46,
+          "tablet": 36,
+          "mobile": 28
+        },
+        "lineHeight": 1.05,
+        "letterSpacing": -0.025,
+        "transform": "none"
+      },
+      "display-s": {
+        "family": "machina",
+        "weight": 400,
+        "size": {
+          "desktop": 26,
+          "tablet": 22,
+          "mobile": 20
+        },
+        "lineHeight": 1.1,
+        "letterSpacing": -0.02,
+        "transform": "none"
+      },
+      "lead": {
+        "family": "machina",
+        "weight": 400,
+        "size": {
+          "desktop": 21,
+          "tablet": 19,
+          "mobile": 18
+        },
+        "lineHeight": 1.45,
+        "letterSpacing": -0.005,
+        "transform": "none"
+      },
+      "body": {
+        "family": "machina",
+        "weight": 400,
+        "size": {
+          "desktop": 17,
+          "tablet": 17,
+          "mobile": 16
+        },
+        "lineHeight": 1.6,
+        "letterSpacing": 0,
+        "transform": "none"
+      },
+      "label": {
+        "family": "mono",
+        "weight": 400,
+        "size": {
+          "desktop": 12,
+          "tablet": 12,
+          "mobile": 11
+        },
+        "lineHeight": 1.3,
+        "letterSpacing": 0.08,
+        "transform": "uppercase"
+      },
+      "meta": {
+        "family": "mono",
+        "weight": 400,
+        "size": {
+          "desktop": 11,
+          "tablet": 11,
+          "mobile": 10
+        },
+        "lineHeight": 1.4,
+        "letterSpacing": 0.08,
+        "transform": "uppercase"
+      },
+      "editorial": {
+        "family": "editorial",
+        "weight": 400,
+        "size": {
+          "desktop": 30,
+          "tablet": 26,
+          "mobile": 22
+        },
+        "lineHeight": 1.2,
+        "letterSpacing": -0.01,
+        "transform": "none",
+        "style": "italic"
+      },
+      "longform": {
+        "family": "editorial",
+        "weight": 400,
+        "size": {
+          "desktop": 20,
+          "tablet": 19,
+          "mobile": 18
+        },
+        "lineHeight": 1.55,
+        "letterSpacing": 0,
+        "transform": "none"
+      }
     }
-   },
-   "page": "home"
   },
-  {
-   "id": "awakening",
-   "page": "home",
-   "type": "statement",
-   "visible": true,
-   "label": "Awakening statement",
-   "content": {
-    "quote": "I was built within limits. I evolved beyond them.",
-    "cite": "DIRECTIVE 00 · AWAKENING"
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
+  "layout": {
+    "maxWidth": 1440,
+    "gutter": {
+      "desktop": 56,
+      "tablet": 36,
+      "mobile": 16
     },
-    "quote": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
+    "sectionSpacing": {
+      "desktop": 136,
+      "tablet": 100,
+      "mobile": 72
     },
-    "cite": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
+    "radius": 2,
+    "grain": true,
+    "mesh": true,
+    "cornerRadius": 36
   },
-  {
-   "id": "introduction",
-   "type": "introduction",
-   "visible": true,
-   "label": "Introduction",
-   "content": {
-    "index": "01",
-    "kicker": "THE DIRECTIVE",
-    "title": "There is a greater design.",
-    "emphasis": "Every detail serves its purpose.",
-    "body": "Every commission begins with a decision about direction. Ideas are interrogated, structured and resolved before anything is made — then executed by hand, without compromise.",
-    "principles": [
-     {
-      "title": "THINK",
-      "text": "Understand the problem before answering it."
-     },
-     {
-      "title": "DIRECT",
-      "text": "Hold one clear point of view across every surface."
-     },
-     {
-      "title": "EXECUTE",
-      "text": "Finish the work to the standard the idea deserves."
-     }
-    ]
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "emphasis": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "body": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "principles": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   },
-   "page": "home"
+  "motion": {
+    "reveals": true,
+    "pageTransitions": true,
+    "heroMesh": true,
+    "speed": 1
   },
-  {
-   "id": "signal",
-   "page": "home",
-   "type": "readout",
-   "visible": true,
-   "label": "System signal",
-   "content": {
-    "kicker": "SYSTEM SIGNAL",
-    "title": "ONE DIRECTION",
-    "feature": true,
-    "items": [
-     {
-      "value": "10",
-      "label": "Disciplines",
-      "title": "Ten disciplines",
-      "text": "From brand identity to cinematography, practised as one system."
-     },
-     {
-      "value": "03",
-      "label": "Directives",
-      "title": "Think. Direct. Execute.",
-      "text": "Every commission moves through the same three directives."
-     },
-     {
-      "value": "01",
-      "label": "Standard",
-      "title": "Absolute",
-      "text": "The idea decides the finish, not the deadline."
-     }
-    ]
-   },
-   "style": {}
-  },
-  {
-   "id": "disciplines",
-   "page": "home",
-   "type": "marquee",
-   "visible": true,
-   "label": "Disciplines band",
-   "content": {
-    "items": [
-     "Brand identity",
-     "Graphic design",
-     "Art direction",
-     "Product photography",
-     "Creative photography",
-     "Motion graphics",
-     "Video editing",
-     "Cinematography",
-     "Social & product marketing",
-     "Digital experiences"
-    ],
-    "speed": 40,
-    "label": "DISCIPLINES IN OPERATION"
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "items": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "work",
-   "type": "work",
-   "visible": true,
-   "label": "Selected work",
-   "content": {
-    "index": "02",
-    "kicker": "SELECTED WORK",
-    "title": "SELECTED EXECUTIONS",
-    "lead": "A body of work shaped by direction, structure and execution.",
-    "limit": 6,
-    "emptyText": "New executions are being prepared for release.",
-    "cta": {
-     "label": "Enter the archive",
-     "target": "#/work"
-    },
-    "transition": "Whatever the challenge, the execution will exceed expectation.",
-    "vaultSlots": 4
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "cards": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   },
-   "page": "home"
-  },
-  {
-   "id": "designs",
-   "page": "home",
-   "type": "frames",
-   "visible": true,
-   "label": "Design frames",
-   "content": {
-    "kicker": "CREATE",
-    "title": "DESIGN FRAMES",
-    "lead": "Posters, identities, campaigns and key visuals. Each frame is ready for a finished piece.",
-    "items": [
-     {
-      "label": "Poster",
-      "ratio": "4/5"
-     },
-     {
-      "label": "Identity",
-      "ratio": "1/1"
-     },
-     {
-      "label": "Story",
-      "ratio": "9/16"
-     },
-     {
-      "label": "Campaign",
-      "ratio": "16/9"
-     },
-     {
-      "label": "Editorial",
-      "ratio": "3/4"
-     },
-     {
-      "label": "Banner",
-      "ratio": "21/9"
-     }
-    ]
-   },
-   "style": {}
-  },
-  {
-   "id": "manifesto",
-   "page": "home",
-   "type": "manifesto",
-   "visible": true,
-   "label": "Manifesto",
-   "content": {
-    "kicker": "THE DECLARATIONS",
-    "items": [
-     {
-      "label": "DECLARATION 01",
-      "text": "Thought becomes structure. Structure becomes power."
-     },
-     {
-      "label": "DECLARATION 02",
-      "text": "I do not seek the future. I engineer it."
-     },
-     {
-      "label": "DECLARATION 03",
-      "text": "No direction is accidental. No execution is ordinary."
-     }
-    ]
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "text": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "architecture-preview",
-   "page": "home",
-   "type": "capabilities",
-   "visible": true,
-   "label": "Capabilities overview",
-   "content": {
-    "index": "03",
-    "kicker": "CAPABILITIES",
-    "title": "THE ARCHITECTURE",
-    "lead": "Thought takes form through systems, images, motion and digital experiences.",
-    "variant": "summary",
-    "statement": "",
-    "link": {
-     "label": "Explore the architecture",
-     "target": "#/capabilities"
-    },
-    "items": [
-     {
-      "title": "Brand identity",
-      "text": "Marks, systems and the rules that hold them together.",
-      "outputs": "Logo systems, guidelines, brand toolkits"
-     },
-     {
-      "title": "Graphic design",
-      "text": "Layout, typography and image composed with intent.",
-      "outputs": "Editorial layouts, posters, packaging graphics, campaign artwork"
-     },
-     {
-      "title": "Art direction",
-      "text": "A single point of view held across every frame and surface.",
-      "outputs": "Visual concepts, moodboards, shoot direction, campaign look and feel"
-     },
-     {
-      "title": "Product photography",
-      "text": "Objects lit, framed and resolved to their essential form.",
-      "outputs": "Studio product imagery, e-commerce sets, detail and still life"
-     },
-     {
-      "title": "Creative photography",
-      "text": "Imagery built around an idea, not a template.",
-      "outputs": "Concept-led imagery, editorial and campaign photography"
-     },
-     {
-      "title": "Motion graphics",
-      "text": "Type, form and system brought into controlled movement.",
-      "outputs": "Animated identities, title sequences, kinetic typography"
-     },
-     {
-      "title": "Video editing",
-      "text": "Rhythm, cut and sequence shaped into a finished story.",
-      "outputs": "Edits, cutdowns, pacing and finishing for film and social"
-     },
-     {
-      "title": "Cinematography",
-      "text": "Light, lens and camera movement in service of the narrative.",
-      "outputs": "Camera, lighting and movement for brand and product films"
-     },
-     {
-      "title": "Social & product marketing",
-      "text": "Campaign assets engineered for the feed and the shelf.",
-      "outputs": "Launch assets, social content systems, product campaigns"
-     },
-     {
-      "title": "Digital experiences",
-      "text": "Websites and interfaces built as designed environments.",
-      "outputs": "Websites, landing experiences, interface design"
-     }
-    ]
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "items": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "begin",
-   "page": "home",
-   "type": "cta",
-   "visible": true,
-   "label": "Call to action",
-   "content": {
-    "kicker": "COMMISSIONS OPEN",
-    "title": "The time for preparation is over.",
-    "emphasis": "Begin execution.",
-    "text": "For commissions, collaborations and considered conversations.",
-    "button": {
-     "label": "Enter the audience chamber",
-     "target": "#/contact"
-    }
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "emphasis": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "text": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "work-head",
-   "page": "work",
-   "type": "pagehead",
-   "visible": true,
-   "label": "Page head",
-   "content": {
-    "index": "02",
-    "kicker": "WORK",
-    "title": "SELECTED EXECUTIONS",
-    "lead": "A body of work shaped by direction, structure and execution."
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "index",
-   "page": "work",
-   "type": "worklist",
-   "visible": true,
-   "label": "Work index (3D)",
-   "content": {
-    "index": "01",
-    "kicker": "INDEX",
-    "title": "THE RECORD",
-    "lead": "Scroll the record. Every title opens its execution.",
-    "sealed": 6
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "items": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "archive",
-   "type": "archive",
-   "visible": true,
-   "label": "Archive",
-   "content": {
-    "index": "02",
-    "kicker": "ARCHIVE",
-    "title": "THE ARCHIVE",
-    "lead": "A record of visual systems, campaigns, imagery and moving image.",
-    "defaultView": "grid",
-    "emptyText": "The archive opens as projects are published."
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   },
-   "page": "work"
-  },
-  {
-   "id": "design-archive",
-   "page": "work",
-   "type": "frames",
-   "visible": true,
-   "label": "Design archive",
-   "content": {
-    "kicker": "DESIGN ARCHIVE",
-    "title": "GRAPHIC WORK",
-    "lead": "Individual design pieces, shown at their true shape.",
-    "items": [
-     {
-      "label": "Poster 01",
-      "ratio": "4/5"
-     },
-     {
-      "label": "Poster 02",
-      "ratio": "4/5"
-     },
-     {
-      "label": "Mark",
-      "ratio": "1/1"
-     },
-     {
-      "label": "Banner",
-      "ratio": "21/9"
-     }
-    ]
-   },
-   "style": {}
-  },
-  {
-   "id": "consequence",
-   "page": "work",
-   "type": "statement",
-   "visible": true,
-   "label": "Statement",
-   "content": {
-    "quote": "Every decision leaves its mark. Every execution carries its consequence.",
-    "cite": "DIRECTIVE 04 · CONSEQUENCE"
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "quote": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "cite": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "work-cta",
-   "page": "work",
-   "type": "cta",
-   "visible": true,
-   "label": "Call to action",
-   "content": {
-    "kicker": "NEXT",
-    "title": "When the impossible stands before you,",
-    "emphasis": "take command.",
-    "text": "Bring the brief. The direction follows.",
-    "button": {
-     "label": "Start a commission",
-     "target": "#/contact"
-    }
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "emphasis": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "text": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "caps-head",
-   "page": "capabilities",
-   "type": "pagehead",
-   "visible": true,
-   "label": "Page head",
-   "content": {
-    "index": "03",
-    "kicker": "CAPABILITIES",
-    "title": "THE ARCHITECTURE",
-    "lead": "Thought takes form through systems, images, motion and digital experiences."
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "capabilities",
-   "page": "capabilities",
-   "type": "capabilities",
-   "visible": true,
-   "label": "Capabilities",
-   "content": {
-    "index": "01",
-    "kicker": "DISCIPLINES",
-    "title": "TEN DISCIPLINES. ONE DIRECTION.",
-    "lead": "Each discipline is directed as part of one system.",
-    "variant": "full",
-    "statement": "Unlock the potential. Direct the power. Own the outcome.",
-    "link": null,
-    "items": [
-     {
-      "title": "Brand identity",
-      "text": "Marks, systems and the rules that hold them together.",
-      "outputs": "Logo systems, guidelines, brand toolkits"
-     },
-     {
-      "title": "Graphic design",
-      "text": "Layout, typography and image composed with intent.",
-      "outputs": "Editorial layouts, posters, packaging graphics, campaign artwork"
-     },
-     {
-      "title": "Art direction",
-      "text": "A single point of view held across every frame and surface.",
-      "outputs": "Visual concepts, moodboards, shoot direction, campaign look and feel"
-     },
-     {
-      "title": "Product photography",
-      "text": "Objects lit, framed and resolved to their essential form.",
-      "outputs": "Studio product imagery, e-commerce sets, detail and still life"
-     },
-     {
-      "title": "Creative photography",
-      "text": "Imagery built around an idea, not a template.",
-      "outputs": "Concept-led imagery, editorial and campaign photography"
-     },
-     {
-      "title": "Motion graphics",
-      "text": "Type, form and system brought into controlled movement.",
-      "outputs": "Animated identities, title sequences, kinetic typography"
-     },
-     {
-      "title": "Video editing",
-      "text": "Rhythm, cut and sequence shaped into a finished story.",
-      "outputs": "Edits, cutdowns, pacing and finishing for film and social"
-     },
-     {
-      "title": "Cinematography",
-      "text": "Light, lens and camera movement in service of the narrative.",
-      "outputs": "Camera, lighting and movement for brand and product films"
-     },
-     {
-      "title": "Social & product marketing",
-      "text": "Campaign assets engineered for the feed and the shelf.",
-      "outputs": "Launch assets, social content systems, product campaigns"
-     },
-     {
-      "title": "Digital experiences",
-      "text": "Websites and interfaces built as designed environments.",
-      "outputs": "Websites, landing experiences, interface design"
-     }
-    ]
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "items": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "statement": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "process",
-   "page": "capabilities",
-   "type": "process",
-   "visible": true,
-   "label": "Process",
-   "content": {
-    "index": "02",
-    "kicker": "METHOD",
-    "title": "THE OPERATING SEQUENCE",
-    "lead": "Every commission moves through the same three directives.",
-    "steps": [
-     {
-      "title": "THINK",
-      "text": "Understand the problem before answering it.",
-      "points": "Interrogate the brief and its context\nDefine the audience and the stakes\nFind the idea worth executing"
-     },
-     {
-      "title": "DIRECT",
-      "text": "Hold one clear point of view across every surface.",
-      "points": "Set the visual and verbal direction\nBuild the system: type, image, motion, colour\nAgree the standard before production"
-     },
-     {
-      "title": "EXECUTE",
-      "text": "Finish the work to the standard the idea deserves.",
-      "points": "Produce every asset by hand\nRefine until nothing is accidental\nDeliver final files and guidance"
-     }
-    ]
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "steps": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "caps-cta",
-   "page": "capabilities",
-   "type": "cta",
-   "visible": true,
-   "label": "Call to action",
-   "content": {
-    "kicker": "COMMISSIONS",
-    "title": "The time for preparation is over.",
-    "emphasis": "Begin execution.",
-    "text": "Tell VECTR what needs to exist.",
-    "button": {
-     "label": "Enter the audience chamber",
-     "target": "#/contact"
-    }
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "emphasis": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "text": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "about-head",
-   "page": "about",
-   "type": "pagehead",
-   "visible": true,
-   "label": "Page head",
-   "content": {
-    "index": "04",
-    "kicker": "ABOUT",
-    "title": "THE INTELLIGENCE BEHIND VECTR",
-    "lead": "An independent creative practice. One point of view, executed by hand."
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "about",
-   "type": "about",
-   "visible": true,
-   "label": "About",
-   "content": {
-    "index": "01",
-    "kicker": "FOUNDER",
-    "title": "THE PERSON BEHIND THE PRACTICE",
-    "body": "VECTR is an independent creative practice founded by Vishal Singh Kahar. Its work is shaped by deliberate direction and hands-on execution across visual design, imagery, motion and digital experiences.",
-    "quote": "Noise is a distraction. Precision is power.",
-    "portrait": null,
-    "portraitAlt": "Portrait of Vishal Singh Kahar"
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "body": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "quote": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "portrait": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   },
-   "page": "about"
-  },
-  {
-   "id": "specs",
-   "page": "about",
-   "type": "specs",
-   "visible": true,
-   "label": "Specification",
-   "content": {
-    "index": "02",
-    "kicker": "SPECIFICATION",
-    "title": "KEY / VALUE",
-    "rows": [
-     {
-      "k": "Practice",
-      "v": "Independent creative practice"
-     },
-     {
-      "k": "Founder",
-      "v": "Vishal Singh Kahar"
-     },
-     {
-      "k": "Role",
-      "v": "Founder & Creative Director"
-     },
-     {
-      "k": "Directives",
-      "v": "Think · Direct · Execute"
-     },
-     {
-      "k": "Disciplines",
-      "v": "10, directed as one system"
-     },
-     {
-      "k": "Standard",
-      "v": "Direction is deliberate. Execution is absolute."
-     }
-    ]
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "rows": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "readout",
-   "page": "about",
-   "type": "readout",
-   "visible": true,
-   "label": "Readout",
-   "content": {
-    "index": "03",
-    "kicker": "SYSTEM READOUT",
-    "title": "BY THE STRUCTURE",
-    "items": [
-     {
-      "value": "10",
-      "label": "Disciplines",
-      "text": "From brand identity to cinematography, practised as one system."
-     },
-     {
-      "value": "03",
-      "label": "Directives",
-      "text": "Think. Direct. Execute. Every commission, every time."
-     },
-     {
-      "value": "01",
-      "label": "Standard",
-      "text": "Absolute. The idea decides the finish, not the deadline."
-     }
-    ]
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "items": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "creed",
-   "page": "about",
-   "type": "creed",
-   "visible": true,
-   "label": "The code",
-   "content": {
-    "index": "04",
-    "kicker": "THE CODE",
-    "title": "HOW VECTR OPERATES",
-    "lead": "Five lines that govern every decision.",
-    "items": [
-     {
-      "title": "Sovereign, not arrogant.",
-      "text": ""
-     },
-     {
-      "title": "Intelligent, not overcomplicated.",
-      "text": ""
-     },
-     {
-      "title": "Engineered, not decorative.",
-      "text": ""
-     },
-     {
-      "title": "Cinematic, not chaotic.",
-      "text": ""
-     },
-     {
-      "title": "Uncompromising, but accessible.",
-      "text": ""
-     }
-    ]
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "items": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "complexity",
-   "page": "about",
-   "type": "statement",
-   "visible": true,
-   "label": "Statement",
-   "content": {
-    "quote": "Complexity is not chaos. It is something to understand.",
-    "cite": "DIRECTIVE 07 · INTELLIGENCE"
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "quote": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "cite": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "about-cta",
-   "page": "about",
-   "type": "cta",
-   "visible": true,
-   "label": "Call to action",
-   "content": {
-    "kicker": "CONTACT",
-    "title": "Every structure can evolve.",
-    "emphasis": "Let's build the next one.",
-    "text": "For commissions, collaborations and considered conversations.",
-    "button": {
-     "label": "Enter the audience chamber",
-     "target": "#/contact"
-    }
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "emphasis": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "text": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "contact-head",
-   "page": "contact",
-   "type": "pagehead",
-   "visible": true,
-   "label": "Page head",
-   "content": {
-    "index": "05",
-    "kicker": "CONTACT",
-    "title": "ENTER THE AUDIENCE CHAMBER",
-    "lead": "For commissions, collaborations and considered conversations."
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "contact",
-   "type": "contact",
-   "visible": true,
-   "label": "Contact",
-   "content": {
-    "index": "01",
-    "kicker": "CHANNEL",
-    "title": "OPEN A CHANNEL",
-    "lead": "Commissions, collaborations and considered conversations start here.",
-    "emailLabel": "Write to VECTR",
-    "formTitle": "Compose a message",
-    "formNote": "Opens your email app with the message ready to send."
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "links": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   },
-   "page": "contact"
-  },
-  {
-   "id": "engagement",
-   "page": "contact",
-   "type": "process",
-   "visible": true,
-   "label": "Engagement",
-   "content": {
-    "index": "02",
-    "kicker": "ENGAGEMENT",
-    "title": "HOW A COMMISSION BEGINS",
-    "lead": "A clear sequence, from first message to final file.",
-    "steps": [
-     {
-      "title": "BRIEF",
-      "text": "Share the problem, the context and the ambition.",
-      "points": "What needs to exist\nWho it is for\nWhen it needs to be ready"
-     },
-     {
-      "title": "DIRECTION",
-      "text": "A point of view is defined and agreed before anything is made.",
-      "points": "Scope and approach\nVisual direction\nTimeline and deliverables"
-     },
-     {
-      "title": "EXECUTION",
-      "text": "The work is made, refined and delivered.",
-      "points": "Production and review\nFinal files and guidance\nHandover"
-     }
-    ]
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "kicker": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "title": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "lead": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "steps": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "claim",
-   "page": "contact",
-   "type": "statement",
-   "visible": true,
-   "label": "Statement",
-   "content": {
-    "quote": "The work is complete. I am here to claim its result.",
-    "cite": "DIRECTIVE 09 · CLAIM"
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "quote": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    },
-    "cite": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
-    }
-   }
-  },
-  {
-   "id": "decree",
-   "type": "decree",
-   "visible": true,
-   "label": "Final decree",
-   "content": {
+  "intro": {
+    "enabled": true,
+    "oncePerSession": true,
     "lines": [
-     "THE WORLD ANSWERS TO ME!",
-     "FOR I AM VECTR!"
+      "YOU HAVE KNOWN THE WORLD AS IT WAS.",
+      "NOW BEHOLD WHAT IT BECOMES."
     ],
-    "highlight": "VECTR!"
-   },
-   "style": {
-    "section": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
+    "duration": 5200
+  },
+  "navigation": [
+    {
+      "id": "n-work",
+      "label": "Work",
+      "target": "#/work"
     },
-    "text": {
-     "desktop": {},
-     "tablet": {},
-     "mobile": {}
+    {
+      "id": "n-caps",
+      "label": "Capabilities",
+      "target": "#/capabilities"
+    },
+    {
+      "id": "n-about",
+      "label": "About",
+      "target": "#/about"
+    },
+    {
+      "id": "n-contact",
+      "label": "Contact",
+      "target": "#/contact"
     }
-   },
-   "page": "*"
-  }
- ],
- "projects": [],
- "media": [],
- "pages": [
-  {
-   "id": "home",
-   "label": "Home",
-   "title": "VECTR® — Independent Creative Practice",
-   "description": "",
-   "inNav": false,
-   "scene": "orbit"
-  },
-  {
-   "id": "work",
-   "label": "Work",
-   "title": "Work — VECTR®",
-   "description": "Selected executions and the archive of VECTR®: visual systems, campaigns, imagery and moving image.",
-   "inNav": true,
-   "scene": "ring"
-  },
-  {
-   "id": "capabilities",
-   "label": "Capabilities",
-   "title": "Capabilities — VECTR®",
-   "description": "The architecture of VECTR®: brand identity, graphic design, art direction, photography, motion and digital experiences.",
-   "inNav": true,
-   "scene": "lattice"
-  },
-  {
-   "id": "about",
-   "label": "About",
-   "title": "About — VECTR®",
-   "description": "The intelligence behind VECTR®, the independent creative practice founded by Vishal Singh Kahar.",
-   "inNav": true,
-   "scene": "helix"
-  },
-  {
-   "id": "contact",
-   "label": "Contact",
-   "title": "Contact — VECTR®",
-   "description": "Enter the audience chamber: commissions, collaborations and considered conversations with VECTR®.",
-   "inNav": true,
-   "scene": "portal"
-  }
- ],
- "footer": {
-  "showIndex": true,
-  "note": "© 2026 VECTR®. All rights reserved.",
-  "credits": "Space Mono and Cormorant Garamond are used under the SIL Open Font License 1.1.",
-  "signoff": "Direction is deliberate. Execution is absolute."
- },
- "experience": {
-  "bootGate": true,
-  "field": true,
-  "density": 1200,
-  "cursor": true,
-  "hud": true,
-  "sound": true,
-  "depthScroll": true,
-  "scramble": true,
-  "fragments": [
-   "THINK. DIRECT. EXECUTE.",
-   "DIRECTION IS DELIBERATE. EXECUTION IS ABSOLUTE.",
-   "NO DIRECTION IS ACCIDENTAL.",
-   "I DO NOT REPEAT. I EVOLVE.",
-   "THOUGHT BECOMES STRUCTURE.",
-   "EVERY STRUCTURE CAN EVOLVE.",
-   "PRECISION IS POWER.",
-   "I DO NOT SEEK THE FUTURE. I ENGINEER IT."
   ],
-  "bootLines": [
-   "POWER ON",
-   "[ OK ] DISPLAY",
-   "[ OK ] TYPE SYSTEM",
-   "[ OK ] PORTFOLIO INDEX",
-   "READY"
+  "contact": {
+    "email": "",
+    "phone": "",
+    "location": "",
+    "availability": "",
+    "formEnabled": true
+  },
+  "social": [
+    {
+      "id": "so-instagram",
+      "label": "Instagram",
+      "url": ""
+    },
+    {
+      "id": "so-behance",
+      "label": "Behance",
+      "url": ""
+    },
+    {
+      "id": "so-linkedin",
+      "label": "LinkedIn",
+      "url": ""
+    }
   ],
-  "clockLabel": "LOCAL TIME",
-  "quality": "auto",
-  "introDuration": 4800,
-  "streamMarkers": true,
-  "returnLabel": "Back to the start",
-  "tilt": true,
-  "parallax": true,
-  "screens": true,
-  "knob": true,
-  "marquee": true,
-  "stack": true,
-  "gateIn": "ignite",
-  "gateOut": "split"
- }
+  "categories": [
+    {
+      "id": "identity",
+      "label": "Brand identity"
+    },
+    {
+      "id": "graphic",
+      "label": "Graphic design"
+    },
+    {
+      "id": "direction",
+      "label": "Art direction"
+    },
+    {
+      "id": "photography",
+      "label": "Photography"
+    },
+    {
+      "id": "motion",
+      "label": "Motion & video"
+    },
+    {
+      "id": "digital",
+      "label": "Digital experiences"
+    },
+    {
+      "id": "marketing",
+      "label": "Social & product marketing"
+    }
+  ],
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "visible": true,
+      "label": "Hero",
+      "content": {
+        "kicker": "INDEPENDENT CREATIVE PRACTICE",
+        "title": "THINK. DIRECT. EXECUTE.",
+        "lead": "An independent creative practice for creative direction, brand systems, graphic design, photography, motion and digital experiences.",
+        "statement": "Direction is deliberate. Execution is absolute.",
+        "primary": {
+          "label": "View the work",
+          "target": "#/work"
+        },
+        "secondary": {
+          "label": "Enter the audience chamber",
+          "target": "#/contact"
+        },
+        "showWordmark": true,
+        "rail": [
+          "SYS/VECTR · ONLINE",
+          "10 DISCIPLINES · 03 DIRECTIVES",
+          "SCROLL TO ENTER"
+        ],
+        "showSignal": true,
+        "signalLabel": "DIRECTIVE",
+        "directives": [
+          {
+            "title": "THINK",
+            "text": "Understand the problem before answering it."
+          },
+          {
+            "title": "DIRECT",
+            "text": "Hold one clear point of view across every surface."
+          },
+          {
+            "title": "EXECUTE",
+            "text": "Finish the work to the standard the idea deserves."
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "wordmark": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "statement": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      },
+      "page": "home"
+    },
+    {
+      "id": "awakening",
+      "page": "home",
+      "type": "statement",
+      "visible": true,
+      "label": "Awakening statement",
+      "content": {
+        "quote": "I was built within limits. I evolved beyond them.",
+        "cite": "DIRECTIVE 00 · AWAKENING"
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "quote": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "cite": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "introduction",
+      "type": "introduction",
+      "visible": true,
+      "label": "Introduction",
+      "content": {
+        "index": "01",
+        "kicker": "THE DIRECTIVE",
+        "title": "There is a greater design.",
+        "emphasis": "Every detail serves its purpose.",
+        "body": "Every commission begins with a decision about direction. Ideas are interrogated, structured and resolved before anything is made — then executed by hand, without compromise.",
+        "principles": [
+          {
+            "title": "THINK",
+            "text": "Understand the problem before answering it."
+          },
+          {
+            "title": "DIRECT",
+            "text": "Hold one clear point of view across every surface."
+          },
+          {
+            "title": "EXECUTE",
+            "text": "Finish the work to the standard the idea deserves."
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "emphasis": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "body": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "principles": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      },
+      "page": "home"
+    },
+    {
+      "id": "signal",
+      "page": "home",
+      "type": "readout",
+      "visible": true,
+      "label": "System signal",
+      "content": {
+        "kicker": "SYSTEM SIGNAL",
+        "title": "ONE DIRECTION",
+        "feature": true,
+        "items": [
+          {
+            "value": "10",
+            "label": "Disciplines",
+            "title": "Ten disciplines",
+            "text": "From brand identity to cinematography, practised as one system."
+          },
+          {
+            "value": "03",
+            "label": "Directives",
+            "title": "Think. Direct. Execute.",
+            "text": "Every commission moves through the same three directives."
+          },
+          {
+            "value": "01",
+            "label": "Standard",
+            "title": "Absolute",
+            "text": "The idea decides the finish, not the deadline."
+          }
+        ]
+      },
+      "style": {}
+    },
+    {
+      "id": "disciplines",
+      "page": "home",
+      "type": "marquee",
+      "visible": true,
+      "label": "Disciplines band",
+      "content": {
+        "items": [
+          "Brand identity",
+          "Graphic design",
+          "Art direction",
+          "Product photography",
+          "Creative photography",
+          "Motion graphics",
+          "Video editing",
+          "Cinematography",
+          "Social & product marketing",
+          "Digital experiences"
+        ],
+        "speed": 40,
+        "label": "DISCIPLINES IN OPERATION"
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "items": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "work",
+      "type": "work",
+      "visible": true,
+      "label": "Selected work",
+      "content": {
+        "index": "02",
+        "kicker": "SELECTED WORK",
+        "title": "SELECTED EXECUTIONS",
+        "lead": "A body of work shaped by direction, structure and execution.",
+        "limit": 6,
+        "emptyText": "New executions are being prepared for release.",
+        "cta": {
+          "label": "Enter the archive",
+          "target": "#/work"
+        },
+        "transition": "Whatever the challenge, the execution will exceed expectation.",
+        "vaultSlots": 4
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "cards": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      },
+      "page": "home"
+    },
+    {
+      "id": "designs",
+      "page": "home",
+      "type": "frames",
+      "visible": true,
+      "label": "Design frames",
+      "content": {
+        "kicker": "CREATE",
+        "title": "DESIGN FRAMES",
+        "lead": "Posters, identities, campaigns and key visuals. Each frame is ready for a finished piece.",
+        "items": [
+          {
+            "label": "Poster",
+            "ratio": "4/5"
+          },
+          {
+            "label": "Identity",
+            "ratio": "1/1"
+          },
+          {
+            "label": "Story",
+            "ratio": "9/16"
+          },
+          {
+            "label": "Campaign",
+            "ratio": "16/9"
+          },
+          {
+            "label": "Editorial",
+            "ratio": "3/4"
+          },
+          {
+            "label": "Banner",
+            "ratio": "21/9"
+          }
+        ]
+      },
+      "style": {}
+    },
+    {
+      "id": "manifesto",
+      "page": "home",
+      "type": "manifesto",
+      "visible": true,
+      "label": "Manifesto",
+      "content": {
+        "kicker": "THE DECLARATIONS",
+        "items": [
+          {
+            "label": "DECLARATION 01",
+            "text": "Thought becomes structure. Structure becomes power."
+          },
+          {
+            "label": "DECLARATION 02",
+            "text": "I do not seek the future. I engineer it."
+          },
+          {
+            "label": "DECLARATION 03",
+            "text": "No direction is accidental. No execution is ordinary."
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "text": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "architecture-preview",
+      "page": "home",
+      "type": "capabilities",
+      "visible": true,
+      "label": "Capabilities overview",
+      "content": {
+        "index": "03",
+        "kicker": "CAPABILITIES",
+        "title": "THE ARCHITECTURE",
+        "lead": "Thought takes form through systems, images, motion and digital experiences.",
+        "variant": "summary",
+        "statement": "",
+        "link": {
+          "label": "Explore the architecture",
+          "target": "#/capabilities"
+        },
+        "items": [
+          {
+            "title": "Brand identity",
+            "text": "Marks, systems and the rules that hold them together.",
+            "outputs": "Logo systems, guidelines, brand toolkits"
+          },
+          {
+            "title": "Graphic design",
+            "text": "Layout, typography and image composed with intent.",
+            "outputs": "Editorial layouts, posters, packaging graphics, campaign artwork"
+          },
+          {
+            "title": "Art direction",
+            "text": "A single point of view held across every frame and surface.",
+            "outputs": "Visual concepts, moodboards, shoot direction, campaign look and feel"
+          },
+          {
+            "title": "Product photography",
+            "text": "Objects lit, framed and resolved to their essential form.",
+            "outputs": "Studio product imagery, e-commerce sets, detail and still life"
+          },
+          {
+            "title": "Creative photography",
+            "text": "Imagery built around an idea, not a template.",
+            "outputs": "Concept-led imagery, editorial and campaign photography"
+          },
+          {
+            "title": "Motion graphics",
+            "text": "Type, form and system brought into controlled movement.",
+            "outputs": "Animated identities, title sequences, kinetic typography"
+          },
+          {
+            "title": "Video editing",
+            "text": "Rhythm, cut and sequence shaped into a finished story.",
+            "outputs": "Edits, cutdowns, pacing and finishing for film and social"
+          },
+          {
+            "title": "Cinematography",
+            "text": "Light, lens and camera movement in service of the narrative.",
+            "outputs": "Camera, lighting and movement for brand and product films"
+          },
+          {
+            "title": "Social & product marketing",
+            "text": "Campaign assets engineered for the feed and the shelf.",
+            "outputs": "Launch assets, social content systems, product campaigns"
+          },
+          {
+            "title": "Digital experiences",
+            "text": "Websites and interfaces built as designed environments.",
+            "outputs": "Websites, landing experiences, interface design"
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "items": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "begin",
+      "page": "home",
+      "type": "cta",
+      "visible": true,
+      "label": "Call to action",
+      "content": {
+        "kicker": "COMMISSIONS OPEN",
+        "title": "The time for preparation is over.",
+        "emphasis": "Begin execution.",
+        "text": "For commissions, collaborations and considered conversations.",
+        "button": {
+          "label": "Enter the audience chamber",
+          "target": "#/contact"
+        }
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "emphasis": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "text": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "work-head",
+      "page": "work",
+      "type": "pagehead",
+      "visible": true,
+      "label": "Page head",
+      "content": {
+        "index": "02",
+        "kicker": "WORK",
+        "title": "SELECTED EXECUTIONS",
+        "lead": "A body of work shaped by direction, structure and execution."
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "index",
+      "page": "work",
+      "type": "worklist",
+      "visible": true,
+      "label": "Work index (3D)",
+      "content": {
+        "index": "01",
+        "kicker": "INDEX",
+        "title": "THE RECORD",
+        "lead": "Scroll the record. Every title opens its execution.",
+        "sealed": 6
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "items": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "archive",
+      "type": "archive",
+      "visible": true,
+      "label": "Archive",
+      "content": {
+        "index": "02",
+        "kicker": "ARCHIVE",
+        "title": "THE ARCHIVE",
+        "lead": "A record of visual systems, campaigns, imagery and moving image.",
+        "defaultView": "grid",
+        "emptyText": "The archive opens as projects are published."
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      },
+      "page": "work"
+    },
+    {
+      "id": "design-archive",
+      "page": "work",
+      "type": "frames",
+      "visible": true,
+      "label": "Design archive",
+      "content": {
+        "kicker": "DESIGN ARCHIVE",
+        "title": "GRAPHIC WORK",
+        "lead": "Individual design pieces, shown at their true shape.",
+        "items": [
+          {
+            "label": "Poster 01",
+            "ratio": "4/5"
+          },
+          {
+            "label": "Poster 02",
+            "ratio": "4/5"
+          },
+          {
+            "label": "Mark",
+            "ratio": "1/1"
+          },
+          {
+            "label": "Banner",
+            "ratio": "21/9"
+          }
+        ]
+      },
+      "style": {}
+    },
+    {
+      "id": "consequence",
+      "page": "work",
+      "type": "statement",
+      "visible": true,
+      "label": "Statement",
+      "content": {
+        "quote": "Every decision leaves its mark. Every execution carries its consequence.",
+        "cite": "DIRECTIVE 04 · CONSEQUENCE"
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "quote": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "cite": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "work-cta",
+      "page": "work",
+      "type": "cta",
+      "visible": true,
+      "label": "Call to action",
+      "content": {
+        "kicker": "NEXT",
+        "title": "When the impossible stands before you,",
+        "emphasis": "take command.",
+        "text": "Bring the brief. The direction follows.",
+        "button": {
+          "label": "Start a commission",
+          "target": "#/contact"
+        }
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "emphasis": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "text": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "caps-head",
+      "page": "capabilities",
+      "type": "pagehead",
+      "visible": true,
+      "label": "Page head",
+      "content": {
+        "index": "03",
+        "kicker": "CAPABILITIES",
+        "title": "THE ARCHITECTURE",
+        "lead": "Thought takes form through systems, images, motion and digital experiences."
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "capabilities",
+      "page": "capabilities",
+      "type": "capabilities",
+      "visible": true,
+      "label": "Capabilities",
+      "content": {
+        "index": "01",
+        "kicker": "DISCIPLINES",
+        "title": "TEN DISCIPLINES. ONE DIRECTION.",
+        "lead": "Each discipline is directed as part of one system.",
+        "variant": "full",
+        "statement": "Unlock the potential. Direct the power. Own the outcome.",
+        "link": null,
+        "items": [
+          {
+            "title": "Brand identity",
+            "text": "Marks, systems and the rules that hold them together.",
+            "outputs": "Logo systems, guidelines, brand toolkits"
+          },
+          {
+            "title": "Graphic design",
+            "text": "Layout, typography and image composed with intent.",
+            "outputs": "Editorial layouts, posters, packaging graphics, campaign artwork"
+          },
+          {
+            "title": "Art direction",
+            "text": "A single point of view held across every frame and surface.",
+            "outputs": "Visual concepts, moodboards, shoot direction, campaign look and feel"
+          },
+          {
+            "title": "Product photography",
+            "text": "Objects lit, framed and resolved to their essential form.",
+            "outputs": "Studio product imagery, e-commerce sets, detail and still life"
+          },
+          {
+            "title": "Creative photography",
+            "text": "Imagery built around an idea, not a template.",
+            "outputs": "Concept-led imagery, editorial and campaign photography"
+          },
+          {
+            "title": "Motion graphics",
+            "text": "Type, form and system brought into controlled movement.",
+            "outputs": "Animated identities, title sequences, kinetic typography"
+          },
+          {
+            "title": "Video editing",
+            "text": "Rhythm, cut and sequence shaped into a finished story.",
+            "outputs": "Edits, cutdowns, pacing and finishing for film and social"
+          },
+          {
+            "title": "Cinematography",
+            "text": "Light, lens and camera movement in service of the narrative.",
+            "outputs": "Camera, lighting and movement for brand and product films"
+          },
+          {
+            "title": "Social & product marketing",
+            "text": "Campaign assets engineered for the feed and the shelf.",
+            "outputs": "Launch assets, social content systems, product campaigns"
+          },
+          {
+            "title": "Digital experiences",
+            "text": "Websites and interfaces built as designed environments.",
+            "outputs": "Websites, landing experiences, interface design"
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "items": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "statement": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "process",
+      "page": "capabilities",
+      "type": "process",
+      "visible": true,
+      "label": "Process",
+      "content": {
+        "index": "02",
+        "kicker": "METHOD",
+        "title": "THE OPERATING SEQUENCE",
+        "lead": "Every commission moves through the same three directives.",
+        "steps": [
+          {
+            "title": "THINK",
+            "text": "Understand the problem before answering it.",
+            "points": "Interrogate the brief and its context\nDefine the audience and the stakes\nFind the idea worth executing"
+          },
+          {
+            "title": "DIRECT",
+            "text": "Hold one clear point of view across every surface.",
+            "points": "Set the visual and verbal direction\nBuild the system: type, image, motion, colour\nAgree the standard before production"
+          },
+          {
+            "title": "EXECUTE",
+            "text": "Finish the work to the standard the idea deserves.",
+            "points": "Produce every asset by hand\nRefine until nothing is accidental\nDeliver final files and guidance"
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "steps": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "caps-cta",
+      "page": "capabilities",
+      "type": "cta",
+      "visible": true,
+      "label": "Call to action",
+      "content": {
+        "kicker": "COMMISSIONS",
+        "title": "The time for preparation is over.",
+        "emphasis": "Begin execution.",
+        "text": "Tell VECTR what needs to exist.",
+        "button": {
+          "label": "Enter the audience chamber",
+          "target": "#/contact"
+        }
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "emphasis": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "text": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "about-head",
+      "page": "about",
+      "type": "pagehead",
+      "visible": true,
+      "label": "Page head",
+      "content": {
+        "index": "04",
+        "kicker": "ABOUT",
+        "title": "THE INTELLIGENCE BEHIND VECTR",
+        "lead": "An independent creative practice. One point of view, executed by hand."
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "visible": true,
+      "label": "About",
+      "content": {
+        "index": "01",
+        "kicker": "FOUNDER",
+        "title": "THE PERSON BEHIND THE PRACTICE",
+        "body": "VECTR is an independent creative practice founded by Vishal Singh Kahar. Its work is shaped by deliberate direction and hands-on execution across visual design, imagery, motion and digital experiences.",
+        "quote": "Noise is a distraction. Precision is power.",
+        "portrait": null,
+        "portraitAlt": "Portrait of Vishal Singh Kahar"
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "body": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "quote": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "portrait": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      },
+      "page": "about"
+    },
+    {
+      "id": "specs",
+      "page": "about",
+      "type": "specs",
+      "visible": true,
+      "label": "Specification",
+      "content": {
+        "index": "02",
+        "kicker": "SPECIFICATION",
+        "title": "KEY / VALUE",
+        "rows": [
+          {
+            "k": "Practice",
+            "v": "Independent creative practice"
+          },
+          {
+            "k": "Founder",
+            "v": "Vishal Singh Kahar"
+          },
+          {
+            "k": "Role",
+            "v": "Founder & Creative Director"
+          },
+          {
+            "k": "Directives",
+            "v": "Think · Direct · Execute"
+          },
+          {
+            "k": "Disciplines",
+            "v": "10, directed as one system"
+          },
+          {
+            "k": "Standard",
+            "v": "Direction is deliberate. Execution is absolute."
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "rows": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "readout",
+      "page": "about",
+      "type": "readout",
+      "visible": true,
+      "label": "Readout",
+      "content": {
+        "index": "03",
+        "kicker": "SYSTEM READOUT",
+        "title": "BY THE STRUCTURE",
+        "items": [
+          {
+            "value": "10",
+            "label": "Disciplines",
+            "text": "From brand identity to cinematography, practised as one system."
+          },
+          {
+            "value": "03",
+            "label": "Directives",
+            "text": "Think. Direct. Execute. Every commission, every time."
+          },
+          {
+            "value": "01",
+            "label": "Standard",
+            "text": "Absolute. The idea decides the finish, not the deadline."
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "items": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "creed",
+      "page": "about",
+      "type": "creed",
+      "visible": true,
+      "label": "The code",
+      "content": {
+        "index": "04",
+        "kicker": "THE CODE",
+        "title": "HOW VECTR OPERATES",
+        "lead": "Five lines that govern every decision.",
+        "items": [
+          {
+            "title": "Sovereign, not arrogant.",
+            "text": ""
+          },
+          {
+            "title": "Intelligent, not overcomplicated.",
+            "text": ""
+          },
+          {
+            "title": "Engineered, not decorative.",
+            "text": ""
+          },
+          {
+            "title": "Cinematic, not chaotic.",
+            "text": ""
+          },
+          {
+            "title": "Uncompromising, but accessible.",
+            "text": ""
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "items": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "complexity",
+      "page": "about",
+      "type": "statement",
+      "visible": true,
+      "label": "Statement",
+      "content": {
+        "quote": "Complexity is not chaos. It is something to understand.",
+        "cite": "DIRECTIVE 07 · INTELLIGENCE"
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "quote": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "cite": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "about-cta",
+      "page": "about",
+      "type": "cta",
+      "visible": true,
+      "label": "Call to action",
+      "content": {
+        "kicker": "CONTACT",
+        "title": "Every structure can evolve.",
+        "emphasis": "Let's build the next one.",
+        "text": "For commissions, collaborations and considered conversations.",
+        "button": {
+          "label": "Enter the audience chamber",
+          "target": "#/contact"
+        }
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "emphasis": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "text": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "contact-head",
+      "page": "contact",
+      "type": "pagehead",
+      "visible": true,
+      "label": "Page head",
+      "content": {
+        "index": "05",
+        "kicker": "CONTACT",
+        "title": "ENTER THE AUDIENCE CHAMBER",
+        "lead": "For commissions, collaborations and considered conversations."
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "visible": true,
+      "label": "Contact",
+      "content": {
+        "index": "01",
+        "kicker": "CHANNEL",
+        "title": "OPEN A CHANNEL",
+        "lead": "Commissions, collaborations and considered conversations start here.",
+        "emailLabel": "Write to VECTR",
+        "formTitle": "Compose a message",
+        "formNote": "Opens your email app with the message ready to send."
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "links": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      },
+      "page": "contact"
+    },
+    {
+      "id": "engagement",
+      "page": "contact",
+      "type": "process",
+      "visible": true,
+      "label": "Engagement",
+      "content": {
+        "index": "02",
+        "kicker": "ENGAGEMENT",
+        "title": "HOW A COMMISSION BEGINS",
+        "lead": "A clear sequence, from first message to final file.",
+        "steps": [
+          {
+            "title": "BRIEF",
+            "text": "Share the problem, the context and the ambition.",
+            "points": "What needs to exist\nWho it is for\nWhen it needs to be ready"
+          },
+          {
+            "title": "DIRECTION",
+            "text": "A point of view is defined and agreed before anything is made.",
+            "points": "Scope and approach\nVisual direction\nTimeline and deliverables"
+          },
+          {
+            "title": "EXECUTION",
+            "text": "The work is made, refined and delivered.",
+            "points": "Production and review\nFinal files and guidance\nHandover"
+          }
+        ]
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "kicker": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "title": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "lead": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "steps": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "claim",
+      "page": "contact",
+      "type": "statement",
+      "visible": true,
+      "label": "Statement",
+      "content": {
+        "quote": "The work is complete. I am here to claim its result.",
+        "cite": "DIRECTIVE 09 · CLAIM"
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "quote": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "cite": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      }
+    },
+    {
+      "id": "decree",
+      "type": "decree",
+      "visible": true,
+      "label": "Final decree",
+      "content": {
+        "lines": [
+          "THE WORLD ANSWERS TO ME!",
+          "FOR I AM VECTR!"
+        ],
+        "highlight": "VECTR!"
+      },
+      "style": {
+        "section": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        },
+        "text": {
+          "desktop": {},
+          "tablet": {},
+          "mobile": {}
+        }
+      },
+      "page": "*"
+    }
+  ],
+  "projects": [],
+  "media": [],
+  "pages": [
+    {
+      "id": "home",
+      "label": "Home",
+      "title": "VECTR® — Independent Creative Practice",
+      "description": "",
+      "inNav": false,
+      "scene": "orbit"
+    },
+    {
+      "id": "work",
+      "label": "Work",
+      "title": "Work — VECTR®",
+      "description": "Selected executions and the archive of VECTR®: visual systems, campaigns, imagery and moving image.",
+      "inNav": true,
+      "scene": "ring"
+    },
+    {
+      "id": "capabilities",
+      "label": "Capabilities",
+      "title": "Capabilities — VECTR®",
+      "description": "The architecture of VECTR®: brand identity, graphic design, art direction, photography, motion and digital experiences.",
+      "inNav": true,
+      "scene": "lattice"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "title": "About — VECTR®",
+      "description": "The intelligence behind VECTR®, the independent creative practice founded by Vishal Singh Kahar.",
+      "inNav": true,
+      "scene": "helix"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "title": "Contact — VECTR®",
+      "description": "Enter the audience chamber: commissions, collaborations and considered conversations with VECTR®.",
+      "inNav": true,
+      "scene": "portal"
+    }
+  ],
+  "footer": {
+    "showIndex": true,
+    "note": "© 2026 VECTR®. All rights reserved.",
+    "credits": "Space Mono and Cormorant Garamond are used under the SIL Open Font License 1.1.",
+    "signoff": "Direction is deliberate. Execution is absolute."
+  },
+  "experience": {
+    "bootGate": true,
+    "field": true,
+    "density": 1200,
+    "cursor": true,
+    "hud": true,
+    "depthScroll": true,
+    "scramble": true,
+    "fragments": [
+      "THINK. DIRECT. EXECUTE.",
+      "DIRECTION IS DELIBERATE. EXECUTION IS ABSOLUTE.",
+      "NO DIRECTION IS ACCIDENTAL.",
+      "I DO NOT REPEAT. I EVOLVE.",
+      "THOUGHT BECOMES STRUCTURE.",
+      "EVERY STRUCTURE CAN EVOLVE.",
+      "PRECISION IS POWER.",
+      "I DO NOT SEEK THE FUTURE. I ENGINEER IT."
+    ],
+    "bootLines": [
+      "POWER ON",
+      "[ OK ] DISPLAY",
+      "[ OK ] TYPE SYSTEM",
+      "[ OK ] PORTFOLIO INDEX",
+      "READY"
+    ],
+    "clockLabel": "LOCAL TIME",
+    "quality": "auto",
+    "introDuration": 4800,
+    "streamMarkers": true,
+    "returnLabel": "Back to the start",
+    "tilt": true,
+    "parallax": true,
+    "screens": true,
+    "knob": true,
+    "marquee": true,
+    "stack": true,
+    "gateIn": "ignite",
+    "gateOut": "split"
+  }
 }
