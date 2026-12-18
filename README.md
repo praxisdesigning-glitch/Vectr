@@ -1,36 +1,29 @@
-# VECTR — Editorial Motion (preview build)
+# VECTR — Fresh portfolio starter
 
-This is the first implementation pass for the VECTR portfolio refresh. It preserves the existing content model and VECTR STUDIO editing workflow, while applying a cleaner editorial / motion-led visual direction to the public site.
+This is a completely new static-site build. It does not reuse the previous portfolio's HTML, editor code, or content schema. The earlier files were used only as a reference for the expected ease of editing.
 
 ## Files
-- `index.html` — responsive public portfolio.
-- `editor.html` — VECTR STUDIO visual editor.
-- `content.json` — editable site content, pages, sections, projects, typography, theme and layout settings.
-- `assets/media/` — add uploaded project images and video here (the editor also manages media).
-- `fonts/` — place properly licensed webfont files here if you want to use custom local fonts. System font fallbacks are active in this preview.
+- `index.html` — public responsive portfolio
+- `editor.html` — responsive visual content editor with live preview
+- `content.json` — public site content
 
 ## Preview locally
-Run a local server from this folder:
+Open `index.html` in a browser. For best results, run a local static server (for example `python -m http.server 8000`) and visit `http://localhost:8000`.
 
-```bash
-python3 -m http.server 8080
-```
+## Publish with GitHub Pages
+1. Upload all three files to the root of a GitHub repository.
+2. Open **Settings → Pages**.
+3. Choose **Deploy from a branch**, select `main` and `/ (root)`.
+4. The public website is the repository Pages URL. The editor is at `/editor.html`.
 
-Then open `http://localhost:8080/` for the portfolio or `http://localhost:8080/editor.html` for the editor.
+## Editor workflow
+- Edit text in the Content tab.
+- Manage project cards and upload a cover image in Projects.
+- Adjust default theme and services in Settings.
+- Export `content.json` and replace the repository's `content.json` to publish changes.
+- Import a previously exported `content.json` to restore a saved version.
 
-## GitHub Pages preview
-1. Upload the contents of this folder to the root of your GitHub repository (keep `index.html`, `editor.html` and `content.json` together).
-2. In GitHub, open **Settings → Pages**.
-3. Select **Deploy from a branch**, choose your main branch and `/ (root)`, then save.
-4. Open the Pages URL. Add `/editor.html` to open VECTR STUDIO.
+## Important
+The editor is intentionally a lightweight client-side editor. It stores a working copy in the current browser and exports `content.json`; it does not write directly to GitHub. Do not place private credentials or GitHub tokens in this public static editor. For real client-side editing on a deployed site, upload the exported file through the repository interface or add a properly authenticated publishing workflow later.
 
-The editor retains the original draft, export and GitHub publishing workflows. A GitHub token is never needed for simply previewing the site. If you connect publishing, use a fine-grained token limited to this repository and revoke it when no longer needed. Never share the token.
-
-## Editing
-Open the editor and select the live preview elements to edit. The existing editor supports content, typography, layout, per-device visibility, media uploads, pages, project management, undo/redo, draft preview, export and GitHub publishing. Phone and tablet layouts use a focused preview with a bottom editing dock; desktop uses the multi-panel workspace.
-
-## Before public launch
-- Replace empty work slots with final case studies and imagery.
-- Add a working contact email and social links in Studio → Site.
-- Upload only fonts with appropriate commercial web licences.
-- Test the final package on the target GitHub Pages URL and on actual phone/tablet devices.
+The project cards are clearly marked starter placeholders, not claims about completed client work. Replace them with real project details and artwork before launch.
