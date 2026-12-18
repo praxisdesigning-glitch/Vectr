@@ -11,11 +11,6 @@
 var t=m==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):m;document.documentElement.setAttribute('data-ui',t);document.documentElement.setAttribute('data-ui-mode',m)})();
 </script>
 <style>
-@font-face{font-family:'PP Valve Plain';src:url(fonts/PPValve-PlainMedium.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'PP Valve Plain';src:url(fonts/PPValve-PlainExtrabold.woff2) format('woff2');font-weight:800;font-display:swap}
-@font-face{font-family:'Space Mono';src:url(fonts/SpaceMono-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Space Mono';src:url(fonts/SpaceMono-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'PP Neue Machina Inktrap';src:url(fonts/PPNeueMachina-InktrapUltrabold.woff2) format('woff2');font-weight:800;font-display:swap}
 :root{--ui:'PP Valve Plain',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Space Mono',ui-monospace,Menlo,monospace;--tb:52px;--lw:300px;--rw:340px;--r:3px}
 :root[data-ui=dark]{color-scheme:dark;--bg:#0a0d0c;--panel:#111614;--panel-2:#151b19;--field:#1b2220;--hover:#202826;--line:#232b28;--line-2:#3d4844;--text:#dde3df;--text-2:#a8b2ac;--text-3:#86918b;--accent:#2f9e70;--accent-ink:#6bd6a4;--accent-bg:#12573f;--on-accent:#e8eee9;--warn:#e6bd6a;--danger:#f08a72;--ok:#8fd6b0;--shadow:0 24px 64px rgba(0,0,0,.55);--canvas:#060807}
 :root[data-ui=light]{color-scheme:light;--bg:#dfe3e1;--panel:#f4f6f5;--panel-2:#e9ecea;--field:#ffffff;--hover:#e2e6e4;--line:#d0d6d3;--line-2:#949e99;--text:#14261e;--text-2:#3e5047;--text-3:#5b6a62;--accent:#14563e;--accent-ink:#0f6a47;--accent-bg:#14563e;--on-accent:#f3f0e8;--warn:#8a5a00;--danger:#a8361f;--ok:#1e6e4e;--shadow:0 24px 64px rgba(40,30,10,.18);--canvas:#d2d7d4}
@@ -708,6 +703,13 @@ html body .app.v6{display:grid!important;height:100dvh;background:var(--bg);colo
 html body .app.v7 .stage{overflow:hidden}
 
 </style>
+
+<style id="vectr-studio-device-polish">
+:root{--ui:Arial,Helvetica,system-ui,sans-serif;--mono:'Courier New',monospace}
+@media(max-width:760px){html,body{min-height:100%;overscroll-behavior-y:contain}.v6 .dock{padding-bottom:max(8px,env(safe-area-inset-bottom))}.v6 .ph{padding-top:max(12px,env(safe-area-inset-top))}.v6 .stage{min-height:0}.v6 .canvas{max-height:48svh}}
+@media(min-width:761px) and (max-width:1100px){.v6 .app{grid-template-columns:64px minmax(250px,320px) minmax(0,1fr)}}
+</style>
+
 </head>
 <body>
 <div class="app v6 v7" id="app" data-view="home" data-pv="closed" data-sheet="0" data-sel="0">
